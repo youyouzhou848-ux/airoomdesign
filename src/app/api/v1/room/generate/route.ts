@@ -92,47 +92,68 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const model =
-      process.env.GEMINI_IMAGE_MODEL || "gemini-2.5-flash-image-preview";
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`;
+    const candidateModels = process.env.GEMINI_IMAGE_MODEL
+      ? [process.env.GEMINI_IMAGE_MODEL]
+      : [
+          "gemini-2.5-flash-image",
+          "gemini-3.1-flash-image",
+          "gemini-2.0-flash-exp-image-generation",
+        ];
 
-    const geminiRes = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [
-          {
-            role: "user",
-            parts: [
-              { text: prompt },
-              {
-                inlineData: {
-                  mimeType: parsed.mimeType,
-                  data: parsed.base64,
-                },
-              },
-            ],
-          },
-        ],
-        generationConfig: {
-          responseModalities: ["IMAGE", "TEXT"],
+    let data: { candidates?: Array<{ content?: { parts?: Array<{ inlineData?: { data?: string; mimeType?: string } }> } }> } | null = null;
+    let lastStatus = 502;
+    let usedModel = candidateModels[0];
+
+    for (const model of candidateModels) {
+      usedModel = model;
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+      const geminiRes = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": geminiKey,
         },
-      }),
-    });
+        body: JSON.stringify({
+          contents: [
+            {
+              role: "user",
+              parts: [
+                { text: prompt },
+                {
+                  inlineData: {
+                    mimeType: parsed.mimeType,
+                    data: parsed.base64,
+                  },
+                },
+              ],
+            },
+          ],
+          generationConfig: {
+            responseModalities: ["TEXT", "IMAGE"],
+          },
+        }),
+      });
 
-    if (!geminiRes.ok) {
+      if (geminiRes.ok) {
+        data = await geminiRes.json();
+        break;
+      }
+      lastStatus = geminiRes.status;
       const errText = await geminiRes.text();
-      console.error("[room/generate] Gemini error:", geminiRes.status, errText.slice(0, 400));
+      console.error("[room/generate] Gemini error:", model, geminiRes.status, errText.slice(0, 300));
+      if (geminiRes.status !== 404) break;
+    }
+
+    if (!data) {
       return NextResponse.json(
         {
           error: "Image generation failed upstream. Please try again in a few seconds.",
-          status: geminiRes.status,
+          status: lastStatus,
+          model: usedModel,
         },
         { status: 502 }
       );
     }
-
-    const data = await geminiRes.json();
     const parts = data?.candidates?.[0]?.content?.parts ?? [];
     const imgPart = parts.find(
       (p: { inlineData?: { data?: string; mimeType?: string } }) => p?.inlineData?.data
