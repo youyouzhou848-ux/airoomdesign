@@ -1,4 +1,3 @@
-import { useTranslations } from "next-intl";
 import type { Locale } from "@/config/i18n-config";
 import { buildAlternates } from "@/lib/seo";
 
@@ -11,7 +10,7 @@ export async function generateMetadata({
   const alternates = buildAlternates("/terms-of-service", locale);
 
   return {
-    title: "Terms of Service",
+    title: "Terms of Service | AI Room Design Pro",
     alternates: {
       canonical: alternates.canonical,
       languages: alternates.languages,
@@ -20,213 +19,133 @@ export async function generateMetadata({
 }
 
 export default function TermsOfServicePage() {
-    const t = useTranslations("Terms");
+  return (
+    <div className="container mx-auto px-4 py-12 max-w-4xl">
+      <h1 className="text-3xl font-bold mb-8">Terms of Service</h1>
+      <div className="prose dark:prose-invert">
+        <p className="text-sm text-gray-600 dark:text-gray-400">
+          Last updated: December 12, 2026
+        </p>
 
-    return (
-        <div className="container mx-auto px-4 py-12 max-w-4xl">
-            <h1 className="text-3xl font-bold mb-8">Terms of Service</h1>
-            <div className="prose dark:prose-invert">
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                    Last updated: {new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
-                </p>
+        <section>
+          <h2>1. Acceptance of Terms</h2>
+          <p>
+            By accessing and using AI Room Design Pro (&quot;we&quot;, &quot;our&quot;, or &quot;the Service&quot;) at{" "}
+            <a href="https://www.airoomdesign.pro" className="text-blue-600 dark:text-blue-400 hover:underline">
+              https://www.airoomdesign.pro
+            </a>
+            , you agree to be bound by these Terms of Service. AI Room Design Pro provides AI-powered interior
+            redesign, landscape and backyard design, virtual staging, and exterior makeover image generation tools.
+          </p>
+          <p>
+            <strong>Eligibility:</strong> You must be at least 18 years of age (or the age of majority in your
+            jurisdiction) to create an account or purchase credits.
+          </p>
+        </section>
 
-                <section>
-                    <h2>1. Acceptance of Terms</h2>
-                    <p>
-                        By accessing and using NanoVideo, you accept and agree to be bound by the terms and provision of this agreement.
-                        If you do not agree to these terms, please do not use our service.
-                    </p>
-                    <p>
-                        <strong>Eligibility and Age Requirement:</strong> The video generation features of NanoVideo are
-                        intended for adults only. You must be at least 18 years of age to use the generation features.
-                        By using these features, you represent and warrant that you meet this age requirement.
-                    </p>
-                </section>
+        <section>
+          <h2>2. Acceptable Use &amp; Content Safety</h2>
+          <p>
+            AI Room Design Pro is designed strictly for architectural, interior, exterior, and landscape photo
+            visualization. You agree not to upload or generate:
+          </p>
+          <ul>
+            <li>NSFW, sexually explicit, or adult content</li>
+            <li>Violent, graphic, illegal, or hateful content</li>
+            <li>Any content involving minors in inappropriate or exploitative contexts (CSAM)</li>
+            <li>Fraudulent, deceptive, or infringing content that violates third-party privacy or intellectual property rights</li>
+            <li>Content prohibited by our payment processor&apos;s acceptable use guidelines</li>
+          </ul>
+          <p>
+            We reserve the right to block prohibited requests and suspend or terminate accounts that violate these rules.
+          </p>
+        </section>
 
-                <section>
-                    <h2>2. Acceptable Use Policy</h2>
-                    <p>
-                        Your use of NanoVideo is subject to our{" "}
-                        <a href="/acceptable-use-policy" className="text-blue-600 dark:text-blue-400 hover:underline">
-                            Acceptable Use Policy
-                        </a>, which prohibits certain types of content including but not limited to:
-                    </p>
-                    <ul>
-                        <li>NSFW, sexually explicit, or adult content</li>
-                        <li>Violent, graphic, or harmful content</li>
-                        <li>Hate speech, discrimination, or harassment</li>
-                        <li>Any content that sexualizes, exploits, or depicts minors in a sexual or suggestive manner (CSAM)</li>
-                        <li>Misinformation, fraud, or deceptive content, including deepfakes and impersonation</li>
-                        <li>Content that violates privacy or intellectual property rights</li>
-                        <li>Content that promotes illegal activities</li>
-                    </ul>
-                    <p>
-                        <strong>Important:</strong> We strictly enforce these policies. Violations may result in immediate
-                        account suspension or termination without refund.
-                    </p>
-                </section>
+        <section>
+          <h2>3. Commercial Rights &amp; AI-Generated Output</h2>
+          <p>
+            Subject to these Terms and payment of applicable fees, you retain ownership of the photos you upload and
+            receive a worldwide, commercial license to use the AI-generated interior, landscape, and virtual staging
+            renders for real estate listings, client presentations, marketing, and personal renovation planning.
+          </p>
+          <p>
+            <strong>AI Disclaimer:</strong> Renders are generated by artificial intelligence for conceptual
+            visualization only and do not constitute licensed architectural, structural, or engineering blueprints.
+            Always consult qualified professionals before undertaking physical construction.
+          </p>
+        </section>
 
-                <section>
-                    <h2>3. Content Prohibitions</h2>
-                    <p>
-                        <strong>You must not use NanoVideo to generate:</strong>
-                    </p>
-                    <ul>
-                        <li>
-                            <strong>NSFW or Adult Content:</strong> Any form of nudity, pornography, sexually explicit material,
-                            or erotic content is strictly prohibited. This includes deepfake pornography and sexualized
-                            depictions of real people.
-                        </li>
-                        <li>
-                            <strong>Payment-Provider Prohibited Content:</strong> Content that violates our payment
-                            provider&apos;s acceptable use policies or payment processing guidelines. As a compliant
-                            merchant, we adhere to our payment provider&apos;s content safety requirements.
-                        </li>
-                        <li>
-                            <strong>Other Prohibited Content:</strong> See our{" "}
-                            <a href="/acceptable-use-policy" className="text-blue-600 dark:text-blue-400 hover:underline">
-                                Acceptable Use Policy
-                            </a>{" "}
-                            for a complete list of prohibited content types.
-                        </li>
-                    </ul>
-                </section>
+        <section>
+          <h2>4. One-Time Credit Packs, Billing &amp; Refund Policy</h2>
+          <p>
+            <strong>One-Time Purchases Only (No Auto-Renewing Subscriptions):</strong> AI Room Design Pro sells
+            one-time credit packs (Starter Pack at $14.90, Standard Pack at $39.90, and Pro Studio Pack at $99.90).
+            There are no recurring subscriptions and no automatic renewal charges.
+          </p>
+          <p>
+            <strong>Credits Never Expire:</strong> Purchased credits remain in your account indefinitely and do not
+            expire as long as your account remains active.
+          </p>
+          <p>
+            <strong>Payment Processing:</strong> All orders are processed securely by our Merchant of Record,
+            Waffo Pancake (Waffo.com Limited), which handles payment processing, applicable sales tax/VAT, and receipts.
+          </p>
+          <p>
+            <strong>Refund Policy:</strong> We offer a <strong>14-day refund</strong> for unused credits from the
+            date of purchase. Credits that have already been spent on image renders are non-refundable. To request a
+            refund, email{" "}
+            <a href="mailto:youyouzhou848@gmail.com" className="text-blue-600 dark:text-blue-400 hover:underline">
+              youyouzhou848@gmail.com
+            </a>{" "}
+            with your account email and order number. Eligible refunds are reviewed and processed back to your
+            original payment method within <strong>3–5 business days</strong>. Refunds are not granted for accounts
+            terminated due to policy violations.
+          </p>
+        </section>
 
-                <section>
-                    <h2>4. Content Moderation</h2>
-                    <p>
-                        NanoVideo employs automated content moderation systems to screen all video generation requests.
-                        This helps ensure compliance with our policies and legal requirements.
-                    </p>
-                    <p>
-                        <strong>By using our service, you acknowledge and agree that:</strong>
-                    </p>
-                    <ul>
-                        <li>All video generation requests are subject to automated content moderation</li>
-                        <li>Requests flagged as potentially violating our policies may be blocked or reviewed</li>
-                        <li>We reserve the right to reject any request without prior notice or explanation</li>
-                        <li>We may report violations to law enforcement or payment processors when required</li>
-                        <li>We are not liable for any losses resulting from content moderation decisions</li>
-                    </ul>
-                </section>
+        <section>
+          <h2>5. Account Suspension &amp; Termination</h2>
+          <p>
+            We may suspend or terminate accounts involved in abuse, unauthorized system access, payment fraud, or
+            violations of these Terms.
+          </p>
+        </section>
 
-                <section>
-                    <h2>5. Use License</h2>
-                    <p>
-                        Permission is granted to temporarily download one copy of the materials (information or software)
-                        on NanoVideo&apos;s website for personal, non-commercial transitory viewing only.
-                        This is the grant of a license, not a transfer of title, and under this license you may not:
-                    </p>
-                    <ul>
-                        <li>modify or copy the materials</li>
-                        <li>use the materials for any commercial purpose or for any public display</li>
-                        <li>attempt to reverse engineer any software contained on the website</li>
-                        <li>remove any copyright or other proprietary notations from the materials</li>
-                    </ul>
-                </section>
+        <section>
+          <h2>6. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+          <p>
+            The Service is provided &quot;as is&quot; without warranties of any kind. To the maximum extent permitted
+            by law, AI Room Design Pro shall not be liable for any indirect, incidental, or consequential damages
+            arising from use of the Service.
+          </p>
+        </section>
 
-                <section>
-                    <h2>6. Disclaimer</h2>
-                    <p>
-                        The materials on NanoVideo&apos;s website are provided &quot;as is&quot;. NanoVideo makes no warranties,
-                        expressed or implied, and hereby disclaims and negates all other warranties including, without limitation,
-                        implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement
-                        of intellectual property or other violation of rights.
-                    </p>
-                    <p>
-                        <strong>AI-Generated Content Disclaimer:</strong> NanoVideo uses artificial intelligence to generate videos.
-                        AI-generated content may contain errors, inaccuracies, or unintended elements. You are responsible for
-                        reviewing all generated content before use or distribution. We are not liable for any damages arising
-                        from the use of AI-generated content.
-                    </p>
-                </section>
+        <section>
+          <h2>7. Changes to Terms</h2>
+          <p>
+            We may update these Terms from time to time by posting the revised version on this page with an updated
+            effective date.
+          </p>
+        </section>
 
-                <section>
-                    <h2>7. Limitations</h2>
-                    <p>
-                        In no event shall NanoVideo or its suppliers be liable for any damages (including, without limitation,
-                        damages for loss of data or profit, or due to business interruption) arising out of the use or inability
-                        to use the materials on NanoVideo&apos;s website, even if NanoVideo or an authorized representative
-                        has been notified orally or in writing of the possibility of such damage.
-                    </p>
-                </section>
-
-                <section>
-                    <h2>8. Credits, Billing, Expiry and Refunds</h2>
-                    <p>
-                        <strong>Credits:</strong> NanoVideo operates on a credit basis. Credits from monthly and yearly
-                        subscriptions are granted per billing cycle and expire at the end of each cycle. Credits from
-                        one-time credit packs are valid for <strong>365 days</strong> from the date of purchase.
-                    </p>
-                    <p>
-                        <strong>Billing:</strong> Subscription plans renew automatically each billing cycle until cancelled.
-                        You may cancel at any time; cancellation takes effect at the end of the current billing cycle and
-                        you keep access to your plan features until then. Plan changes take effect as described on our
-                        pricing page.
-                    </p>
-                    <p>
-                        <strong>Refunds:</strong> We offer refunds for unused credits within 14 days of purchase. To
-                        request a refund, contact <a href="mailto:support@nanovideo.ai">support@nanovideo.ai</a> with your
-                        account email and order details. Refunds are processed to the original payment method; amounts
-                        already consumed are non-refundable. Refunds are not provided for account termination due to
-                        violation of these Terms or our Acceptable Use Policy.
-                    </p>
-
-                    <h2>9. Account Suspension and Termination</h2>
-                    <p>
-                        We reserve the right to suspend or terminate your account at any time, with or without cause,
-                        with or without notice, effective immediately. Grounds for termination include, but are not limited to:
-                    </p>
-                    <ul>
-                        <li>Violation of these Terms of Service</li>
-                        <li>Violation of our Acceptable Use Policy</li>
-                        <li>Attempts to gain unauthorized access to our systems</li>
-                        <li>Abuse of our services or resources</li>
-                        <li>Chargebacks, fraud, or payment disputes</li>
-                    </ul>
-                    <p>
-                        Upon termination, your right to use the service will immediately cease. All provisions of the Terms
-                        which by their nature should survive termination shall survive, including ownership provisions,
-                        warranty disclaimers, indemnity, and limitations of liability.
-                    </p>
-                </section>
-
-                <section>
-                    <h2>10. Governing Law</h2>
-                    <p>
-                        These terms and any policies related thereto shall be governed by and construed in accordance with
-                        the laws of the jurisdiction in which NanoVideo is established, without regard to its conflict
-                        of law provisions.
-                    </p>
-                </section>
-
-                <section>
-                    <h2>11. Changes to Terms</h2>
-                    <p>
-                        NanoVideo reserves the right to revise these terms at any time. We will notify users of any
-                        material changes via email or prominent notice on our website. Continued use of the service after
-                        such changes constitutes acceptance of the new terms.
-                    </p>
-                </section>
-
-                <section>
-                    <h2>12. Contact Information</h2>
-                    <p>
-                        Questions about these Terms of Service should be sent to us at:
-                    </p>
-                    <p>
-                        <strong>Email:</strong>{" "}
-                        <a href="mailto:support@nanovideo.ai" className="text-blue-600 dark:text-blue-400 hover:underline">
-                            support@nanovideo.ai
-                        </a>
-                        <br />
-                        <strong>Website:</strong>{" "}
-                        <a href="https://nanovideo.ai" className="text-blue-600 dark:text-blue-400 hover:underline">
-                            https://nanovideo.ai
-                        </a>
-                    </p>
-                </section>
-            </div>
-        </div>
-    );
+        <section>
+          <h2>8. Contact Information</h2>
+          <p>
+            For customer support, billing questions, or refund requests, please contact us:
+          </p>
+          <p>
+            <strong>Support Email:</strong>{" "}
+            <a href="mailto:youyouzhou848@gmail.com" className="text-blue-600 dark:text-blue-400 hover:underline">
+              youyouzhou848@gmail.com
+            </a>
+            <br />
+            <strong>Website:</strong>{" "}
+            <a href="https://www.airoomdesign.pro" className="text-blue-600 dark:text-blue-400 hover:underline">
+              https://www.airoomdesign.pro
+            </a>
+          </p>
+        </section>
+      </div>
+    </div>
+  );
 }

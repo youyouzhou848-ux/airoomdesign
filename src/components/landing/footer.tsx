@@ -30,7 +30,7 @@ export function LandingFooter() {
     {
       title: "Pricing & Help",
       links: [
-        { title: "One-Time Credit Packs", href: "/pricing", badge: "$4.99+" },
+        { title: "One-Time Credit Packs", href: "/pricing", badge: "$14.90+" },
         { title: "FAQs", href: "/faq" },
         { title: "About AI Room Design Pro", href: "/about" },
       ],
@@ -55,6 +55,15 @@ export function LandingFooter() {
               Instant AI Room Design, Backyard &amp; Landscape Generator, and Real Estate Virtual
               Staging from one photo. Pay-as-you-go non-expiring credit packs with zero
               subscription traps.
+            </p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Support:{" "}
+              <a
+                href="mailto:youyouzhou848@gmail.com"
+                className="font-medium text-foreground underline underline-offset-4 hover:text-emerald-500"
+              >
+                youyouzhou848@gmail.com
+              </a>
             </p>
           </div>
 
