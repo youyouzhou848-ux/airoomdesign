@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm add:*)",
+      "Bash(test:*)",
+      "Bash(pnpm list:*)",
+      "Bash(npm install:*)",
+      "Bash(node:*)",
+      "Bash(set:*)",
+      "Bash(pnpm remove:*)",
+      "Bash(cd:*)",
+      "Bash(pnpm import:*)"
+    ]
+  }
+}

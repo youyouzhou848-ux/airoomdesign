@@ -1,0 +1,107 @@
+/**
+ * API endpoint to poll and update video status from Evolink
+ * Call this endpoint to check for completed videos and update the database
+ */
+
+import { NextResponse } from "next/server";
+import { db } from "@/db";
+import { videos, VideoStatus } from "@/db/schema";
+import { eq, and } from "drizzle-orm";
+import { getProvider } from "@/ai";
+
+export async function GET() {
+  try {
+    // Get all videos in GENERATING status
+    const pendingVideos = await db
+      .select()
+      .from(videos)
+      .where(and(eq(videos.status, VideoStatus.GENERATING), eq(videos.isDeleted, false)))
+      .orderBy(videos.createdAt);
+
+    // Also get FAILED videos with "Invalid URL" error or any failed video with task ID
+    const failedVideos = await db
+      .select()
+      .from(videos)
+      .where(and(eq(videos.status, VideoStatus.FAILED), eq(videos.isDeleted, false)))
+      .orderBy(videos.createdAt);
+
+    const videosToCheck = [
+      ...pendingVideos,
+      ...failedVideos.filter(v => v.externalTaskId) // Check all failed videos with task IDs
+    ];
+
+    const results = {
+      total: videosToCheck.length,
+      updated: 0,
+      stillProcessing: 0,
+      failed: 0,
+      errors: [] as string[]
+    };
+
+    for (const video of videosToCheck) {
+      if (!video.externalTaskId || !video.provider) {
+        continue;
+      }
+
+      try {
+        const provider = getProvider(video.provider as "evolink" | "kie");
+        const task = await provider.getTaskStatus(video.externalTaskId);
+
+        if (task.status === "completed" && task.videoUrl) {
+          await db
+            .update(videos)
+            .set({
+              status: VideoStatus.COMPLETED,
+              videoUrl: task.videoUrl,
+              thumbnailUrl: task.thumbnailUrl,
+              errorMessage: null,
+              completedAt: new Date(),
+              updatedAt: new Date(),
+            })
+            .where(eq(videos.uuid, video.uuid));
+          results.updated++;
+        } else if (task.status === "failed") {
+          await db
+            .update(videos)
+            .set({
+              status: VideoStatus.FAILED,
+              errorMessage: task.error?.message || "Video generation failed",
+              updatedAt: new Date(),
+            })
+            .where(eq(videos.uuid, video.uuid));
+          results.failed++;
+        } else if (task.status === "processing" || task.status === "pending") {
+          // Update to GENERATING if it was FAILED
+          if (video.status === VideoStatus.FAILED) {
+            await db
+              .update(videos)
+              .set({
+                status: VideoStatus.GENERATING,
+                errorMessage: null,
+                updatedAt: new Date(),
+              })
+              .where(eq(videos.uuid, video.uuid));
+          }
+          results.stillProcessing++;
+        }
+      } catch (error) {
+        const msg = `Error checking video ${video.uuid}: ${error instanceof Error ? error.message : "Unknown error"}`;
+        results.errors.push(msg);
+      }
+    }
+
+    return NextResponse.json({
+      success: true,
+      results
+    });
+
+  } catch (error) {
+    return NextResponse.json(
+      {
+        error: "Failed to poll videos",
+        details: error instanceof Error ? error.message : "Unknown error",
+      },
+      { status: 500 }
+    );
+  }
+}

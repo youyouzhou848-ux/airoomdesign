@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NanoVideo Logo Preview</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+      color: white;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .preview-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+    }
+
+    .preview-card.dark {
+      background: #1a1a2e;
+    }
+
+    .preview-card.navigation {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      min-height: 80px;
+      padding: 20px 40px;
+    }
+
+    .card-title {
+      position: absolute;
+      top: 10px;
+      left: 15px;
+      font-size: 12px;
+      color: #666;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .logo-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Logo SVG Styles */
+    .logo-svg {
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+    }
+
+    .comparison {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .comparison h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .comparison-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .comparison-item {
+      text-align: center;
+      padding: 30px;
+      border-radius: 15px;
+      background: #f9fafb;
+    }
+
+    .comparison-item h3 {
+      margin-bottom: 20px;
+      color: #666;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer {
+      text-align: center;
+      color: white;
+      margin-top: 40px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎨 NanoVideo Logo Preview</h1>
+      <p>全新的品牌视觉设计</p>
+    </div>
+
+    <!-- Logo Variants Showcase -->
+    <div class="showcase">
+      <!-- Full Logo - Light -->
+      <div class="preview-card">
+        <span class="card-title">完整版 - 浅色背景</span>
+        <div class="logo-wrapper">
+          <svg class="logo-svg" width="36" height="36" viewBox="0 0 512 512" fill="none">
+            <defs>
+              <linearGradient id="mainGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#A855F7;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#EC4899;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="secondaryGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#7C3AED;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#DB2777;stop-opacity:1" />
+              </linearGradient>
+              <filter id="glow1">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <rect x="56" y="106" width="400" height="300" rx="28" fill="url(#mainGradient1)" opacity="0.15"/>
+            <rect x="56" y="106" width="400" height="300" rx="28" fill="none" stroke="url(#mainGradient1)" stroke-width="8" filter="url(#glow1)"/>
+            <circle cx="84" cy="134" r="6" fill="url(#secondaryGradient1)"/>
+            <circle cx="428" cy="134" r="6" fill="url(#secondaryGradient1)"/>
+            <circle cx="84" cy="378" r="6" fill="url(#secondaryGradient1)"/>
+            <circle cx="428" cy="378" r="6" fill="url(#secondaryGradient1)"/>
+            <circle cx="256" cy="256" r="75" fill="url(#mainGradient1)" filter="url(#glow1)"/>
+            <circle cx="256" cy="256" r="82" fill="none" stroke="url(#mainGradient1)" stroke-width="3" opacity="0.4"/>
+            <path d="M236 218 L236 294 L290 256 Z" fill="white" stroke-width="0"/>
+            <circle cx="256" cy="256" r="95" fill="none" stroke="url(#secondaryGradient1)" stroke-width="2" opacity="0.2" stroke-dasharray="8 8"/>
+          </svg>
+          <div class="flex flex-col justify-center">
+            <span style="font-size: 20px; font-weight: 900; background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 50%, #EC4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -0.025em;">
+              NanoVideo
+            </span>
+            <span style="font-size: 9px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; background: linear-gradient(90deg, #A78BFA 0%, #F472B6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-top: 2px;">
+              AI Video Generator
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Logo - Dark -->
+      <div class="preview-card dark">
+        <span class="card-title" style="color: #999;">完整版 - 深色背景</span>
+        <div class="logo-wrapper">
+          <svg class="logo-svg" width="36" height="36" viewBox="0 0 512 512" fill="none">
+            <defs>
+              <linearGradient id="mainGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#A78BFA;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#C084FC;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#F472B6;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="secondaryGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#EC4899;stop-opacity:1" />
+              </linearGradient>
+              <filter id="glow2">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <rect x="56" y="106" width="400" height="300" rx="28" fill="url(#mainGradient2)" opacity="0.2"/>
+            <rect x="56" y="106" width="400" height="300" rx="28" fill="none" stroke="url(#mainGradient2)" stroke-width="8" filter="url(#glow2)"/>
+            <circle cx="84" cy="134" r="6" fill="url(#secondaryGradient2)"/>
+            <circle cx="428" cy="134" r="6" fill="url(#secondaryGradient2)"/>
+            <circle cx="84" cy="378" r="6" fill="url(#secondaryGradient2)"/>
+            <circle cx="428" cy="378" r="6" fill="url(#secondaryGradient2)"/>
+            <circle cx="256" cy="256" r="75" fill="url(#mainGradient2)" filter="url(#glow2)"/>
+            <circle cx="256" cy="256" r="82" fill="none" stroke="url(#mainGradient2)" stroke-width="3" opacity="0.4"/>
+            <path d="M236 218 L236 294 L290 256 Z" fill="white" stroke-width="0"/>
+            <circle cx="256" cy="256" r="95" fill="none" stroke="url(#secondaryGradient2)" stroke-width="2" opacity="0.2" stroke-dasharray="8 8"/>
+          </svg>
+          <div class="flex flex-col justify-center">
+            <span style="font-size: 20px; font-weight: 900; background: linear-gradient(135deg, #A78BFA 0%, #C084FC 50%, #F472B6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -0.025em;">
+              NanoVideo
+            </span>
+            <span style="font-size: 9px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; background: linear-gradient(90deg, #C4B5FD 0%, #F9A8D4 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-top: 2px;">
+              AI Video Generator
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Icon Only -->
+      <div class="preview-card">
+        <span class="card-title">仅图标</span>
+        <svg class="logo-svg" width="80" height="80" viewBox="0 0 512 512" fill="none">
+          <defs>
+            <linearGradient id="mainGradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#A855F7;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#EC4899;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="secondaryGradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#7C3AED;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#DB2777;stop-opacity:1" />
+            </linearGradient>
+            <filter id="glow3">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <rect x="56" y="106" width="400" height="300" rx="28" fill="url(#mainGradient3)" opacity="0.15"/>
+          <rect x="56" y="106" width="400" height="300" rx="28" fill="none" stroke="url(#mainGradient3)" stroke-width="8" filter="url(#glow3)"/>
+          <circle cx="84" cy="134" r="6" fill="url(#secondaryGradient3)"/>
+          <circle cx="428" cy="134" r="6" fill="url(#secondaryGradient3)"/>
+          <circle cx="84" cy="378" r="6" fill="url(#secondaryGradient3)"/>
+          <circle cx="428" cy="378" r="6" fill="url(#secondaryGradient3)"/>
+          <circle cx="256" cy="256" r="75" fill="url(#mainGradient3)" filter="url(#glow3)"/>
+          <circle cx="256" cy="256" r="82" fill="none" stroke="url(#mainGradient3)" stroke-width="3" opacity="0.4"/>
+          <path d="M236 218 L236 294 L290 256 Z" fill="white" stroke-width="0"/>
+          <circle cx="256" cy="256" r="95" fill="none" stroke="url(#secondaryGradient3)" stroke-width="2" opacity="0.2" stroke-dasharray="8 8"/>
+        </svg>
+      </div>
+
+      <!-- Text Only -->
+      <div class="preview-card">
+        <span class="card-title">仅文字</span>
+        <div class="flex flex-col justify-center">
+          <span style="font-size: 28px; font-weight: 900; background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 50%, #EC4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -0.025em;">
+            NanoVideo
+          </span>
+          <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; background: linear-gradient(90deg, #A78BFA 0%, #F472B6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-top: 4px;">
+            AI Video Generator
+          </span>
+        </div>
+      </div>
+
+      <!-- Navigation Style -->
+      <div class="preview-card navigation">
+        <span class="card-title" style="top: -25px; color: #999;">导航栏样式</span>
+        <div class="logo-wrapper">
+          <svg class="logo-svg" width="36" height="36" viewBox="0 0 512 512" fill="none">
+            <defs>
+              <linearGradient id="mainGradient5" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+                <stop offset="50%" style="stop-color:#A855F7;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#EC4899;stop-opacity:1" />
+              </linearGradient>
+              <linearGradient id="secondaryGradient5" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#7C3AED;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#DB2777;stop-opacity:1" />
+              </linearGradient>
+              <filter id="glow5">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <rect x="56" y="106" width="400" height="300" rx="28" fill="url(#mainGradient5)" opacity="0.15"/>
+            <rect x="56" y="106" width="400" height="300" rx="28" fill="none" stroke="url(#mainGradient5)" stroke-width="8" filter="url(#glow5)"/>
+            <circle cx="84" cy="134" r="6" fill="url(#secondaryGradient5)"/>
+            <circle cx="428" cy="134" r="6" fill="url(#secondaryGradient5)"/>
+            <circle cx="84" cy="378" r="6" fill="url(#secondaryGradient5)"/>
+            <circle cx="428" cy="378" r="6" fill="url(#secondaryGradient5)"/>
+            <circle cx="256" cy="256" r="75" fill="url(#mainGradient5)" filter="url(#glow5)"/>
+            <circle cx="256" cy="256" r="82" fill="none" stroke="url(#mainGradient5)" stroke-width="3" opacity="0.4"/>
+            <path d="M236 218 L236 294 L290 256 Z" fill="white" stroke-width="0"/>
+            <circle cx="256" cy="256" r="95" fill="none" stroke="url(#secondaryGradient5)" stroke-width="2" opacity="0.2" stroke-dasharray="8 8"/>
+          </svg>
+          <div class="flex flex-col justify-center">
+            <span style="font-size: 20px; font-weight: 900; background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 50%, #EC4899 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: -0.025em;">
+              NanoVideo
+            </span>
+            <span style="font-size: 9px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; background: linear-gradient(90deg, #A78BFA 0%, #F472B6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-top: 2px;">
+              AI Video Generator
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Large Icon -->
+      <div class="preview-card">
+        <span class="card-title">大图标</span>
+        <svg class="logo-svg" width="120" height="120" viewBox="0 0 512 512" fill="none">
+          <defs>
+            <linearGradient id="mainGradient6" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+              <stop offset="50%" style="stop-color:#A855F7;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#EC4899;stop-opacity:1" />
+            </linearGradient>
+            <linearGradient id="secondaryGradient6" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#7C3AED;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#DB2777;stop-opacity:1" />
+            </linearGradient>
+            <filter id="glow6">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <rect x="56" y="106" width="400" height="300" rx="28" fill="url(#mainGradient6)" opacity="0.15"/>
+          <rect x="56" y="106" width="400" height="300" rx="28" fill="none" stroke="url(#mainGradient6)" stroke-width="8" filter="url(#glow6)"/>
+          <circle cx="84" cy="134" r="6" fill="url(#secondaryGradient6)"/>
+          <circle cx="428" cy="134" r="6" fill="url(#secondaryGradient6)"/>
+          <circle cx="84" cy="378" r="6" fill="url(#secondaryGradient6)"/>
+          <circle cx="428" cy="378" r="6" fill="url(#secondaryGradient6)"/>
+          <circle cx="256" cy="256" r="75" fill="url(#mainGradient6)" filter="url(#glow6)"/>
+          <circle cx="256" cy="256" r="82" fill="none" stroke="url(#mainGradient6)" stroke-width="3" opacity="0.4"/>
+          <path d="M236 218 L236 294 L290 256 Z" fill="white" stroke-width="0"/>
+          <circle cx="256" cy="256" r="95" fill="none" stroke="url(#secondaryGradient6)" stroke-width="2" opacity="0.2" stroke-dasharray="8 8"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Design Features -->
+    <div class="comparison">
+      <h2>🎯 设计亮点</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        <div style="padding: 20px; background: #f9fafb; border-radius: 10px;">
+          <div style="font-size: 24px; margin-bottom: 10px;">✨</div>
+          <div style="font-weight: 600; margin-bottom: 5px; color: #333;">三层渐变</div>
+          <div style="font-size: 13px; color: #666;">紫色 → 紫罗兰 → 粉色，更具层次感</div>
+        </div>
+        <div style="padding: 20px; background: #f9fafb; border-radius: 10px;">
+          <div style="font-size: 24px; margin-bottom: 10px;">💫</div>
+          <div style="font-weight: 600; margin-bottom: 5px; color: #333;">发光特效</div>
+          <div style="font-size: 13px; color: #666;">SVG滤镜添加光晕，增强质感</div>
+        </div>
+        <div style="padding: 20px; background: #f9fafb; border-radius: 10px;">
+          <div style="font-size: 24px; margin-bottom: 10px;">🎯</div>
+          <div style="font-weight: 600; margin-bottom: 5px; color: #333;">装饰元素</div>
+          <div style="font-size: 13px; color: #666;">角落装饰点、光晕圈、虚线波纹</div>
+        </div>
+        <div style="padding: 20px; background: #f9fafb; border-radius: 10px;">
+          <div style="font-size: 24px; margin-bottom: 10px;">📐</div>
+          <div style="font-weight: 600; margin-bottom: 5px; color: #333;">精致细节</div>
+          <div style="font-size: 13px; color: #666;">更大圆角、更细描边、更粗字重</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p style="margin-bottom: 10px;">💡 提示：在浏览器中打开此文件查看完整效果</p>
+      <p style="font-size: 13px; opacity: 0.8;">支持浅色/深色主题自适应</p>
+    </div>
+  </div>
+</body>
+</html>

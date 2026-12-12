@@ -1,0 +1,822 @@
+{
+  "Metadata": {
+    "title": "NanoVideo - AI 视频生成平台",
+    "description": "使用 Sora 2、Veo 3.1 等模型在几分钟内创建惊人的 AI 视频"
+  },
+  "Common": {
+    "login": "登录",
+    "signup": "注册",
+    "logout": "退出",
+    "language": "语言",
+    "submit": "提交",
+    "cancel": "取消",
+    "save": "保存",
+    "delete": "删除",
+    "edit": "编辑",
+    "loading": "加载中...",
+    "error": "出错了",
+    "success": "成功"
+  },
+  "Header": {
+    "models": "模型",
+    "tools": "工具",
+    "pricing": "定价",
+    "docs": "文档",
+    "myCreations": "我的作品",
+    "credits": "积分",
+    "settings": "设置"
+  },
+  "Hero": {
+    "badge": "支持 Sora 2、Veo 3.1 等模型",
+    "title": "将您的想法转化为精彩视频",
+    "subtitle": "使用 AI",
+    "description": "在几分钟内创建专业的 AI 生成视频。支持文本转视频、图片转视频，或增强现有素材。",
+    "startCreating": "免费开始创作",
+    "viewExamples": "查看示例",
+    "features": {
+      "fast": "闪电般快速",
+      "easy": "简单易用",
+      "ai": "AI 驱动"
+    },
+    "stats": {
+      "videos": "个视频已创建",
+      "users": "位满意用户",
+      "rating": "用户评分"
+    },
+    "creditsHint": "免费积分开始 • 无需信用卡"
+  },
+  "Notifications": {
+    "generationWillNotify": "生成时间较长，我们会在生成完成后通知你。",
+    "enableNotifications": "开启通知",
+    "notificationDescription": "视频生成完成后，我们将通过浏览器通知告知您。",
+    "maybeLater": "稍后再说",
+    "allow": "允许",
+    "videoReadyTitle": "{siteName} - 视频已生成",
+    "videoReadyBody": "提示词：{prompt}\n生成已完成，点击查看。",
+    "videoReadyBodyShort": "生成已完成，点击查看。"
+  },
+  "ToolPage": {
+    "generator": "生成器",
+    "result": "结果",
+    "queueTitle": "生成队列",
+    "queueEmpty": "暂无进行中的任务",
+    "recentTitle": "最近结果",
+    "recentEmpty": "暂无结果",
+    "resultTitle": "结果",
+    "newGeneration": "新建生成",
+    "exploreTitle": "探索示例",
+    "exploreSubtitle": "暂无社区内容，先从你的创作开始",
+    "emptyTitle": "预览会出现在这里",
+    "emptySubtitle": "在左侧发起生成后即可显示",
+    "promptIdeas": "提示词灵感",
+    "promptExample1": "霓虹雨夜街景特写，慢动作氛围感。",
+    "promptExample2": "金色夕阳下的咖啡馆，轻微横移镜头。",
+    "promptExample3": "雾气中的未来城市天际线，柔和光影。",
+    "tipsTitle": "小提示",
+    "tipsLine1": "描述主体、光线与动作更清晰。",
+    "tipsLine2": "加入镜头运动：平移/推拉/变焦。",
+    "tipsLine3": "补充情绪词：电影感、梦幻、极简。",
+    "generatingTag": "生成中",
+    "generatingHint": "视频生成中，可继续发起新任务。",
+    "modelLabel": "模型",
+    "download": "下载"
+  },
+  "Showcase": {
+    "badge": "亲眼见证",
+    "title": "看看你能创作什么",
+    "subtitle": "AI 生成的精彩视频",
+    "description": "探索我们社区使用 AI 视频生成创作的精彩作品。从电影级风景到产品动画，无所不能。",
+    "ctaText": "准备好创作自己的杰作了吗？",
+    "ctaButton": "立即开始创作",
+    "categories": {
+      "Business": "商业",
+      "Social": "社交媒体",
+      "Creative": "创意",
+      "Education": "教育"
+    },
+    "tryThis": "尝试类似",
+    "bottomCTA": {
+      "text": "准备好创作属于你自己的精彩视频了吗？立即加入数千名创作者的行列。",
+      "button": "免费开始创作"
+    }
+  },
+  "Features": {
+    "badge": "强大功能",
+    "title": "您需要的一切",
+    "subtitle": "强大的功能助您创建精彩视频",
+    "description": "探索让视频创作变得简单有趣的工具和功能",
+    "learnMore": "了解更多",
+    "bottomCTA": {
+      "text": "准备好将您的想法转化为视频了吗？",
+      "button": "立即开始创作"
+    },
+    "textToVideo": {
+      "title": "文本转视频",
+      "description": "使用先进的 AI 模型将文本提示转化为精彩视频"
+    },
+    "imageToVideo": {
+      "title": "图片转视频",
+      "description": "用 AI 让您的图片动起来，赋予生命"
+    },
+    "enhancement": {
+      "title": "视频增强",
+      "description": "使用 AI 放大、增强和扩展现有视频"
+    },
+    "fast": {
+      "title": "闪电般快速",
+      "description": "仅需 2-5 分钟即可生成专业视频"
+    },
+    "secure": {
+      "title": "安全私密",
+      "description": "您的数据已加密，视频安全存储"
+    },
+    "realtime": {
+      "title": "实时更新",
+      "description": "实时跟踪视频生成进度"
+    },
+    "formats": {
+      "title": "多种格式",
+      "description": "支持多种宽高比，适用于任何平台"
+    },
+    "ai": {
+      "title": "先进 AI",
+      "description": "由最新的 AI 视频生成模型驱动"
+    }
+  },
+  "HowItWorks": {
+    "badge": "简单流程",
+    "title": "使用方法",
+    "subtitle": "4 步创建您的视频",
+    "description": "使用直观的视频创作工作流程，几分钟内即可开始",
+    "bottomHint": "无需信用卡 • 50 个积分开始",
+    "steps": {
+      "prompt": {
+        "title": "描述您的视频",
+        "description": "输入详细的文本提示，描述您想创建的视频",
+        "stat": "平均时间"
+      },
+      "upload": {
+        "title": "上传参考",
+        "description": "可选择添加参考图片来引导 AI（可选）"
+      },
+      "generate": {
+        "title": "AI 生成",
+        "description": "我们的 AI 处理您的请求并创建独特视频",
+        "stat": "生成时间"
+      },
+      "download": {
+        "title": "下载分享",
+        "description": "获取高清视频，随时随地分享",
+        "stat": "最高质量"
+      }
+    }
+  },
+  "CTA": {
+    "badge": "限时优惠",
+    "title": "准备好创作精彩视频了吗？",
+    "subtitle": "",
+    "description": "",
+    "getStarted": "开始使用",
+    "learnMore": "了解更多",
+    "benefits": {
+      "free": "50 个积分开始"
+    },
+    "generating": "生成中...",
+    "readyIn": "就绪时间",
+    "minutes": "分钟",
+    "from": "来自",
+    "reviews": "条评价",
+    "testimonials": {
+      "title": "创作者喜爱",
+      "subtitle": "看看用户怎么说"
+    }
+  },
+  "FAQ": {
+    "title": "常见问题",
+    "subtitle": "关于 NanoVideo 的一切",
+    "contact": "还有其他问题？请联系我们",
+    "whatIs": {
+      "question": "什么是 NanoVideo？",
+      "answer": "NanoVideo 是一个 AI 驱动的视频生成平台，可在几分钟内将您的文字描述和图片转化为专业的精彩视频。使用 Sora 2、Veo 3.1、Wan 2.6 和 Seedance 等最先进的 AI 模型，任何人都可以无需剪辑技能创作出电影级质量的视频。"
+    },
+    "howToUse": {
+      "question": "如何生成视频？",
+      "answer": "只需输入您想要创建的视频的详细文字描述，可选择上传参考图片，选择您喜欢的 AI 模型和设置，然后点击生成。根据长度和复杂度，您的视频将在 2-5 分钟内完成。"
+    },
+    "aiModels": {
+      "question": "支持哪些 AI 模型？",
+      "answer": "我们支持 Sora 2（OpenAI 最新）、Veo 3.1（谷歌）、Wan 2.6 和 Seedance 1.5 Pro。每个模型都有独特优势 - Sora 2 擅长电影级质量，Veo 3.1 适合短视频，而 Wan 2.6 支持多种宽高比。"
+    },
+    "pricing": {
+      "question": "生成视频需要多少费用？",
+      "answer": "我们提供灵活定价，包含免费试用（5 个视频开始）。按视频付费价格根据时长和质量仅需几个积分起。订阅计划适合重度用户。查看我们的定价页面了解详细信息。"
+    },
+    "quality": {
+      "question": "支持什么视频质量和格式？",
+      "answer": "视频以高清（720P 到 1080P）生成。我们支持多种宽高比，包括 16:9（横屏）、9:16（竖屏）和 1:1（方形），以适应 YouTube、TikTok 和 Instagram 等不同平台。"
+    },
+    "commercial": {
+      "question": "生成的视频可以商用吗？",
+      "answer": "可以！您在 NanoVideo 上生成的所有视频都归您所有，可以随意使用 - 包括商业用途、社交媒体、广告等。您对创作的内容拥有完全权利。"
+    }
+  },
+  "Footer": {
+    "product": "产品",
+    "company": "公司",
+    "legal": "法律",
+    "copyright": "© {year} NanoVideo. 保留所有权利。"
+  },
+  "Credits": {
+    "title": "积分",
+    "balance": "积分余额",
+    "available": "可用",
+    "frozen": "冻结",
+    "used": "已使用",
+    "expiringSoon": "即将过期",
+    "buyCredits": "购买积分",
+    "history": "交易历史",
+    "pricing_title": "满足各种需求的方案",
+    "pricing_subtitle": "选择适合您创意工作流程的计划，从爱好者到专业工作室。",
+    "new_user_gift": "50",
+    "best_for_professionals": "最适合专业人士",
+    "perfect_for_beginners": "最适合初学者",
+    "feature_free_credits": "50 个积分开始",
+    "feature_basic_quality": "基础视频质量",
+    "feature_watermark": "带水印",
+    "feature_community_support": "社区支持",
+    "packages": {
+      "starter": {
+        "name": "入门积分包",
+        "description": "280 积分 - 适合试用体验"
+      },
+      "basic": {
+        "name": "基础版",
+        "description": "280 积分/月 - 适合轻度使用"
+      },
+      "pro": {
+        "name": "专业版",
+        "description": "960 积分/月 - 适合专业人士"
+      },
+      "team": {
+        "name": "旗舰版",
+        "description": "2,850 积分/月 - 适合重度用户"
+      },
+      "standard": {
+        "name": "标准积分包",
+        "description": "960 积分 - 性价比之选"
+      }
+    },
+    "features": {
+      "hd_videos": "高清视频生成",
+      "fast_generation": "快速生成",
+      "no_watermark": "无水印",
+      "commercial_use": "商业使用授权",
+      "priority_support": "优先支持",
+      "api_access": "API 访问",
+      "custom_models": "自定义 AI 模型"
+    }
+  },
+  "VideoGenerator": {
+    "selectModel": "选择模型",
+    "uploadImage": "上传图片",
+    "enterPrompt": "输入提示词",
+    "duration": "时长",
+    "aspectRatio": "宽高比",
+    "quality": "质量",
+    "estimateCredits": "预计积分",
+    "generate": "生成视频",
+    "regenerate": "重新生成",
+    "download": "下载",
+    "status": {
+      "pending": "等待中",
+      "generating": "生成中...",
+      "completed": "已完成",
+      "failed": "失败"
+    }
+  },
+  "PricingCards": {
+    "pricing": "定价",
+    "slogan": "简单透明的价格",
+    "onetime": "积分包",
+    "monthly": "按月",
+    "yearly": "按年",
+    "off_percent": "40% OFF",
+    "no_products": "暂无可用产品",
+    "per_year": "/年",
+    "per_month": "/月",
+    "monthly_bill": "按月付费",
+    "annual_bill": "按年付费",
+    "mo": "/月",
+    "annual_info": "/年",
+    "monthly_info": "每月",
+    "go_to_dashboard": "前往控制台",
+    "signup": "注册",
+    "contact": "获取支持。",
+    "contact_2": "我们随时为您提供帮助。",
+    "manage_subscription": "管理订阅",
+    "upgrade": "升级"
+  },
+  "PricingFaq": {
+    "faq": "常见问题",
+    "faq_detail": "查找关于我们定价的常见问题答案"
+  },
+  "Sidebar": {
+    "title": "导航菜单",
+    "upgradeTitle": "升级专业版",
+    "upgradeSubtitle": "解锁更快生成与更多额度"
+  },
+  "UpgradeModal": {
+    "default_title": "升级您的方案",
+    "default_description": "选择适合您的方案",
+    "insufficient_credits_title": "积分不足",
+    "insufficient_credits_description": "您需要至少 {credits} 积分来生成此视频。请购买积分包或升级方案以继续。",
+    "expired_title": "积分已过期",
+    "expired_description": "您的积分已过期。请购买新的积分包或订阅方案以继续创作。"
+  },
+  "UserAccountNav": {
+    "dashboard": "控制台",
+    "billing": "账单",
+    "settings": "设置",
+    "sign_out": "退出登录"
+  },
+  "NavBar": {
+    "login": "登录",
+    "signup": "注册"
+  },
+  "SignInModal": {
+    "signin_title": "登录您的账户",
+    "signin_subtitle": "立即开始使用 NanoVideo",
+    "privacy": "继续即表示您同意我们的服务条款和隐私政策。",
+    "continue_google": "使用 Google 继续",
+    "continue_email": "使用邮箱继续",
+    "or_continue_with": "或使用以下方式继续",
+    "email_placeholder": "name@example.com",
+    "terms_notice": "继续即表示您同意我们的服务条款和隐私政策。"
+  },
+  "MainNav": {
+    "introducing": "介绍 NanoVideo"
+  },
+  "SiteFooter": {
+    "copyright": "© {currentYear} NanoVideo. 保留所有权利。"
+  },
+  "Mail": {
+    "common": {
+      "team": "{name} 团队",
+      "copyright": "© {year} 保留所有权利。"
+    },
+    "welcome": {
+      "subject": "欢迎加入 NanoVideo！",
+      "greeting": "您好 {name}，",
+      "title": "欢迎来到 NanoVideo！",
+      "body": "感谢您注册 NanoVideo！我们很高兴您的加入。",
+      "features": "使用 NanoVideo，您可以：",
+      "featuresList": {
+        "generate": "在几分钟内生成精彩的 AI 视频",
+        "models": "使用 Sora 2、Veo 3.1 等多种 AI 模型",
+        "share": "随时随地下载和分享您的作品"
+      },
+      "cta": "开始创作视频",
+      "footer": "如果您有任何问题，欢迎随时联系我们的支持团队。"
+    },
+    "resetPassword": {
+      "subject": "重置您的密码",
+      "greeting": "您好 {name}，",
+      "title": "重置您的密码",
+      "body": "我们收到了您重置 NanoVideo 账户密码的请求。",
+      "instruction": "点击下方按钮重置您的密码：",
+      "button": "重置密码",
+      "validity": "此链接将在 30 分钟后过期，且只能使用一次。",
+      "security": "出于安全考虑，此链接将在 30 分钟后过期。",
+      "ignore": "如果您没有请求重置密码，可以安全地忽略此邮件。",
+      "footer": "如果您没有请求此操作，请忽略此邮件。"
+    },
+    "magicLink": {
+      "subject": "登录 NanoVideo",
+      "greeting": "您好 {name}，",
+      "title": "登录 NanoVideo",
+      "body": "我们收到了您登录 NanoVideo 账户的请求。",
+      "instruction": "点击下方按钮登录：",
+      "button": "登录",
+      "validity": "此链接将在 24 小时后过期。",
+      "security": "出于安全考虑，此链接只能使用一次。",
+      "footer": "如果您没有请求此操作，请忽略此邮件。"
+    }
+  },
+  "Emails": {
+    "welcome": {
+      "subject": "欢迎加入 NanoVideo！",
+      "greeting": "您好 {name}，",
+      "title": "欢迎来到 NanoVideo！",
+      "body": "感谢您注册 NanoVideo！我们很高兴您的加入。",
+      "features": "使用 NanoVideo，您可以：",
+      "featuresList": {
+        "generate": "在几分钟内生成精彩的 AI 视频",
+        "models": "使用 Sora 2、Veo 3.1 等多种 AI 模型",
+        "share": "随时随地下载和分享您的作品"
+      },
+      "cta": "开始创作视频",
+      "footer": "如果您有任何问题，欢迎随时联系我们的支持团队。",
+      "copyright": "© {year} NanoVideo. 保留所有权利。"
+    },
+    "resetPassword": {
+      "subject": "重置您的密码",
+      "greeting": "您好 {name}，",
+      "title": "重置您的密码",
+      "body": "我们收到了您重置 NanoVideo 账户密码的请求。",
+      "instruction": "点击下方按钮重置您的密码：",
+      "button": "重置密码",
+      "validity": "此链接将在 30 分钟后过期，且只能使用一次。",
+      "ignore": "如果您没有请求重置密码，可以安全地忽略此邮件。",
+      "security": "出于安全考虑，此链接将在 30 分钟后过期。",
+      "footer": "如果您没有请求此操作，请忽略此邮件。",
+      "copyright": "© {year} NanoVideo. 保留所有权利。"
+    }
+  },
+  "dashboard": {
+    "myCreations": {
+      "title": "我的创作",
+      "filter": {
+        "allStatus": "全部状态",
+        "all": "全部",
+        "completed": "已完成",
+        "processing": "生成中",
+        "generating": "生成中",
+        "failed": "失败",
+        "allModels": "全部模型",
+        "newest": "最新",
+        "oldest": "最旧"
+      },
+      "status": {
+        "pending": "等待中",
+        "generating": "生成中...",
+        "uploading": "上传中...",
+        "completed": "已完成",
+        "processing": "生成中...",
+        "failed": "失败"
+      },
+      "actions": {
+        "play": "播放",
+        "download": "下载",
+        "delete": "删除",
+        "retry": "重试",
+        "viewDetails": "查看详情",
+        "downloadSuccess": "开始下载",
+        "downloadError": "下载失败",
+        "deleteSuccess": "删除成功",
+        "deleteError": "删除失败",
+        "retrySuccess": "已开始重试",
+        "retryError": "重试失败"
+      },
+      "empty": {
+        "title": "暂无创作",
+        "description": "您生成的视频将显示在这里"
+      },
+      "deleteConfirm": {
+        "title": "删除视频？",
+        "message": "此操作无法撤销。",
+        "confirm": "删除",
+        "cancel": "取消"
+      },
+      "detail": {
+        "model": "模型",
+        "duration": "时长",
+        "aspectRatio": "宽高比",
+        "prompt": "提示词",
+        "createdAt": "创建时间",
+        "creditsUsed": "消耗积分"
+      }
+    },
+    "credits": {
+      "title": "积分",
+      "available": "可用积分",
+      "frozen": "冻结",
+      "used": "已用",
+      "buyCredits": "购买积分",
+      "history": "积分历史",
+      "loadMore": "加载更多",
+      "types": {
+        "new_user": "新用户赠送",
+        "order_pay": "积分包购买",
+        "subscription": "订阅充值",
+        "video_consume": "视频生成",
+        "refund": "退款",
+        "expired": "已过期",
+        "system_adjust": "管理员调整"
+      }
+    },
+    "settings": {
+      "title": "账单",
+      "account": "账户",
+      "email": "邮箱",
+      "userId": "用户ID",
+      "joined": "加入时间",
+      "billingHistory": "购买记录",
+      "status": {
+        "paid": "已支付",
+        "pending": "待支付",
+        "failed": "失败"
+      }
+    }
+  },
+  "VideoHistory": {
+    "title": "最近生成",
+    "demoTitle": "示例视频",
+    "generating": "正在生成视频...",
+    "download": "下载",
+    "copyLink": "复制链接",
+    "removeFromHistory": "从历史中移除",
+    "generationFailed": "生成失败"
+  },
+  "Faq": {
+    "title": "常见问题",
+    "subtitle": "关于 NanoVideo AI 视频生成器的一切信息。找不到答案？请联系我们的支持团队。",
+    "categories": [
+      {
+        "title": "入门指南",
+        "items": [
+          {
+            "q": "NanoVideo 是什么？",
+            "a": "NanoVideo 是一个独立的 AI 视频生成平台，将 Sora 2、Veo 3.1、Seedance、Wan 2.6 等多个第三方模型集成在同一个简洁界面之下。NanoVideo 与 OpenAI、Google、字节跳动、阿里巴巴均无隶属关系；相关模型名称均为各自所有者的商标。"
+          },
+          {
+            "q": "如何开始使用？",
+            "a": "只需访问 nanovideo.ai，创建一个免费账户，您将立即获得免费积分来开始生成视频。无需信用卡。您可以输入文本提示或上传图像，在几分钟内创建您的第一个 AI 视频。"
+          },
+          {
+            "q": "NanoVideo 可以免费使用吗？",
+            "a": "新用户可获得免费积分体验平台。之后可根据需要选择积分包或订阅方案。"
+          },
+          {
+            "q": "支持哪些视频格式？",
+            "a": "NanoVideo 支持多种宽高比（16:9、9:16、1:1），分辨率最高可达 1080p。可选时长取决于所选模型与套餐。"
+          }
+        ]
+      },
+      {
+        "title": "功能与能力",
+        "items": [
+          {
+            "q": "什么是文本生成视频？",
+            "a": "文本生成视频允许您用文字描述场景，您选择的 AI 模型将根据描述生成视频。提示越具体，效果越好。"
+          },
+          {
+            "q": "什么是图像生成视频？",
+            "a": "图像生成视频让您上传一张图像（照片、插图或 AI 生成的作品），所选模型会将其制作成视频，同时保持原始风格和构图。"
+          },
+          {
+            "q": "模型能生成音频吗？",
+            "a": "可以——取决于你选择的模型。Veo 3.1 和 Seedance 支持同步原生音频（音效、音乐与对白）。"
+          },
+          {
+            "q": "什么是多镜头叙事？",
+            "a": "多镜头叙事允许您创建具有多个场景和摄像机角度的视频，并始终保持视觉一致性——非常适合短片、广告和叙事内容。"
+          },
+          {
+            "q": "视频生成需要多长时间？",
+            "a": "大多数视频在 1-3 分钟内生成，具体取决于分辨率、时长和当前队列。720p 视频通常比 1080p 更快。专业版和旗舰版用户可享受优先处理。"
+          }
+        ]
+      },
+      {
+        "title": "定价与积分",
+        "items": [
+          {
+            "q": "积分如何使用？",
+            "a": "积分是生成视频使用的货币。不同设置消耗不同数量的积分——例如 5 秒 720p 视频比 10 秒 1080p 视频消耗更少。每个模型页展示其确切的积分费率。"
+          },
+          {
+            "q": "积分会过期吗？",
+            "a": "月订阅积分每个计费周期刷新；一次性积分包自购买起 365 天内有效。"
+          },
+          {
+            "q": "我可以获得退款吗？",
+            "a": "我们提供购买后 14 天内未使用积分的退款。请联系我们的支持团队 support@nanovideo.ai 寻求帮助。"
+          },
+          {
+            "q": "您接受哪些付款方式？",
+            "a": "我们通过安全支付提供商接受所有主要信用卡、借记卡和特定地区的付款方式。所有交易都是加密和安全的。"
+          },
+          {
+            "q": "我可以升级或降级我的计划吗？",
+            "a": "是的，您可以随时更改计划。升级时，您将立即获得新计划的积分。降级时，更改将在下一个计费周期生效。"
+          }
+        ]
+      },
+      {
+        "title": "技术问题",
+        "items": [
+          {
+            "q": "支持哪些浏览器？",
+            "a": "NanoVideo 适用于所有现代浏览器，包括 Chrome、Firefox、Safari 和 Edge。为获得最佳体验，建议使用最新版 Chrome 或 Firefox。"
+          },
+          {
+            "q": "我可以将生成的视频用于商业用途吗？",
+            "a": "是的！专业版及以上的订户拥有所有生成视频的完整商业使用权。您可以将它们用于营销、广告、社交媒体和其他商业项目。"
+          },
+          {
+            "q": "有 API 可用吗？",
+            "a": "是的，旗舰版计划（$79.9/月）提供 API 访问。API 支持文本生成视频、图像生成视频和 webhook 集成，用于自动化工作流程。"
+          },
+          {
+            "q": "有哪些 AI 模型可用？",
+            "a": "NanoVideo 集成了多个领先的第三方模型：Sora 2（OpenAI）、Veo 3.1（Google）、Seedance（字节跳动）和 Wan 2.6（阿里巴巴）。各模型各有优势——并排对比生成结果，为每个场景挑选最佳输出。"
+          }
+        ]
+      }
+    ],
+    "cta": {
+      "title": "还有问题？",
+      "description": "我们的支持团队随时为您提供帮助。",
+      "button": "联系支持"
+    }
+  },
+  "Compare": {
+    "title": "为什么选择 NanoVideo？",
+    "description": "看看我们与其他 AI 视频生成平台的对比",
+    "seedance": "NanoVideo",
+    "others": "其他平台",
+    "note": "基于 2024 年 AI 视频生成平台的典型功能对比"
+  },
+  "About": {
+    "title": "关于 NanoVideo",
+    "subtitle": "我们正在通过 AI 让人人都能进行专业视频创作——NanoVideo 是独立平台，与任何模型提供商无隶属关系。",
+    "mission": {
+      "title": "我们的使命",
+      "paragraph1": "视频是最有力的沟通形式，但专业级视频创作过去需要昂贵的设备、多年的训练和大量的时间投入。NanoVideo 改变了这一点。",
+      "paragraph2": "NanoVideo 是一个独立的 AI 视频平台，将多个第三方领先模型——包括 Sora 2、Veo 3.1、Seedance 和 Wan——集成在同一个简洁界面之下。无论你需要产品展示、社交媒体内容还是短片，NanoVideo 都能在几分钟内实现。"
+    },
+    "differentiators": {
+      "title": "我们的优势",
+      "videoArena": {
+        "title": "多模型一站式",
+        "description": "一份订阅，多个领先 AI 视频模型。并排对比生成结果，为每个场景挑选最佳输出——无需单独注册或订阅多家平台。"
+      },
+      "nativeAudio": {
+        "title": "原生音频",
+        "description": "通过集成的 Veo 3.1、Seedance 等模型，在生成视频的同时同步生成音频——音效、音乐与对白。"
+      },
+      "multiShot": {
+        "title": "多镜头叙事",
+        "description": "利用所集成模型的多镜头能力，创作多场景、角色一致的视频。"
+      },
+      "pricing": {
+        "title": "透明定价",
+        "description": "无隐藏费用，随时取消。基于积分的简单定价，适用于平台上所有模型。"
+      }
+    },
+    "stats": {
+      "title": "NanoVideo 数据一览",
+      "credits": "新用户免费积分",
+      "resolution": "最高 1080p 输出",
+      "ranking": "已集成的 AI 视频模型"
+    },
+    "cta": {
+      "title": "准备好创作了吗？",
+      "description": "加入 NanoVideo，把想法变成惊艳视频——通过一个独立界面，使用全球领先的 AI 模型。",
+      "startButton": "开始创作",
+      "pricingButton": "查看定价"
+    }
+  },
+  "AcceptableUsePolicy": {
+    "title": "可接受使用政策",
+    "lastUpdated": "最后更新",
+    "sections": [
+      {
+        "title": "1. 概述",
+        "content": "本可接受使用政策（AUP）概述了使用 NanoVideo（一个 AI 驱动的视频生成平台）的规则和指南。使用我们的服务即表示您同意遵守本政策。违规可能导致账户暂停或终止。"
+      },
+      {
+        "title": "2. 禁止内容",
+        "intro": "您不得使用 NanoVideo 生成以下内容：",
+        "subsections": [
+          {
+            "title": "2.1 色情内容（NSFW）",
+            "items": [
+              "包含裸露、色情或色情内容",
+              "描绘性行为或性暴力",
+              "生成色情或恋物内容",
+              "创建真实人物的深度伪造色情或色情图像/视频"
+            ]
+          },
+          {
+            "title": "2.2 暴力和伤害",
+            "items": [
+              "描绘图形暴力、血腥或流血",
+              "显示现实世界的暴行、折磨或虐待",
+              "鼓励自残或自杀",
+              "推广危险活动或非法行为"
+            ]
+          },
+          {
+            "title": "2.3 仇恨言论和歧视",
+            "items": [
+              "包含仇恨言论或歧视性语言",
+              "推广种族主义、性别歧视、恐同或其他形式的歧视",
+              "基于种族、宗教、残疾、年龄、国籍、退伍军人身份、性取向、性别或性别认同进行攻击或贬低"
+            ]
+          },
+          {
+            "title": "2.4 骚扰和欺凌",
+            "items": [
+              "针对个人进行骚扰或欺凌",
+              "创建旨在嘲笑、羞辱或攻击特定人群的内容",
+              "促进人肉搜索或侵犯隐私"
+            ]
+          },
+          {
+            "title": "2.5 虚假信息和欺诈",
+            "items": [
+              "创建旨在欺骗或欺诈的深度伪造",
+              "生成虚假新闻、虚假信息或宣传",
+              "为欺诈目的冒充个人或组织",
+              "创建欺骗性政治内容"
+            ]
+          },
+          {
+            "title": "2.6 隐私和权利侵犯",
+            "items": [
+              "未经同意使用他人肖像",
+              "侵犯隐私权或公开权",
+              "侵犯知识产权",
+              "包含机密或私人信息"
+            ]
+          },
+          {
+            "title": "2.7 非法活动",
+            "items": [
+              "推广或协助非法活动",
+              "创建与非法药物、武器或管制商品相关的内容",
+              "协助网络犯罪或欺诈"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "3. 内容审核",
+        "intro": "NanoVideo 使用自动化内容审核系统来筛选所有视频生成请求并防止创建禁止内容。",
+        "important": "重要",
+        "reserveRight": "我们保留以下权利：",
+        "rights": [
+          "无需事先通知即可阻止或拒绝任何视频生成请求",
+          "审核和审核用户生成的内容",
+          "在法律要求时向执法部门报告违规行为",
+          "与支付处理商和监管机构合作"
+        ]
+      },
+      {
+        "title": "4. 用户责任",
+        "intro": "作为 NanoVideo 的用户，您同意：",
+        "items": [
+          "仅将服务用于合法目的",
+          "遵守所有适用的法律法规",
+          "尊重他人的权利和尊严",
+          "创建账户时提供准确信息",
+          "保护您的账户并防止未经授权的访问",
+          "对使用我们服务创建的内容承担责任"
+        ]
+      },
+      {
+        "title": "5. 执法和后果",
+        "intro": "违反本可接受使用政策可能导致：",
+        "consequences": [
+          {
+            "type": "警告",
+            "description": "首次违规可能会收到警告"
+          },
+          {
+            "type": "内容删除",
+            "description": "禁止内容将被删除"
+          },
+          {
+            "type": "账户暂停",
+            "description": "暂时暂停服务访问"
+          },
+          {
+            "type": "账户终止",
+            "description": "严重或重复违规将永久关闭账户"
+          },
+          {
+            "type": "法律行动",
+            "description": "我们可能会与执法部门合作处理非法活动"
+          }
+        ],
+        "outro": "我们保留采取我们认为适当的行动来保护我们的平台、用户和公众的权利。"
+      },
+      {
+        "title": "6. 报告违规",
+        "content": "如果您认为有人正在使用 NanoVideo 违反本政策，请联系我们：",
+        "followUp": "请提供有关违规行为的详细信息以及任何相关证据。我们会审查所有报告并采取适当行动。"
+      },
+      {
+        "title": "7. 政策更新",
+        "content": "我们可能会不时更新本可接受使用政策。重大变更将通过电子邮件或我们平台上的显着通知公布。更改后继续使用服务即表示接受更新后的政策。"
+      },
+      {
+        "title": "8. 联系我们",
+        "intro": "如有关于本政策的疑问或要报告违规行为，请联系我们：",
+        "email": "电子邮件",
+        "website": "网站"
+      }
+    ]
+  }
+}
