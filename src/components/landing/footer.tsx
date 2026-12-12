@@ -95,6 +95,11 @@ export function LandingFooter() {
           <p>© {currentYear} AI Room Design Pro (airoomdesign.pro). All rights reserved.</p>
           <p>Commercial &amp; real estate listing usage rights included with paid credit packs.</p>
         </div>
+        <p className="mt-3 text-center text-[11px] leading-relaxed text-muted-foreground/80 sm:text-left">
+          AI Models Disclosure: Powered by third-party AI image generation models including Nano Banana 2 (Gemini Image),
+          GPT Image, and Flux Kontext Pro via encrypted APIs. AI Room Design Pro is an independent platform and is not
+          affiliated with Google, OpenAI, or Black Forest Labs.
+        </p>
       </div>
     </footer>
   );
