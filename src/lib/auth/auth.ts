@@ -332,6 +332,12 @@ export const auth = betterAuth({
   // Base Configuration
   baseURL: env.NEXT_PUBLIC_APP_URL,
   basePath: "/api/auth",
+  trustedOrigins: [
+    "https://airoomdesign.pro",
+    "https://www.airoomdesign.pro",
+    "https://airoomdesign-one.vercel.app",
+    "http://localhost:3000",
+  ],
   secret: env.BETTER_AUTH_SECRET,
   logger: debugLogger,
 

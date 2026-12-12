@@ -39,16 +39,95 @@ function buildArchitecturalPrompt(body: GenerateRequestBody): string {
   return `${modeTask} ${preservation} Style direction: ${stylePreset.promptHint}.${extra} Output a single ultra-photorealistic 4K architectural photograph with natural lighting, accurate shadows, zero text, zero watermarks, and no collage or split frames.`;
 }
 
-function parseDataUrl(dataUrl: string): { mimeType: string; base64: string } | null {
-  const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
-  if (!match) return null;
-  return { mimeType: match[1], base64: match[2] };
+async function generateWithEvolink(
+  apiKey: string,
+  prompt: string,
+  imageInput: string
+): Promise<{ resultImageUrl?: string; model?: string; error?: string; status?: number }> {
+  const models = process.env.EVOLINK_IMAGE_MODEL
+    ? [process.env.EVOLINK_IMAGE_MODEL]
+    : ["nano-banana-2-lite", "gemini-2.5-flash-image", "gpt-4o-image", "flux-kontext-pro"];
+
+  let lastErr = "EvoLink image generation failed";
+  let lastStatus = 502;
+
+  for (const model of models) {
+    const createRes = await fetch("https://api.evolink.ai/v1/images/generations", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model,
+        prompt,
+        size: "4:3",
+        quality: "2K",
+        image_urls: [imageInput],
+      }),
+    });
+
+    if (!createRes.ok) {
+      lastStatus = createRes.status;
+      const errTxt = await createRes.text();
+      lastErr = errTxt.slice(0, 240);
+      console.error("[room/generate][evolink] create error:", model, createRes.status, lastErr);
+      if (createRes.status === 401 || createRes.status === 402 || createRes.status === 429) {
+        return { error: lastErr, status: lastStatus, model };
+      }
+      continue;
+    }
+
+    const created = await createRes.json();
+    // Synchronous image URL response
+    const directUrl =
+      created?.data?.[0]?.url ||
+      created?.results?.[0] ||
+      created?.image_url ||
+      created?.url;
+    if (directUrl) {
+      return { resultImageUrl: directUrl, model };
+    }
+
+    // Asynchronous task polling
+    const taskId = created?.id || created?.task_id || created?.data?.id;
+    if (!taskId) {
+      lastErr = "EvoLink returned no task ID";
+      continue;
+    }
+
+    for (let i = 0; i < 24; i++) {
+      await new Promise((r) => setTimeout(r, 2000));
+      const pollRes = await fetch(`https://api.evolink.ai/v1/tasks/${taskId}`, {
+        headers: { Authorization: `Bearer ${apiKey}` },
+      });
+      if (!pollRes.ok) continue;
+      const poll = await pollRes.json();
+      const st = String(poll?.status || poll?.data?.status || "").toLowerCase();
+      if (st === "completed" || st === "succeeded" || st === "success") {
+        const resArr = poll?.results || poll?.data?.results || poll?.output || [];
+        const first = Array.isArray(resArr) ? resArr[0] : resArr;
+        const url = typeof first === "string" ? first : first?.url;
+        if (url) return { resultImageUrl: url, model };
+        return { error: "Task completed without output image URL", status: 502, model };
+      }
+      if (st === "failed" || st === "error" || st === "cancelled") {
+        return {
+          error: poll?.error?.message || poll?.message || "EvoLink image task failed",
+          status: 502,
+          model,
+        };
+      }
+    }
+    return { error: "EvoLink image generation timed out", status: 504, model };
+  }
+
+  return { error: lastErr, status: lastStatus };
 }
 
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as GenerateRequestBody;
-
     if (!body.imageDataUrl) {
       return NextResponse.json(
         { error: "Please upload a room or yard photo first." },
@@ -58,124 +137,39 @@ export async function POST(req: NextRequest) {
 
     const prompt = buildArchitecturalPrompt(body);
 
-    // Resolve image base64 (either data URL from client canvas or remote sample URL)
-    let parsed = parseDataUrl(body.imageDataUrl);
-    if (!parsed && body.imageDataUrl.startsWith("https://")) {
-      const imgRes = await fetch(body.imageDataUrl);
-      if (!imgRes.ok) {
-        return NextResponse.json(
-          { error: "Could not load the selected sample image." },
-          { status: 400 }
-        );
+    // 1. Primary: EvoLink Image-to-Image (uses existing funded EVOLINK_API_KEY)
+    const evolinkKey = process.env.EVOLINK_API_KEY;
+    if (evolinkKey) {
+      const evo = await generateWithEvolink(evolinkKey, prompt, body.imageDataUrl);
+      if (evo.resultImageUrl) {
+        return NextResponse.json({
+          success: true,
+          provider: "evolink",
+          model: evo.model,
+          resultImageUrl: evo.resultImageUrl,
+          mode: body.mode,
+          styleId: body.styleId,
+          spaceType: body.spaceType,
+        });
       }
-      const mimeType = imgRes.headers.get("content-type") || "image/jpeg";
-      const buf = Buffer.from(await imgRes.arrayBuffer());
-      parsed = { mimeType, base64: buf.toString("base64") };
-    }
-
-    if (!parsed) {
-      return NextResponse.json(
-        { error: "Unsupported image format. Please upload a JPG, PNG, or WebP photo." },
-        { status: 400 }
-      );
-    }
-
-    const geminiKey = process.env.GEMINI_API_KEY;
-    if (!geminiKey) {
       return NextResponse.json(
         {
-          error:
-            "AI image engine is initializing (GEMINI_API_KEY not configured on server yet). Add GEMINI_API_KEY in Vercel Environment Variables to enable live 4K redesigns.",
-          code: "ENGINE_NOT_CONFIGURED",
-        },
-        { status: 503 }
-      );
-    }
-
-    const candidateModels = process.env.GEMINI_IMAGE_MODEL
-      ? [process.env.GEMINI_IMAGE_MODEL]
-      : [
-          "gemini-2.5-flash-image",
-          "gemini-3.1-flash-image",
-          "gemini-2.0-flash-exp-image-generation",
-        ];
-
-    let data: { candidates?: Array<{ content?: { parts?: Array<{ inlineData?: { data?: string; mimeType?: string } }> } }> } | null = null;
-    let lastStatus = 502;
-    let usedModel = candidateModels[0];
-
-    for (const model of candidateModels) {
-      usedModel = model;
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
-      const geminiRes = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": geminiKey,
-        },
-        body: JSON.stringify({
-          contents: [
-            {
-              role: "user",
-              parts: [
-                { text: prompt },
-                {
-                  inlineData: {
-                    mimeType: parsed.mimeType,
-                    data: parsed.base64,
-                  },
-                },
-              ],
-            },
-          ],
-          generationConfig: {
-            responseModalities: ["TEXT", "IMAGE"],
-          },
-        }),
-      });
-
-      if (geminiRes.ok) {
-        data = await geminiRes.json();
-        break;
-      }
-      lastStatus = geminiRes.status;
-      const errText = await geminiRes.text();
-      console.error("[room/generate] Gemini error:", model, geminiRes.status, errText.slice(0, 300));
-      if (geminiRes.status !== 404) break;
-    }
-
-    if (!data) {
-      return NextResponse.json(
-        {
-          error: "Image generation failed upstream. Please try again in a few seconds.",
-          status: lastStatus,
-          model: usedModel,
+          error: evo.error || "EvoLink image generation failed.",
+          status: evo.status || 502,
+          model: evo.model,
+          provider: "evolink",
         },
         { status: 502 }
       );
     }
-    const parts = data?.candidates?.[0]?.content?.parts ?? [];
-    const imgPart = parts.find(
-      (p: { inlineData?: { data?: string; mimeType?: string } }) => p?.inlineData?.data
+
+    return NextResponse.json(
+      {
+        error: "AI image engine is initializing (EVOLINK_API_KEY not configured yet).",
+        code: "ENGINE_NOT_CONFIGURED",
+      },
+      { status: 503 }
     );
-
-    if (!imgPart?.inlineData?.data) {
-      return NextResponse.json(
-        { error: "The model returned no redesigned image. Try a clearer room or yard photo." },
-        { status: 502 }
-      );
-    }
-
-    const outMime = imgPart.inlineData.mimeType || "image/png";
-    const resultImageUrl = `data:${outMime};base64,${imgPart.inlineData.data}`;
-
-    return NextResponse.json({
-      success: true,
-      resultImageUrl,
-      mode: body.mode,
-      styleId: body.styleId,
-      spaceType: body.spaceType,
-    });
   } catch (err) {
     console.error("[room/generate] Unexpected error:", err);
     return NextResponse.json(
