@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { DESIGN_STYLES, type DesignMode } from "@/config/room-presets";
 
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 interface GenerateRequestBody {
   mode: DesignMode;
@@ -96,7 +96,7 @@ async function generateWithEvolink(
       continue;
     }
 
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 45; i++) {
       await new Promise((r) => setTimeout(r, 2000));
       const pollRes = await fetch(`https://api.evolink.ai/v1/tasks/${taskId}`, {
         headers: { Authorization: `Bearer ${apiKey}` },
