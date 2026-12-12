@@ -1,7 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
+import { headers } from "next/headers";
+import { nanoid } from "nanoid";
+import { auth } from "@/lib/auth/auth";
+import { creditService } from "@/services/credit";
 import { DESIGN_STYLES, type DesignMode } from "@/config/room-presets";
 
 export const maxDuration = 120;
+const ROOM_RENDER_CREDITS = 10;
 
 interface GenerateRequestBody {
   mode: DesignMode;
@@ -126,7 +131,17 @@ async function generateWithEvolink(
 }
 
 export async function POST(req: NextRequest) {
+  let heldJobId: string | null = null;
   try {
+    const session = await auth.api.getSession({ headers: await headers() });
+    const userId = session?.user?.id;
+    if (!userId) {
+      return NextResponse.json(
+        { error: "Please sign in with Google to generate AI room designs (free trial credits included).", code: "UNAUTHORIZED" },
+        { status: 401 }
+      );
+    }
+
     const body = (await req.json()) as GenerateRequestBody;
     if (!body.imageDataUrl) {
       return NextResponse.json(
@@ -135,45 +150,79 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const prompt = buildArchitecturalPrompt(body);
+    // Ensure new users receive their one-time free trial credits (idempotent)
+    await creditService.grantNewUserCredits(userId).catch(() => {});
 
-    // 1. Primary: EvoLink Image-to-Image (uses existing funded EVOLINK_API_KEY)
     const evolinkKey = process.env.EVOLINK_API_KEY;
-    if (evolinkKey) {
-      const evo = await generateWithEvolink(evolinkKey, prompt, body.imageDataUrl);
-      if (evo.resultImageUrl) {
-        return NextResponse.json({
-          success: true,
-          provider: "evolink",
-          model: evo.model,
-          resultImageUrl: evo.resultImageUrl,
-          mode: body.mode,
-          styleId: body.styleId,
-          spaceType: body.spaceType,
-        });
-      }
+    if (!evolinkKey) {
       return NextResponse.json(
         {
-          error: evo.error || "EvoLink image generation failed.",
-          status: evo.status || 502,
-          model: evo.model,
-          provider: "evolink",
+          error: "AI image engine is initializing (EVOLINK_API_KEY not configured yet).",
+          code: "ENGINE_NOT_CONFIGURED",
         },
-        { status: 502 }
+        { status: 503 }
       );
     }
 
+    // Freeze credits before calling upstream AI provider
+    const jobId = `room_${nanoid(16)}`;
+    try {
+      await creditService.freeze({
+        userId,
+        credits: ROOM_RENDER_CREDITS,
+        videoUuid: jobId,
+      });
+      heldJobId = jobId;
+    } catch (freezeErr) {
+      const msg = freezeErr instanceof Error ? freezeErr.message : "Insufficient credits";
+      return NextResponse.json(
+        { error: `${msg}. Purchase a one-time credit pack at /pricing.`, code: "INSUFFICIENT_CREDITS" },
+        { status: 402 }
+      );
+    }
+
+    const prompt = buildArchitecturalPrompt(body);
+
+    // Primary: EvoLink Image-to-Image (uses dedicated EVOLINK_API_KEY)
+    const evo = await generateWithEvolink(evolinkKey, prompt, body.imageDataUrl);
+    if (evo.resultImageUrl) {
+      await creditService.settle(jobId);
+      heldJobId = null;
+      const balance = await creditService.getBalance(userId).catch(() => null);
+      return NextResponse.json({
+        success: true,
+        provider: "evolink",
+        model: evo.model,
+        resultImageUrl: evo.resultImageUrl,
+        mode: body.mode,
+        styleId: body.styleId,
+        spaceType: body.spaceType,
+        creditsUsed: ROOM_RENDER_CREDITS,
+        availableCredits: balance?.availableCredits ?? null,
+      });
+    }
+
+    // Upstream failed -> release frozen credits immediately
+    await creditService.release(jobId).catch(() => {});
+    heldJobId = null;
+
     return NextResponse.json(
       {
-        error: "AI image engine is initializing (EVOLINK_API_KEY not configured yet).",
-        code: "ENGINE_NOT_CONFIGURED",
+        error: evo.error || "EvoLink image generation failed. Frozen credits have been released.",
+        status: evo.status || 502,
+        model: evo.model,
+        provider: "evolink",
+        creditsRefunded: ROOM_RENDER_CREDITS,
       },
-      { status: 503 }
+      { status: 502 }
     );
   } catch (err) {
+    if (heldJobId) {
+      await creditService.release(heldJobId).catch(() => {});
+    }
     console.error("[room/generate] Unexpected error:", err);
     return NextResponse.json(
-      { error: "Unexpected error while redesigning photo." },
+      { error: "Unexpected error while redesigning photo. Any frozen credits have been released." },
       { status: 500 }
     );
   }
