@@ -51,7 +51,7 @@ export function getWaffoClient(): WaffoClientLike {
 }
 
 export function getWaffoStoreId(): string {
-  return process.env.WAFFO_STORE_ID?.trim() || "STO_7IjoFM0FL67yWwAD3IbdH2";
+  return process.env.WAFFO_STORE_ID?.trim() || "STO_0TbszkFU9q4iz0fjv9IM07";
 }
 
 export type { WaffoPancake };

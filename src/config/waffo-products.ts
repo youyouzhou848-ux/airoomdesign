@@ -24,15 +24,15 @@ export interface WaffoProductMapping {
 }
 
 export const WAFFO_PRODUCTS: Record<string, WaffoProductMapping> = {
-  "basic-monthly": { key: "basic-monthly", name: "Basic Plan", productType: "subscription", priceUsd: 9.9, credits: 280, period: "month", expiryDays: 30, waffoProductId: "PROD_2kqxfGntxJTx97fkm8stz2" },
-  "pro-monthly": { key: "pro-monthly", name: "Pro Plan", productType: "subscription", priceUsd: 29.9, credits: 960, period: "month", expiryDays: 30, waffoProductId: "PROD_2poA9clS5k9ywiU7Rg7Btc" },
-  "ultimate-monthly": { key: "ultimate-monthly", name: "Ultimate Plan", productType: "subscription", priceUsd: 79.9, credits: 2850, period: "month", expiryDays: 30, waffoProductId: "PROD_1qdm5bcO08ySYHM6orWSEc" },
-  "basic-yearly": { key: "basic-yearly", name: "Basic Plan (Yearly)", productType: "subscription", priceUsd: 99, credits: 3360, period: "year", expiryDays: 30, waffoProductId: "PROD_3dQjm8FD1xndvA8QljMWSt" },
-  "pro-yearly": { key: "pro-yearly", name: "Pro Plan (Yearly)", productType: "subscription", priceUsd: 299, credits: 11520, period: "year", expiryDays: 30, waffoProductId: "PROD_6dtsCljPcnioPx7XhAvMP3" },
-  "ultimate-yearly": { key: "ultimate-yearly", name: "Ultimate Plan (Yearly)", productType: "subscription", priceUsd: 799, credits: 34200, period: "year", expiryDays: 30, waffoProductId: "PROD_1krgA4uluK1iAynGcGAIvR" },
-  "starter-pack": { key: "starter-pack", name: "Starter Pack", productType: "onetime", priceUsd: 14.9, credits: 280, expiryDays: 365, waffoProductId: "PROD_0OeVwXFMToLcnt5FJYpNzk" },
-  "standard-pack": { key: "standard-pack", name: "Standard Pack", productType: "onetime", priceUsd: 39.9, credits: 960, expiryDays: 365, waffoProductId: "PROD_52BGkQ9r3jv1YtI3B9a05y" },
-  "pro-pack": { key: "pro-pack", name: "Pro Pack", productType: "onetime", priceUsd: 99.9, credits: 2850, expiryDays: 365, waffoProductId: "PROD_37JfXnWxCP9I7x4ulrCsVJ" },
+  "basic-monthly": { key: "basic-monthly", name: "Basic Plan", productType: "subscription", priceUsd: 9.9, credits: 280, period: "month", expiryDays: 30, waffoProductId: null },
+  "pro-monthly": { key: "pro-monthly", name: "Pro Plan", productType: "subscription", priceUsd: 29.9, credits: 960, period: "month", expiryDays: 30, waffoProductId: null },
+  "ultimate-monthly": { key: "ultimate-monthly", name: "Ultimate Plan", productType: "subscription", priceUsd: 79.9, credits: 2850, period: "month", expiryDays: 30, waffoProductId: null },
+  "basic-yearly": { key: "basic-yearly", name: "Basic Plan (Yearly)", productType: "subscription", priceUsd: 99, credits: 3360, period: "year", expiryDays: 30, waffoProductId: null },
+  "pro-yearly": { key: "pro-yearly", name: "Pro Plan (Yearly)", productType: "subscription", priceUsd: 299, credits: 11520, period: "year", expiryDays: 30, waffoProductId: null },
+  "ultimate-yearly": { key: "ultimate-yearly", name: "Ultimate Plan (Yearly)", productType: "subscription", priceUsd: 799, credits: 34200, period: "year", expiryDays: 30, waffoProductId: null },
+  "starter-pack": { key: "starter-pack", name: "Starter Pack", productType: "onetime", priceUsd: 14.9, credits: 280, expiryDays: 365, waffoProductId: "PROD_4AUGi7uWL0ziaVl0EYoKS1" },
+  "standard-pack": { key: "standard-pack", name: "Standard Pack", productType: "onetime", priceUsd: 39.9, credits: 960, expiryDays: 365, waffoProductId: "PROD_6FzX91suSMf7fT2NpopzNB" },
+  "pro-pack": { key: "pro-pack", name: "Pro Studio Pack", productType: "onetime", priceUsd: 99.9, credits: 2850, expiryDays: 365, waffoProductId: "PROD_5RCckuou53w2KtdXBd5Xzx" },
 };
 
 export function getWaffoProductByKey(key: string): WaffoProductMapping | null {
