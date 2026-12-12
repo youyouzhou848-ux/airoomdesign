@@ -83,8 +83,8 @@ export default function TermsOfServicePage() {
             There are no recurring subscriptions and no automatic renewal charges.
           </p>
           <p>
-            <strong>Credits Never Expire:</strong> Purchased credits remain in your account indefinitely and do not
-            expire as long as your account remains active.
+            <strong>Credit Validity (365 Days):</strong> Purchased credits from one-time credit packs are valid for{" "}
+            <strong>365 days</strong> from the date of purchase.
           </p>
           <p>
             <strong>Payment Processing:</strong> All orders are processed securely by our Merchant of Record,

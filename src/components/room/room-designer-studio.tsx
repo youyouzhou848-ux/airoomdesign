@@ -178,7 +178,7 @@ export function RoomDesignerStudio({ initialMode = "room" }: StudioProps) {
         </div>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-          <span>No subscription required · Credits never expire</span>
+          <span>No subscription required · Credits valid for 365 days</span>
         </div>
       </div>
 
@@ -434,8 +434,8 @@ export function RoomDesignerStudio({ initialMode = "room" }: StudioProps) {
               <span className="font-semibold text-foreground">
                 One-Time Credit Packs:
               </span>{" "}
-              30 HD renders for <span className="font-bold text-emerald-500">$4.99</span> · 75 renders for{" "}
-              <span className="font-bold text-emerald-500">$9.99</span> (Never expire)
+              Starter Pack: 280 credits for <span className="font-bold text-emerald-500">$14.90</span> · Standard Pack: 960 credits for{" "}
+              <span className="font-bold text-emerald-500">$39.90</span> (Valid for 365 days)
             </div>
             <div className="flex items-center gap-2">
               {resultImage && (

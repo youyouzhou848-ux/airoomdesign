@@ -49,7 +49,7 @@ export default function PrivacyPolicyPage() {
         <h2>3. How We Use Your Data</h2>
         <p>
           We use your data strictly to generate AI room and landscape redesign images, manage your account and
-          non-expiring credit balance, fulfill one-time credit pack orders, prevent abuse, and respond to customer
+          365-day credit balance, fulfill one-time credit pack orders, prevent abuse, and respond to customer
           support requests.
         </p>
 

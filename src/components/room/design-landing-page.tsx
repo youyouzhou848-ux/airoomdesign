@@ -36,8 +36,8 @@ export function DesignLandingPage({
     url: "https://airoomdesign.pro",
     offers: {
       "@type": "AggregateOffer",
-      lowPrice: "4.99",
-      highPrice: "19.99",
+      lowPrice: "14.90",
+      highPrice: "99.90",
       priceCurrency: "USD",
     },
   };
@@ -98,7 +98,7 @@ export function DesignLandingPage({
             Built for Real Projects — Not Monthly Subscription Traps
           </h2>
           <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-            Most homeowners remodel one room or yard at a time. Pay once for non-expiring credits
+            Most homeowners remodel one room or yard at a time. Pay once for 365-day credit packs
             instead of forgetting a $29/month auto-renewal.
           </p>
         </div>
@@ -213,7 +213,7 @@ export function DesignLandingPage({
                   Ready for watermark-free 4K downloads?
                 </div>
                 <div className="text-xs text-muted-foreground">
-                  One-time credit packs start at $4.99 — never expire, commercial rights included.
+                  One-time credit packs start at $14.90 (280 credits) — valid for 365 days, commercial rights included.
                 </div>
               </div>
             </div>

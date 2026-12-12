@@ -27,7 +27,7 @@ export default function AiLandscapeDesignPage() {
         },
         {
           title: "Landscapers & Contractors",
-          desc: "Show homeowners 3 visual concepts during the first site visit to close landscaping quotes faster—using $9.99 one-time credit packs.",
+          desc: "Show homeowners 3 visual concepts during the first site visit to close landscaping quotes faster—using one-time credit packs starting at $14.90 (280 credits, valid for 365 days).",
         },
       ]}
       faqs={[

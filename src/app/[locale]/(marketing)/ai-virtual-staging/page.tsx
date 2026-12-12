@@ -33,7 +33,7 @@ export default function AiVirtualStagingPage() {
       faqs={[
         {
           q: "How much does AI virtual staging cost compared to traditional staging?",
-          a: "Traditional virtual staging costs $25–$40 per photo. With our $9.99 one-time pack (75 credits), each HD staged room costs roughly $0.13.",
+          a: "Traditional virtual staging costs $25–$40 per photo. With our Starter Pack ($14.90 one-time for 280 credits, valid for 365 days), you can stage dozens of rooms for a fraction of the cost.",
         },
         {
           q: "Are MLS and commercial listing rights included?",

@@ -53,7 +53,7 @@ export function LandingFooter() {
             <NanoVideoLogo variant="icon-text" href={`/${locale}`} />
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Instant AI Room Design, Backyard &amp; Landscape Generator, and Real Estate Virtual
-              Staging from one photo. Pay-as-you-go non-expiring credit packs with zero
+              Staging from one photo. Pay-as-you-go one-time credit packs (valid for 365 days) with zero
               subscription traps.
             </p>
             <p className="mt-3 text-sm text-muted-foreground">
