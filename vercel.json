@@ -2,7 +2,7 @@
   "github": {
     "silent": true
   },
-  "buildCommand": "pnpm build",
+  "buildCommand": "pnpm exec drizzle-kit push --force && pnpm build",
   "installCommand": "pnpm install",
   "framework": "nextjs"
 }
