@@ -1,7 +1,3 @@
-/**
- * Site configuration
- * Central place for website settings, auth providers, and features
- */
 export interface SiteConfig {
   name: string;
   description: string;
@@ -23,12 +19,13 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  name: "NanoVideo",
-  description: "AI Video Generation Platform - Create stunning videos with Sora 2, Veo 3.1, and more",
-  url: process.env.NEXT_PUBLIC_APP_URL || "https://nanovideo.ai",
+  name: "AI Room Design Pro",
+  description:
+    "Redesign any room, backyard, or empty property from a single photo in seconds. 12+ interior & landscape styles, HD downloads, one-time credit packs with no subscription trap.",
+  url: process.env.NEXT_PUBLIC_APP_URL || "https://airoomdesign.pro",
   ogImage: "",
   links: {
-    github: "https://github.com/your-org/nanovideo",
+    twitter: "https://x.com/youyouzhou88",
   },
   auth: {
     enableGoogleLogin: true,
@@ -36,11 +33,10 @@ export const siteConfig: SiteConfig = {
     defaultProvider: "google",
   },
   routes: {
-    defaultLoginRedirect: "/dashboard",
+    defaultLoginRedirect: "/",
   },
 };
 
-// Helper to get enabled auth providers
 export function getEnabledAuthProviders() {
   const providers: string[] = [];
   if (siteConfig.auth.enableGoogleLogin) providers.push("google");

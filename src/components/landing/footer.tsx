@@ -1,72 +1,43 @@
 "use client";
 
-import { Github, Twitter, Heart } from "lucide-react";
-import { useTranslations, useLocale } from "next-intl";
-
+import { useLocale } from "next-intl";
 import { LocaleLink } from "@/i18n/navigation";
 import { NanoVideoLogo } from "@/components/nanovideo-logo";
 
-interface FooterLink {
-  title: string;
-  href: string;
-  badge?: string;
-}
-
-interface FooterSection {
-  title: string;
-  links: FooterLink[];
-}
-
 export function LandingFooter() {
-  const t = useTranslations("Footer");
   const locale = useLocale();
   const currentYear = new Date().getFullYear();
 
-  // Pollo-inspired 4-column SEO internal link matrix so every page passes authority
-  // to all core generators, frontier model pages, comparison pages and free prompt tools.
-  const footerSections: FooterSection[] = [
+  const footerSections = [
     {
-      title: "AI Video Tools",
+      title: "AI Design Tools",
       links: [
-        { title: "Text to Video", href: "/text-to-video" },
-        { title: "Image to Video", href: "/image-to-video" },
-        { title: "Reference to Video", href: "/reference-to-video" },
-        { title: "Wan 3.0 Image to Video", href: "/wan-3/image-to-video" },
-        { title: "Veo 3.1 JSON Prompt Builder", href: "/tools/veo-3-1-json-prompt-generator", badge: "Free" },
-        { title: "Wan 3.0 Prompt Generator", href: "/tools/wan-3-prompt-generator", badge: "Free" },
-        { title: "Veo 3.1 Start & End Frame Guide", href: "/tools/veo-3-1-start-end-frame-guide" },
+        { title: "AI Room Design", href: "/" },
+        { title: "AI Landscape Design", href: "/ai-landscape-design", badge: "Hot" },
+        { title: "AI Virtual Staging", href: "/ai-virtual-staging" },
+        { title: "AI Exterior Design", href: "/ai-exterior-design" },
       ],
     },
     {
-      title: "AI Video Models",
+      title: "Popular Styles",
       links: [
-        { title: "All AI Video Models", href: "/models" },
-        { title: "Happy Wan 1.0 (Wan 4.0)", href: "/happy-wan", badge: "Hot" },
-        { title: "Gemini Omni 1.2 Flash", href: "/gemini-omni-flash", badge: "New" },
-        { title: "Veo 3.1", href: "/veo-3-1" },
-        { title: "Veo 3.1 Lite", href: "/veo-3-1-lite" },
-        { title: "Wan 3.0", href: "/wan-3" },
-        { title: "Seedance 2.5", href: "/seedance-2-5" },
-        { title: "Kling 4.0", href: "/kling-4" },
-        { title: "FLUX 3.1 Video", href: "/flux-3-1-video", badge: "Soon" },
-        { title: "Sora 2", href: "/sora-2" },
+        { title: "All 12+ Design Styles", href: "/room-styles" },
+        { title: "Modern Minimalist & Japandi", href: "/room-styles" },
+        { title: "Modern Patio & Tropical Yard", href: "/ai-landscape-design" },
+        { title: "Empty Room Virtual Staging", href: "/ai-virtual-staging" },
       ],
     },
     {
-      title: "Compare & Guides",
+      title: "Pricing & Help",
       links: [
-        { title: "HappyWan vs HappyWan Prime", href: "/compare/happy-wan-vs-prime", badge: "New" },
-        { title: "Kling 4.0 vs Seedance 2.5", href: "/compare/kling-4-vs-seedance-2-5" },
-        { title: "Wan 3.0 vs Seedance 2.5", href: "/compare/wan-3-vs-seedance-2-5" },
-        { title: "AI Video Blog", href: "/blog" },
+        { title: "One-Time Credit Packs", href: "/pricing", badge: "$4.99+" },
         { title: "FAQs", href: "/faq" },
+        { title: "About AI Room Design Pro", href: "/about" },
       ],
     },
     {
-      title: "Company & Legal",
+      title: "Legal",
       links: [
-        { title: "Pricing & Credit Packs", href: "/pricing" },
-        { title: "About NanoVideo", href: "/about" },
         { title: "Privacy Policy", href: "/privacy-policy" },
         { title: "Terms of Service", href: "/terms-of-service" },
         { title: "Acceptable Use Policy", href: "/acceptable-use-policy" },
@@ -74,67 +45,32 @@ export function LandingFooter() {
     },
   ];
 
-  const socialLinks = [
-    {
-      name: "GitHub",
-      href: "https://github.com/nanovideo/nanovideo",
-      icon: Github,
-    },
-    {
-      name: "Twitter",
-      href: "https://twitter.com/nanovideo_ai",
-      icon: Twitter,
-    },
-  ];
-
   return (
     <footer className="border-t border-border bg-background">
       <div className="container mx-auto px-4 py-14">
-        {/* Main Footer Content: Brand + 4 SEO Columns */}
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-8 mb-12">
-          {/* Brand Column */}
+        <div className="mb-10 grid grid-cols-2 gap-8 md:grid-cols-6">
           <div className="col-span-2">
-            <NanoVideoLogo variant="text-only" width={140} height={35} href={`/${locale}`} />
-            <p className="text-sm text-muted-foreground mt-3 mb-4 max-w-xs leading-relaxed">
-              Multi-model AI video workspace: run Happy Wan 1.0, Gemini Omni 1.2 Flash, Veo 3.1,
-              Wan 3.0, Seedance 2.5, Kling 4.0 and Sora 2 from one credit balance.
+            <NanoVideoLogo variant="icon-text" href={`/${locale}`} />
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
+              Instant AI Room Design, Backyard &amp; Landscape Generator, and Real Estate Virtual
+              Staging from one photo. Pay-as-you-go non-expiring credit packs with zero
+              subscription traps.
             </p>
-            {/* Social Links */}
-            <div className="flex items-center gap-3">
-              {socialLinks.map((link) => {
-                const Icon = link.icon;
-                return (
-                  <a
-                    key={link.name}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={link.name}
-                    className="h-9 w-9 flex items-center justify-center rounded-full border border-border hover:bg-muted hover:text-foreground transition-colors"
-                  >
-                    <Icon className="h-4 w-4" />
-                  </a>
-                );
-              })}
-            </div>
           </div>
 
-          {/* 4 SEO Link Columns */}
           {footerSections.map((section) => (
-            <div key={section.title} className="col-span-1">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground mb-4">
-                {section.title}
-              </h3>
-              <ul className="space-y-2.5">
+            <div key={section.title}>
+              <h3 className="mb-3 text-sm font-semibold text-foreground">{section.title}</h3>
+              <ul className="space-y-2">
                 {section.links.map((link) => (
-                  <li key={link.href}>
+                  <li key={link.title}>
                     <LocaleLink
                       href={link.href}
-                      className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                      className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
                     >
                       <span>{link.title}</span>
                       {link.badge && (
-                        <span className="rounded-full bg-violet-500/15 border border-violet-500/30 px-1.5 py-0.5 text-[10px] font-medium leading-none text-violet-300">
+                        <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-500">
                           {link.badge}
                         </span>
                       )}
@@ -146,28 +82,9 @@ export function LandingFooter() {
           ))}
         </div>
 
-        {/* Model Independence Disclaimer */}
-        <div className="pt-8 border-t border-border/60">
-          <p className="text-xs text-muted-foreground leading-relaxed max-w-5xl">
-            NanoVideo is an independent multi-model platform and is not affiliated with, endorsed
-            by, or sponsored by OpenAI, Google, ByteDance, Alibaba, Kuaishou, or Black Forest Labs.
-            We provide access to third-party AI models (including Happy Wan, Gemini Omni Flash, Veo
-            3.1, Wan 3.0, Seedance, Kling, FLUX, and Sora 2) through our own interface. All model
-            names and trademarks are the property of their respective owners. All showcase content
-            on this site is AI-generated.
-          </p>
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 mt-6 border-t border-border/60">
-          <p className="text-sm text-muted-foreground">
-            {t("copyright", { year: currentYear })}
-          </p>
-          <p className="text-sm text-muted-foreground flex items-center gap-1">
-            Made with
-            <Heart className="h-4 w-4 fill-pink-500 text-pink-500" />
-            by NanoVideo Team
-          </p>
+        <div className="flex flex-col items-center justify-between gap-2 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row">
+          <p>© {currentYear} AI Room Design Pro (airoomdesign.pro). All rights reserved.</p>
+          <p>Commercial &amp; real estate listing usage rights included with paid credit packs.</p>
         </div>
       </div>
     </footer>

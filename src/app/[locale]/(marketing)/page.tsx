@@ -1,95 +1,49 @@
-import dynamic from "next/dynamic";
-import { HeroSection } from "@/components/landing/hero-section";
-import { ModelHubSection } from "@/components/landing/model-hub-section";
-import { Fast3DPricingWrapper } from "@/components/pricing/fast3d-pricing-wrapper";
+import type { Metadata } from "next";
+import { DesignLandingPage } from "@/components/room/design-landing-page";
 
-import type { Locale } from "@/config/i18n-config";
-import { getTranslations } from "next-intl/server";
-import { getCurrentUser } from "@/lib/auth";
-import type { CreditsDictionary } from "@/hooks/use-credit-packages";
-import { siteConfig } from "@/config/site";
+export const metadata: Metadata = {
+  title: "AI Room Design — Redesign Any Room & Backyard from a Photo | AI Room Design Pro",
+  description:
+    "Upload a room or yard photo and generate photorealistic AI interior & landscape redesigns in 8 seconds. 12+ styles, exact wall preservation, and one-time non-expiring credit packs.",
+  alternates: { canonical: "https://airoomdesign.pro" },
+};
 
-// Lazy-load below-the-fold client sections to speed up initial LCP & hydration
-const ShowcaseSection = dynamic(
-  () => import("@/components/landing/ShowcaseSection").then((m) => m.ShowcaseSection),
-  { ssr: true }
-);
-const FeaturesSection = dynamic(
-  () => import("@/components/landing/features-section").then((m) => m.FeaturesSection),
-  { ssr: true }
-);
-const HowItWorks = dynamic(
-  () => import("@/components/landing/how-it-works-section").then((m) => m.HowItWorks),
-  { ssr: true }
-);
-const CTASection = dynamic(
-  () => import("@/components/landing/cta-section").then((m) => m.CTASection),
-  { ssr: true }
-);
-const FAQSection = dynamic(
-  () => import("@/components/landing/faq-section").then((m) => m.FAQSection),
-  { ssr: true }
-);
-
-interface HomePageProps {
-  params: Promise<{
-    locale: Locale;
-  }>;
-}
-
-export default async function HomePage({ params }: HomePageProps) {
-  await params;
-  const user = await getCurrentUser();
-
-  // Get translations
-  const t = await getTranslations();
-  const dictCredits = t.raw("Credits") as CreditsDictionary;
-
-  const homepageJsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url,
-      logo: `${siteConfig.url}/logo.svg`,
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: "NanoVideo AI Video Generator",
-      applicationCategory: "MultimediaApplication",
-      operatingSystem: "Web",
-      url: siteConfig.url,
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      description:
-        "All-in-one AI video generator supporting Happy Wan 1.0, Gemini Omni 1.2 Flash, Veo 3.1, Wan 3.0, Seedance 2.5, Kling 4.0 and Sora 2 from one credit balance.",
-    },
-  ];
-
+export default function HomePage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homepageJsonLd) }}
-      />
-      <HeroSection />
-      <ModelHubSection />
-      <ShowcaseSection />
-      <FeaturesSection />
-      <HowItWorks />
-      <Fast3DPricingWrapper userId={user?.id} dictCredits={dictCredits} />
-      <CTASection />
-      <FAQSection />
-    </>
+    <DesignLandingPage
+      mode="room"
+      badge="AI Interior & Landscape Studio · One-Time Credits, No Subscription Trap"
+      h1="AI Room Design from Any Photo in 8 Seconds"
+      lead="Upload a snapshot of your living room, bedroom, kitchen, or backyard. Preview 12+ architectural styles while keeping your exact walls, windows, and layout intact."
+      directAnswer="AI Room Design Pro (airoomdesign.pro) transforms smartphone photos of any indoor room or outdoor yard into photorealistic redesigns in under 10 seconds. Unlike $29/month subscription tools, we offer one-time non-expiring credit packs starting at $4.99 with full commercial and real estate listing rights."
+      useCases={[
+        {
+          title: "Homeowners & Renters",
+          desc: "Test paint colors, flooring, furniture layouts, and Japandi or Modern Minimalist makeovers before spending thousands on contractors.",
+        },
+        {
+          title: "Real Estate Agents & Airbnb Hosts",
+          desc: "Turn dated or empty listing photos into bright, magazine-grade interiors that increase clicks and booking rates.",
+        },
+        {
+          title: "Zero Subscription Lock-In",
+          desc: "Buy a $4.99 or $9.99 credit pack once. Your credits never expire and every paid render includes commercial usage rights.",
+        },
+      ]}
+      faqs={[
+        {
+          q: "Does AI Room Design Pro keep my existing walls, windows, and doors?",
+          a: "Yes. Use Strict or Balanced Structure Lock to preserve your room's exact geometry, window placement, and camera perspective while upgrading furniture, flooring, paint, and lighting.",
+        },
+        {
+          q: "Do I need a monthly subscription?",
+          a: "No. You can buy one-time pay-as-you-go credit packs starting at $4.99. Purchased credits never expire.",
+        },
+        {
+          q: "Can I also redesign my backyard or front yard?",
+          a: "Yes! Switch the top studio tab to Yard & Garden (or visit /ai-landscape-design) to upload any backyard, patio, or front yard photo.",
+        },
+      ]}
+    />
   );
 }

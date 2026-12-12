@@ -1,36 +1,11 @@
-# NanoVideo AI
+# AI Room Design Pro (https://airoomdesign.pro)
 
-> NanoVideo AI (https://nanovideo.ai) is a multi-model AI video generation workspace where creators generate and compare text-to-video, image-to-video, and reference-to-video outputs across 11 frontier video models—including Veo 3.1, Sora 2, Happy Wan 1.0, Happy Wan 1.0 Prime, Gemini Omni 1.2 Flash, Kling 4, Wan 3.0, and Seedance 2.5—using unified pay-as-you-go credit packs and subscriptions.
+> Instant AI Interior Room Design, AI Landscape & Backyard Design, and Real Estate Virtual Staging from a single photo — with non-expiring one-time credit packs and zero subscription traps.
 
-## Core Pages
-- [Home](https://nanovideo.ai/): Unified AI video generator workspace and model showcase.
-- [All AI Video Models](https://nanovideo.ai/models): Complete catalog comparing all live video generation models, credit rates, and sample outputs.
-- [Pricing & Credit Packs](https://nanovideo.ai/pricing): Transparent credit packs (starting at $14.90) and monthly/annual plans.
-- [FAQ](https://nanovideo.ai/faq): Frequently asked questions on credits, models, commercial rights, and billing.
-- [About](https://nanovideo.ai/about): About NanoVideo AI.
-
-## Live Video Model Pages
-- [Happy Wan 1.0](https://nanovideo.ai/happy-wan): 720p fast AI video generation (7 credits/sec) and Prime variant (9 credits/sec).
-- [Gemini Omni 1.2 Flash](https://nanovideo.ai/gemini-omni-flash): Fast, cost-efficient 720p AI video generation (5 credits/sec).
-- [Veo 3.1](https://nanovideo.ai/veo-3-1): Google Veo 3.1 cinematic text-to-video and image-to-video.
-- [Veo 3.1 Lite](https://nanovideo.ai/veo-3-1-lite): Lightweight, faster Veo 3.1 generation.
-- [Sora 2](https://nanovideo.ai/sora-2): OpenAI Sora 2 text-to-video and image-to-video.
-- [Wan 3.0](https://nanovideo.ai/wan-3): Alibaba Wan 3.0 and [Wan 3.0 Image-to-Video](https://nanovideo.ai/wan-3/image-to-video).
-- [Kling 4](https://nanovideo.ai/kling-4): High-motion cinematic AI video generation.
-- [Seedance 2.5](https://nanovideo.ai/seedance-2-5): ByteDance Seedance 2.5 video generation.
-- [FLUX 3.1 Video](https://nanovideo.ai/flux-3-1-video): Model overview and availability tracker.
-
-## Model Comparisons & Free Tools
-- [Compare All Models](https://nanovideo.ai/compare): Side-by-side platform and model comparisons.
-- [Happy Wan 1.0 vs Prime](https://nanovideo.ai/compare/happy-wan-vs-prime): Speed, quality, and credit cost comparison.
-- [Kling 4 vs Seedance 2.5](https://nanovideo.ai/compare/kling-4-vs-seedance-2-5): Motion quality and pricing comparison.
-- [Wan 3.0 vs Seedance 2.5](https://nanovideo.ai/compare/wan-3-vs-seedance-2-5): Image-to-video comparison.
-- [NanoVideo vs Kling](https://nanovideo.ai/compare/nanovideo-vs-kling) | [vs Pika](https://nanovideo.ai/compare/nanovideo-vs-pika) | [vs Runway](https://nanovideo.ai/compare/nanovideo-vs-runway)
-- [Veo 3.1 JSON Prompt Generator](https://nanovideo.ai/tools/veo-3-1-json-prompt-generator): Free structured prompt builder.
-- [Veo 3.1 Start/End Frame Guide](https://nanovideo.ai/tools/veo-3-1-start-end-frame-guide): Free workflow guide.
-- [Wan 3.0 Prompt Generator](https://nanovideo.ai/tools/wan-3-prompt-generator): Free prompt tool.
-
-## Optional
-- [Privacy Policy](https://nanovideo.ai/privacy-policy)
-- [Terms of Service](https://nanovideo.ai/terms-of-service)
-- [Acceptable Use Policy](https://nanovideo.ai/acceptable-use-policy)
+## Core Tools
+- [AI Room Design](https://airoomdesign.pro/): Upload any bedroom, living room, kitchen, or bathroom photo and restyle it in 12+ architectural styles while keeping walls, windows, and camera geometry intact.
+- [AI Landscape Design](https://airoomdesign.pro/ai-landscape-design): Upload a backyard, front yard, or patio photo to generate photorealistic garden, modern patio, tropical, or drought-tolerant xeriscape redesigns.
+- [AI Virtual Staging](https://airoomdesign.pro/ai-virtual-staging): Furnish empty real estate listings in seconds for MLS, Airbnb, and property marketing.
+- [AI Exterior Design](https://airoomdesign.pro/ai-exterior-design): Preview modern siding, paint colors, lighting, and curb appeal upgrades on any house photo.
+- [Design Styles Gallery](https://airoomdesign.pro/room-styles): Browse Modern Minimalist, Japandi, Scandinavian, Mid-Century Modern, Luxury Contemporary, Coastal, Tropical Yard, and English Garden presets.
+- [Pricing & One-Time Credit Packs](https://airoomdesign.pro/pricing): Pay-as-you-go non-expiring credit packs starting at $4.99 (no recurring subscription required).
