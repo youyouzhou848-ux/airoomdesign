@@ -23,7 +23,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
     initialSpaceType: "Kitchen",
     initialCustomPrompt:
       "Redesign cabinets, countertops, island seating, backsplash tile, and pendant lighting while keeping plumbing, windows, and appliance wall positions intact.",
-    seoTitle: "AI Kitchen Design from Photo — Remodel Cabinets & Islands | AI Room Design Pro",
+    seoTitle: "AI Kitchen Design from Photo — Remodel Cabinets & Islands",
     seoDescription:
       "Upload a photo of your kitchen and visualize AI kitchen remodels in seconds. Preview cabinet colors, quartz countertops, islands, and backsplashes with one-time credit packs.",
     badge: "AI Kitchen Remodel Visualizer · Cabinets, Countertops & Islands",
@@ -66,7 +66,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
     initialSpaceType: "Bathroom",
     initialCustomPrompt:
       "Redesign vanity, mirror, shower enclosure, floor and wall tile, fixtures, and warm spa lighting while preserving exact plumbing walls and window geometry.",
-    seoTitle: "AI Bathroom Design from Photo — Vanity, Tile & Shower Remodel | AI Room Design Pro",
+    seoTitle: "AI Bathroom Design from Photo — Vanity, Tile & Shower Remodel",
     seoDescription:
       "Upload a photo of your bathroom and generate photorealistic AI bathroom remodel concepts. Test walk-in showers, floating vanities, and spa tile with one-time credit packs.",
     badge: "AI Bathroom Remodel Studio · Tile, Vanities & Walk-In Showers",
@@ -109,7 +109,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
     initialSpaceType: "Living Room",
     initialCustomPrompt:
       "Redesign the living room sofa, accent chairs, coffee table, area rug, curtains, wall art, and layered lighting while preserving exact walls, windows, and camera angle.",
-    seoTitle: "AI Living Room Design from Photo — 12+ Interior Styles | AI Room Design Pro",
+    seoTitle: "AI Living Room Design from Photo — 12+ Interior Styles",
     seoDescription:
       "Upload a photo of your living room and preview 12+ AI living room redesign styles including Modern Minimalist, Japandi, Organic Modern, and Mid-Century.",
     badge: "AI Living Room Visualizer · Sofas, Rugs, Lighting & Layouts",
@@ -152,7 +152,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
     initialSpaceType: "Bedroom",
     initialCustomPrompt:
       "Redesign the bedroom bed frame, linen bedding, nightstands, warm bedside lamps, curtains, wall color, and rug while keeping exact walls and windows.",
-    seoTitle: "AI Bedroom Design from Photo — Cozy & Luxury Bedroom Makeovers | AI Room Design Pro",
+    seoTitle: "AI Bedroom Design from Photo — Cozy & Luxury Bedroom Makeovers",
     seoDescription:
       "Upload your bedroom photo and preview photorealistic AI bedroom designs in Japandi, Modern Minimalist, Scandinavian, and Boutique Hotel styles.",
     badge: "AI Bedroom Makeover · Bedding, Lighting & Wall Styling",
@@ -195,7 +195,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
     initialSpaceType: "Backyard",
     initialCustomPrompt:
       "Redesign this backyard with cohesive hardscaping, pavers, lawn or drought-tolerant plantings, outdoor seating, and warm landscape lighting while preserving house facade and fence lines.",
-    seoTitle: "AI Backyard Design from Photo — Instant Yard & Garden Makeover | AI Room Design Pro",
+    seoTitle: "AI Backyard Design from Photo — Instant Yard & Garden Makeover",
     seoDescription:
       "Upload a photo of your backyard and generate photorealistic AI backyard designs with pergolas, fire pits, pavers, and lush landscaping. One-time credit packs.",
     badge: "AI Backyard Generator · Pavers, Pergolas, Fire Pits & Planting",
@@ -238,7 +238,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
     initialSpaceType: "Front Yard",
     initialCustomPrompt:
       "Redesign the front yard landscaping, walkway pavers, foundation shrubs, ornamental flower beds, mulch borders, and warm pathway lighting while preserving the house architecture and driveway.",
-    seoTitle: "AI Front Yard Design from Photo — Instant Curb Appeal Landscaping | AI Room Design Pro",
+    seoTitle: "AI Front Yard Design from Photo — Instant Curb Appeal Landscaping",
     seoDescription:
       "Upload a photo of the front of your house to generate AI front yard landscaping ideas. Preview walkways, flower beds, low-water gardens, and curb appeal upgrades.",
     badge: "AI Front Yard & Curb Appeal · Walkways, Borders & Planting",
@@ -281,7 +281,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
     initialSpaceType: "Patio & Deck",
     initialCustomPrompt:
       "Redesign this patio area with large-format stone or concrete pavers, a cedar pergola or shade structure, comfortable outdoor lounge seating, fire pit, planters, and warm string lighting.",
-    seoTitle: "AI Patio Design from Photo — Pavers, Pergolas & Outdoor Living | AI Room Design Pro",
+    seoTitle: "AI Patio Design from Photo — Pavers, Pergolas & Outdoor Living",
     seoDescription:
       "Upload a photo of your patio or concrete slab and generate AI patio design ideas with pavers, pergolas, outdoor kitchens, and seating zones.",
     badge: "AI Patio & Outdoor Living · Pavers, Shade Pergolas & Seating",
@@ -324,7 +324,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
     initialSpaceType: "Patio & Deck",
     initialCustomPrompt:
       "Redesign this outdoor deck with modern composite or cedar decking boards, sleek black metal or cable railings, built-in steps, outdoor dining furniture, planters, and warm deck step lighting.",
-    seoTitle: "AI Deck Design from Photo — Composite, Cedar & Railing Visualizer | AI Room Design Pro",
+    seoTitle: "AI Deck Design from Photo — Composite, Cedar & Railing Visualizer",
     seoDescription:
       "Upload a photo of your deck or backyard to visualize AI deck designs. Compare composite decking colors, black cable railings, stairs, and pergola shade.",
     badge: "AI Deck Visualizer · Composite Boards, Railings & Lighting",
@@ -367,7 +367,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
     initialSpaceType: "House Facade",
     initialCustomPrompt:
       "Repaint only the house exterior siding, stucco, trim, shutters, and front door in fresh cohesive architectural paint colors while strictly preserving the roof, windows, driveway, and landscaping.",
-    seoTitle: "AI Exterior Paint Visualizer — Upload House Photo to Test Colors | AI Room Design Pro",
+    seoTitle: "AI Exterior Paint Visualizer — Upload House Photo to Test Colors",
     seoDescription:
       "Upload a photo of your house to test exterior paint colors with AI. Preview white siding, charcoal trim, sage stucco, and wood accents before buying paint.",
     badge: "AI Exterior Paint Visualizer · Siding, Trim, Brick & Front Door",
@@ -410,7 +410,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
     initialSpaceType: "Empty Living Room",
     initialCustomPrompt:
       "Completely remove all furniture, clutter, boxes, rugs, wall decor, and personal items from this room so it becomes a clean, bright, completely empty room. Strictly preserve the exact walls, flooring, baseboards, windows, doors, ceiling, and lighting.",
-    seoTitle: "AI Furniture Removal & Room Declutter from Photo | AI Room Design Pro",
+    seoTitle: "AI Furniture Removal & Room Declutter from Photo",
     seoDescription:
       "Upload any cluttered or furnished room photo to remove furniture and personal items with AI. Perfect for real estate agents, landlords, and virtual staging prep.",
     badge: "AI Furniture Remover & Declutter · Clean Empty Rooms in Seconds",
@@ -453,7 +453,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
     initialSpaceType: "Living Room",
     initialCustomPrompt:
       "Convert this 2D architectural floor plan or blueprint into a crisp, photorealistic 3D isometric cutaway architectural rendering with realistic wood flooring, modern furniture, kitchen fixtures, natural shadows, and clean white background. Preserve exact room layout, wall proportions, and door openings.",
-    seoTitle: "Floor Plan to 3D AI — Convert 2D Blueprints to 3D Renders | AI Room Design Pro",
+    seoTitle: "Floor Plan to 3D AI — Convert 2D Blueprints to 3D Renders",
     seoDescription:
       "Upload any 2D floor plan or sketch and convert it into a photorealistic 3D architectural rendering with AI. Fast, affordable one-time credit packs.",
     badge: "2D Floor Plan to 3D Render · Architectural Cutaway Visualization",
@@ -496,7 +496,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
     initialSpaceType: "Living Room",
     initialCustomPrompt:
       "Replace ONLY the floor surface with realistic wide-plank light white oak hardwood flooring (or user-specified tile/LVP) with accurate grain reflections and furniture contact shadows. Strictly keep all existing walls, furniture, cabinets, windows, and lighting unchanged.",
-    seoTitle: "AI Flooring Design & Visualizer — Preview Hardwood, Tile & LVP | AI Room Design Pro",
+    seoTitle: "AI Flooring Design & Visualizer — Preview Hardwood, Tile & LVP",
     seoDescription:
       "Upload a photo of your room to preview new hardwood, herringbone, LVP, or porcelain tile flooring with AI while keeping your furniture and walls intact.",
     badge: "AI Flooring Visualizer · Hardwood, Herringbone, LVP & Tile",
@@ -539,7 +539,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
     initialSpaceType: "Living Room",
     initialCustomPrompt:
       "Decorate this exact room for Christmas with a lush lit Christmas tree, warm twinkling fairy lights, pine garland with ornaments on the mantel or shelves, cozy plaid throws, and soft golden holiday glow. Strictly keep all existing walls, windows, and main furniture layout intact.",
-    seoTitle: "AI Christmas Room Decor — Decorate Your Room Photo for the Holidays | AI Room Design Pro",
+    seoTitle: "AI Christmas Room Decor — Decorate Your Room Photo for the Holidays",
     seoDescription:
       "Upload a photo of your living room, porch, or house exterior and preview festive AI Christmas decorations, trees, garlands, and warm holiday lights in seconds.",
     badge: "AI Holiday & Christmas Decorator · Trees, Garlands & Warm Lights",

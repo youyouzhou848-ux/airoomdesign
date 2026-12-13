@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { DESIGN_STYLES } from "@/config/room-presets";
 
 export const metadata: Metadata = {
-  title: "12+ AI Interior & Landscape Design Styles | AI Room Design Pro",
+  title: "12+ AI Interior & Landscape Design Styles",
   description:
     "Explore 12 curated AI room and landscape design styles including Modern Minimalist, Japandi, Scandinavian, Mid-Century Modern, Modern Patio, Tropical Resort, and Xeriscape.",
   alternates: { canonical: "https://airoomdesign.pro/room-styles" },

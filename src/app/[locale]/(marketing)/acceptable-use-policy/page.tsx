@@ -10,7 +10,7 @@ export async function generateMetadata({
   const alternates = buildAlternates("/acceptable-use-policy", locale);
 
   return {
-    title: "Acceptable Use Policy | AI Room Design Pro",
+    title: "Acceptable Use Policy",
     alternates: {
       canonical: alternates.canonical,
       languages: alternates.languages,

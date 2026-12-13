@@ -11,7 +11,7 @@ import type { Locale } from "@/config/i18n-config";
 import { getDictionary } from "@/lib/get-dictionary";
 
 export const metadata: Metadata = {
-  title: "Sign in | AI Room Design Pro",
+  title: "Sign in",
   description: "Sign in to your AI Room Design Pro account.",
 };
 

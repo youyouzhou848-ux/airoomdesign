@@ -10,7 +10,7 @@ export async function generateMetadata({
   const alternates = buildAlternates("/terms-of-service", locale);
 
   return {
-    title: "Terms of Service | AI Room Design Pro",
+    title: "Terms of Service",
     alternates: {
       canonical: alternates.canonical,
       languages: alternates.languages,

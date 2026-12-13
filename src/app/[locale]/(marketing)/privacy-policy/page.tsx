@@ -10,7 +10,7 @@ export async function generateMetadata({
   const alternates = buildAlternates("/privacy-policy", locale);
 
   return {
-    title: "Privacy Policy | AI Room Design Pro",
+    title: "Privacy Policy",
     alternates: {
       canonical: alternates.canonical,
       languages: alternates.languages,
