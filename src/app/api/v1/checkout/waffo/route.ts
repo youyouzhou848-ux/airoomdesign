@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
   const user = session?.user;
   if (!user?.id) {
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || new URL(request.url).origin;
-    return NextResponse.redirect(`${appUrl}/login`);
+    return NextResponse.redirect(`${appUrl}/login?from=/pricing`);
   }
 
   const key = request.nextUrl.searchParams.get("product") || "";
@@ -48,7 +48,7 @@ export async function GET(request: NextRequest) {
       productType: product.productType,
       currency: "USD",
       buyerEmail: user.email || undefined,
-      successUrl: `${appUrl}/dashboard?payment=success&product=${product.key}`,
+      successUrl: `${appUrl}/?payment=success&product=${product.key}#studio`,
       metadata: {
         userId: user.id,
         productKey: product.key,

@@ -1,8 +1,9 @@
+import { STARTER_OFFER } from "@/config/room-billing";
 import type { Metadata } from "next";
 import { DesignLandingPage } from "@/components/room/design-landing-page";
 
 export const metadata: Metadata = {
-  title: "AI Landscape Design — Free Backyard & Front Yard Generator from Photo",
+  title: "AI Landscape Design — Backyard & Front Yard Generator from Photo",
   description:
     "Upload a photo of your backyard, front yard, or patio and generate photorealistic AI landscape designs in seconds. Modern Patio, Tropical Resort, English Garden & Xeriscape styles.",
   alternates: { canonical: "https://airoomdesign.pro/ai-landscape-design" },
@@ -27,7 +28,7 @@ export default function AiLandscapeDesignPage() {
         },
         {
           title: "Landscapers & Contractors",
-          desc: "Show homeowners 3 visual concepts during the first site visit to close landscaping quotes faster—using one-time credit packs starting at $14.90 (280 credits, valid for 365 days).",
+          desc: `Show homeowners three concepts during a site visit. One-time packs start at ${STARTER_OFFER.summary}.`,
         },
       ]}
       faqs={[

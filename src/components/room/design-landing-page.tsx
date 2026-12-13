@@ -1,3 +1,4 @@
+import { ROOM_PACKS, STARTER_OFFER, ROOM_PACK_DAYS } from "@/config/room-billing";
 import Link from "next/link";
 import { CheckCircle2, Sparkles, ShieldCheck, Layers, ArrowRight } from "lucide-react";
 import { RoomDesignerStudio } from "@/components/room/room-designer-studio";
@@ -36,8 +37,8 @@ export function DesignLandingPage({
     url: "https://airoomdesign.pro",
     offers: {
       "@type": "AggregateOffer",
-      lowPrice: "14.90",
-      highPrice: "99.90",
+      lowPrice: ROOM_PACKS["starter-pack"].priceUsd.toFixed(2),
+      highPrice: ROOM_PACKS["pro-pack"].priceUsd.toFixed(2),
       priceCurrency: "USD",
     },
   };
@@ -81,7 +82,9 @@ export function DesignLandingPage({
             </p>
           </div>
 
-          <RoomDesignerStudio initialMode={mode} />
+          <div id="studio" className="scroll-mt-20">
+            <RoomDesignerStudio initialMode={mode} />
+          </div>
 
           {/* GEO Answer-First Summary Box (Top 30% of page) */}
           <div className="mx-auto mt-10 max-w-4xl rounded-2xl border border-border/70 bg-muted/30 p-5 text-sm leading-relaxed text-muted-foreground">
@@ -210,10 +213,10 @@ export function DesignLandingPage({
               <ShieldCheck className="h-8 w-8 shrink-0 text-emerald-500" />
               <div>
                 <div className="font-bold text-foreground">
-                  Ready for watermark-free 4K downloads?
+                  Ready to download your redesigns?
                 </div>
                 <div className="text-xs text-muted-foreground">
-                  One-time credit packs start at $14.90 (280 credits) — valid for 365 days, commercial rights included.
+                  One-time packs start at {STARTER_OFFER.summary}. Purchased credits last {ROOM_PACK_DAYS} days and include commercial rights.
                 </div>
               </div>
             </div>

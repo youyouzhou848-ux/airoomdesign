@@ -1,3 +1,5 @@
+import { ROOM_PACKS, ROOM_PACK_DAYS, ROOM_TRIAL } from "./room-billing";
+
 /**
  * ============================================
  * 用户配置文件 - 价格和积分
@@ -77,14 +79,7 @@ export interface CreditPackageConfig {
 /**
  * 新用户注册赠送积分
  */
-export const NEW_USER_GIFT = {
-  /** 是否启用赠送 */
-  enabled: true,
-  /** 赠送积分数量 */
-  credits: 2,  // 1 个 Sora 2 视频
-  /** 积分有效期（天）*/
-  validDays: 30,
-};
+export const NEW_USER_GIFT = ROOM_TRIAL;
 
 /**
  * 积分过期设置
@@ -93,7 +88,7 @@ export const CREDIT_EXPIRATION = {
   /** 订阅积分有效期（天）- 月付用户 */
   subscriptionDays: 30,
   /** 一次性购买积分有效期（天）- 单独购买积分包 */
-  purchaseDays: 365,
+  purchaseDays: ROOM_PACK_DAYS,
   /** 提前多少天提醒积分即将过期 */
   warnBeforeDays: 7,
 };
@@ -202,9 +197,7 @@ export const SUBSCRIPTION_PRODUCTS = [
 export const CREDIT_PACKAGES: CreditPackageConfig[] = [
   {
     id: "prod_3tlZPSRNHZSaNq22zX2ZPO", // 从 Creem 后台复制 Starter Pack Product ID
-    name: "Starter Pack",
-    priceUsd: 14.9,
-    credits: 280, // 和 Basic 月付积分相同
+    ...ROOM_PACKS["starter-pack"],
     popular: false,
     enabled: true,
     allowFreeUser: true, // 所有用户可购买
@@ -212,9 +205,7 @@ export const CREDIT_PACKAGES: CreditPackageConfig[] = [
   },
   {
     id: "prod_3tlZPSRNHZSaNq22zX2Z12", // 从 Creem 后台复制 Standard Pack Product ID
-    name: "Standard Pack",
-    priceUsd: 39.9, // 比月付 Pro 贵 33%
-    credits: 960, // 和 Pro 月付积分相同
+    ...ROOM_PACKS["standard-pack"],
     popular: true, // 推荐
     enabled: true,
     allowFreeUser: false, // 仅订阅用户
@@ -222,9 +213,7 @@ export const CREDIT_PACKAGES: CreditPackageConfig[] = [
   },
   {
     id: "prod_3tlZPSRNHZSaNq22zX2Z13", // 从 Creem 后台复制 Pro Pack Product ID
-    name: "Pro Pack",
-    priceUsd: 99.9, // 比月付 Ultimate 贵 25%
-    credits: 2850, // 和 Ultimate 月付积分相同
+    ...ROOM_PACKS["pro-pack"],
     popular: false,
     enabled: true,
     allowFreeUser: false, // 仅订阅用户

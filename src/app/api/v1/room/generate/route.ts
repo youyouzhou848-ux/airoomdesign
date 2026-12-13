@@ -1,3 +1,4 @@
+import { ROOM_RENDER_CREDITS } from "@/config/room-billing";
 import { NextRequest, NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { nanoid } from "nanoid";
@@ -6,7 +7,6 @@ import { creditService } from "@/services/credit";
 import { DESIGN_STYLES, type DesignMode } from "@/config/room-presets";
 
 export const maxDuration = 120;
-const ROOM_RENDER_CREDITS = 10;
 
 interface GenerateRequestBody {
   mode: DesignMode;
@@ -151,7 +151,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Ensure new users receive their one-time free trial credits (idempotent)
-    await creditService.grantNewUserCredits(userId).catch(() => {});
+    await creditService.grantNewUserCredits(userId);
 
     const evolinkKey = process.env.EVOLINK_API_KEY;
     if (!evolinkKey) {
@@ -174,9 +174,11 @@ export async function POST(req: NextRequest) {
       });
       heldJobId = jobId;
     } catch (freezeErr) {
-      const msg = freezeErr instanceof Error ? freezeErr.message : "Insufficient credits";
+      if (!(freezeErr instanceof Error) || !freezeErr.message.startsWith("Insufficient credits")) {
+        throw freezeErr;
+      }
       return NextResponse.json(
-        { error: `${msg}. Purchase a one-time credit pack at /pricing.`, code: "INSUFFICIENT_CREDITS" },
+        { error: freezeErr.message, code: "INSUFFICIENT_CREDITS" },
         { status: 402 }
       );
     }

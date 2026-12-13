@@ -1,5 +1,6 @@
 "use client";
 
+import { RENDER_COST, TRIAL_TERMS, STARTER_OFFER, ROOM_PACK_DAYS } from "@/config/room-billing";
 import { useState, useRef, useMemo } from "react";
 import Link from "next/link";
 import {
@@ -83,7 +84,7 @@ export function RoomDesignerStudio({ initialMode = "room" }: StudioProps) {
   const [resultImage, setResultImage] = useState<string | null>(null);
   const [sliderPos, setSliderPos] = useState(50);
   const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<React.ReactNode>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleModeChange = (nextMode: DesignMode) => {
@@ -131,7 +132,14 @@ export function RoomDesignerStudio({ initialMode = "room" }: StudioProps) {
       });
       const data = await res.json();
       if (!res.ok || !data.resultImageUrl) {
-        setErrorMsg(data.error || "Redesign failed. Please try again.");
+        if (data.code === "UNAUTHORIZED") {
+          const from = encodeURIComponent(window.location.pathname);
+          setErrorMsg(<Link className="underline" href={`/login?from=${from}`}>Sign in to generate your design</Link>);
+        } else if (data.code === "INSUFFICIENT_CREDITS") {
+          setErrorMsg(<>{data.error} <Link className="underline" href="/pricing">View credit packs</Link></>);
+        } else {
+          setErrorMsg(data.error || "Redesign failed. Please try again.");
+        }
       } else {
         setResultImage(data.resultImageUrl);
         setSliderPos(50);
@@ -178,7 +186,7 @@ export function RoomDesignerStudio({ initialMode = "room" }: StudioProps) {
         </div>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-          <span>No subscription required · Credits valid for 365 days</span>
+          <span>No subscription · Purchased credits last {ROOM_PACK_DAYS} days</span>
         </div>
       </div>
 
@@ -344,7 +352,9 @@ export function RoomDesignerStudio({ initialMode = "room" }: StudioProps) {
             />
           </div>
 
-          {/* Generate CTA */}
+          <p className="text-center text-xs text-muted-foreground">
+            <strong className="text-foreground">{RENDER_COST}.</strong> {TRIAL_TERMS}
+          </p>
           <button
             type="button"
             disabled={loading}
@@ -354,7 +364,7 @@ export function RoomDesignerStudio({ initialMode = "room" }: StudioProps) {
             {loading ? (
               <>
                 <RefreshCw className="h-5 w-5 animate-spin" />
-                Redesigning your {spaceType.toLowerCase()} (~8s)...
+                Redesigning your {spaceType.toLowerCase()}...
               </>
             ) : (
               <>
@@ -434,8 +444,7 @@ export function RoomDesignerStudio({ initialMode = "room" }: StudioProps) {
               <span className="font-semibold text-foreground">
                 One-Time Credit Packs:
               </span>{" "}
-              Starter Pack: 280 credits for <span className="font-bold text-emerald-500">$14.90</span> · Standard Pack: 960 credits for{" "}
-              <span className="font-bold text-emerald-500">$39.90</span> (Valid for 365 days)
+              From <span className="font-bold text-emerald-500">{STARTER_OFFER.summary}</span>
             </div>
             <div className="flex items-center gap-2">
               {resultImage && (

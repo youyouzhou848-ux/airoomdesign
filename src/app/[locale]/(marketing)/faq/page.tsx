@@ -1,3 +1,4 @@
+import { RENDER_COST, TRIAL_TERMS, PACK_SUMMARY } from "@/config/room-billing";
 import type { Metadata } from "next";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { LocaleLink } from "@/i18n/navigation";
@@ -44,7 +45,11 @@ const FAQ_CATEGORIES = [
       },
       {
         q: "What credit packs are available?",
-        a: "We offer three one-time credit packs: Starter Pack ($14.90 for 280 credits), Standard Pack ($39.90 for 960 credits), and Pro Studio Pack ($99.90 for 2,850 credits).",
+        a: `${RENDER_COST}. ${PACK_SUMMARY}`,
+      },
+      {
+        q: "Can I try a design before buying a pack?",
+        a: TRIAL_TERMS,
       },
       {
         q: "How long are purchased credits valid?",

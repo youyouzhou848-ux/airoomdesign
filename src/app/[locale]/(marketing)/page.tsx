@@ -1,3 +1,4 @@
+import { STARTER_OFFER, PACK_SUMMARY, ROOM_PACK_DAYS } from "@/config/room-billing";
 import type { Metadata } from "next";
 import { DesignLandingPage } from "@/components/room/design-landing-page";
 
@@ -13,9 +14,9 @@ export default function HomePage() {
     <DesignLandingPage
       mode="room"
       badge="AI Interior & Landscape Studio · One-Time Credits, No Subscription Trap"
-      h1="AI Room Design from Any Photo in 8 Seconds"
+      h1="AI Room Design from Any Photo"
       lead="Upload a snapshot of your living room, bedroom, kitchen, or backyard. Preview 12+ architectural styles while keeping your exact walls, windows, and layout intact."
-      directAnswer="AI Room Design Pro (airoomdesign.pro) transforms smartphone photos of any indoor room or outdoor yard into photorealistic redesigns. Unlike $29/month subscription tools, we offer one-time credit packs starting at $14.90 (280 credits, valid for 365 days) with full commercial and real estate listing rights."
+      directAnswer={`Turn indoor or outdoor photos into realistic design previews. One-time packs start at ${STARTER_OFFER.summary}. Paid renders include commercial and real estate listing rights.`}
       useCases={[
         {
           title: "Homeowners & Renters",
@@ -27,7 +28,7 @@ export default function HomePage() {
         },
         {
           title: "Zero Subscription Lock-In",
-          desc: "Buy a one-time credit pack starting at $14.90 (280 credits). Credits are valid for 365 days and every paid render includes commercial usage rights.",
+          desc: `Start at ${STARTER_OFFER.summary}. Purchased credits are valid for ${ROOM_PACK_DAYS} days.`,
         },
       ]}
       faqs={[
@@ -37,7 +38,7 @@ export default function HomePage() {
         },
         {
           q: "Do I need a monthly subscription?",
-          a: "No. You can buy one-time pay-as-you-go credit packs starting at $14.90 (280 credits), $39.90 (960 credits), or $99.90 (2,850 credits). Purchased credits are valid for 365 days from purchase.",
+          a: `No. Choose a one-time pack. ${PACK_SUMMARY} Purchased credits are valid for ${ROOM_PACK_DAYS} days.`,
         },
         {
           q: "Can I also redesign my backyard or front yard?",

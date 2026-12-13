@@ -1,5 +1,7 @@
+import { ROOM_PACKS, ROOM_PACK_DAYS } from "./room-billing";
+
 /**
- * Waffo product mapping — nanovideo internal plans ↔ Waffo Pancake product IDs.
+ * Waffo product mapping — AI Room Design Pro plans ↔ Waffo Pancake product IDs.
  *
  * `key` is the stable internal identifier used by the checkout route and pricing UI.
  * `waffoProductId` is filled in after `scripts/waffo-create-products.mjs` runs
@@ -30,9 +32,9 @@ export const WAFFO_PRODUCTS: Record<string, WaffoProductMapping> = {
   "basic-yearly": { key: "basic-yearly", name: "Basic Plan (Yearly)", productType: "subscription", priceUsd: 99, credits: 3360, period: "year", expiryDays: 30, waffoProductId: null },
   "pro-yearly": { key: "pro-yearly", name: "Pro Plan (Yearly)", productType: "subscription", priceUsd: 299, credits: 11520, period: "year", expiryDays: 30, waffoProductId: null },
   "ultimate-yearly": { key: "ultimate-yearly", name: "Ultimate Plan (Yearly)", productType: "subscription", priceUsd: 799, credits: 34200, period: "year", expiryDays: 30, waffoProductId: null },
-  "starter-pack": { key: "starter-pack", name: "Starter Pack", productType: "onetime", priceUsd: 14.9, credits: 280, expiryDays: 365, waffoProductId: "PROD_4AUGi7uWL0ziaVl0EYoKS1" },
-  "standard-pack": { key: "standard-pack", name: "Standard Pack", productType: "onetime", priceUsd: 39.9, credits: 960, expiryDays: 365, waffoProductId: "PROD_6FzX91suSMf7fT2NpopzNB" },
-  "pro-pack": { key: "pro-pack", name: "Pro Studio Pack", productType: "onetime", priceUsd: 99.9, credits: 2850, expiryDays: 365, waffoProductId: "PROD_5RCckuou53w2KtdXBd5Xzx" },
+  "starter-pack": { key: "starter-pack", ...ROOM_PACKS["starter-pack"], productType: "onetime", expiryDays: ROOM_PACK_DAYS, waffoProductId: "PROD_4AUGi7uWL0ziaVl0EYoKS1" },
+  "standard-pack": { key: "standard-pack", ...ROOM_PACKS["standard-pack"], productType: "onetime", expiryDays: ROOM_PACK_DAYS, waffoProductId: "PROD_6FzX91suSMf7fT2NpopzNB" },
+  "pro-pack": { key: "pro-pack", ...ROOM_PACKS["pro-pack"], productType: "onetime", expiryDays: ROOM_PACK_DAYS, waffoProductId: "PROD_5RCckuou53w2KtdXBd5Xzx" },
 };
 
 export function getWaffoProductByKey(key: string): WaffoProductMapping | null {

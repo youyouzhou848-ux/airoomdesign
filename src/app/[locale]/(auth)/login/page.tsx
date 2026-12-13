@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
 import { cn } from "@/components/ui";
@@ -12,8 +11,8 @@ import type { Locale } from "@/config/i18n-config";
 import { getDictionary } from "@/lib/get-dictionary";
 
 export const metadata: Metadata = {
-  title: "Login",
-  description: "Login to your account",
+  title: "Sign in | AI Room Design Pro",
+  description: "Sign in to your AI Room Design Pro account.",
 };
 
 export default async function LoginPage({
@@ -41,13 +40,7 @@ export default async function LoginPage({
       </Link>
       <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
         <div className="flex flex-col space-y-2 text-center">
-          <Image
-            src="/images/avatars/saasfly-logo.svg"
-            className="mx-auto"
-            width="64"
-            height="64"
-            alt="VideoFly Logo - AI Video Generation Platform"
-          />
+          <span className="font-semibold text-emerald-500">AI Room Design Pro</span>
           <h1 className="text-2xl font-semibold tracking-tight">
             {dict.login.welcome_back}
           </h1>

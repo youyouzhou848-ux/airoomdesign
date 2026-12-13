@@ -1,3 +1,4 @@
+import { STARTER_OFFER } from "@/config/room-billing";
 import type { Metadata } from "next";
 import { getCurrentUser } from "@/lib/auth";
 import { RoomPricingClient } from "@/components/room/room-pricing-client";
@@ -5,7 +6,7 @@ import { RoomPricingClient } from "@/components/room/room-pricing-client";
 export const metadata: Metadata = {
   title: "Pricing & One-Time Credit Packs | AI Room Design Pro",
   description:
-    "Pay-as-you-go one-time credit packs for AI Room Design, AI Landscape Design, and Virtual Staging. Starting at $14.90 with no recurring subscription.",
+    `One-time packs for room redesign, landscaping and virtual staging. Start at ${STARTER_OFFER.summary}. No subscription.`,
   alternates: { canonical: "https://www.airoomdesign.pro/pricing" },
 };
 
