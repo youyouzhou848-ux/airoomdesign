@@ -1,6 +1,13 @@
-import { ROOM_PACKS, STARTER_OFFER, ROOM_PACK_DAYS } from "@/config/room-billing";
+import {
+  ROOM_PACKS,
+  STARTER_OFFER,
+  ROOM_PACK_DAYS,
+  RENDER_COST,
+  TRIAL_TERMS,
+  roomOffer,
+} from "@/config/room-billing";
 import Link from "next/link";
-import { CheckCircle2, Sparkles, ShieldCheck, Layers, ArrowRight } from "lucide-react";
+import { Check, CheckCircle2, Sparkles, ShieldCheck, Layers, ArrowRight } from "lucide-react";
 import { RoomDesignerStudio } from "@/components/room/room-designer-studio";
 import { DESIGN_STYLES, type DesignMode } from "@/config/room-presets";
 
@@ -125,6 +132,104 @@ export function DesignLandingPage({
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{u.desc}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Transparent One-Time Credit Packs */}
+      <section id="pricing" className="scroll-mt-20 border-t border-border/60 bg-muted/10 py-16">
+        <div className="container mx-auto max-w-6xl px-4">
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-500">
+              <Sparkles className="h-3.5 w-3.5" />
+              Pay as you go · No subscription
+            </span>
+            <h2 className="text-2xl font-bold sm:text-3xl">
+              Simple One-Time Credit Packs
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+              {RENDER_COST} for rooms, landscapes, exteriors and virtual staging. Purchased credits
+              are valid for {ROOM_PACK_DAYS} days.
+            </p>
+            {TRIAL_TERMS && (
+              <p className="mt-1.5 text-xs text-muted-foreground">{TRIAL_TERMS}</p>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {(
+              [
+                { key: "starter-pack", tagline: "For remodeling a room or backyard" },
+                { key: "standard-pack", tagline: "For homeowners, Airbnb hosts and agents" },
+                { key: "pro-pack", tagline: "For brokerages, stagers and landscapers" },
+              ] as const
+            ).map(({ key, tagline }) => {
+              const pack = ROOM_PACKS[key];
+              const { price, renders, perRender } = roomOffer(pack);
+              const popular = key === "standard-pack";
+              const features = [
+                `${pack.credits.toLocaleString("en-US")} credits · ${RENDER_COST}`,
+                `Valid for ${ROOM_PACK_DAYS} days from purchase`,
+                "All design styles and high-resolution downloads",
+                "Commercial and MLS listing rights",
+              ];
+              return (
+                <div
+                  key={key}
+                  className={`relative flex flex-col justify-between rounded-2xl border p-6 shadow-sm ${
+                    popular
+                      ? "border-emerald-500 bg-emerald-500/5 ring-2 ring-emerald-500/20"
+                      : "border-border/70 bg-card"
+                  }`}
+                >
+                  {popular && (
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-emerald-600 px-3 py-0.5 text-xs font-bold text-white">
+                      Most Popular
+                    </span>
+                  )}
+
+                  <div>
+                    <h3 className="text-xl font-bold text-foreground">{pack.name}</h3>
+                    <p className="mt-1 text-xs text-muted-foreground">{tagline}</p>
+
+                    <div className="mt-5 flex items-baseline gap-2">
+                      <span className="text-4xl font-extrabold text-foreground">{price}</span>
+                      <span className="text-xs font-medium text-muted-foreground">one-time</span>
+                    </div>
+                    <div className="mt-1 text-xs font-semibold text-emerald-500">
+                      {renders} renders · ≈ {perRender} per render
+                    </div>
+
+                    <ul className="mt-6 space-y-2.5 text-sm text-muted-foreground">
+                      {features.map((f) => (
+                        <li key={f} className="flex items-start gap-2">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Link
+                    href="/pricing"
+                    className={`mt-8 flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-sm font-bold transition-all ${
+                      popular
+                        ? "bg-emerald-600 text-white hover:bg-emerald-500"
+                        : "bg-foreground text-background hover:opacity-90"
+                    }`}
+                  >
+                    Get {pack.name} <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mx-auto mt-8 flex max-w-2xl items-center justify-center gap-2 text-xs text-muted-foreground">
+            <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-500" />
+            <span>
+              Secure global checkout powered by Waffo · Instant credit delivery · No auto-renewal
+            </span>
+          </div>
         </div>
       </section>
 
