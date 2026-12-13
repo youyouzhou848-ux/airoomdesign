@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { DesignLandingPage } from "@/components/room/design-landing-page";
 
 export const metadata: Metadata = {
-  title: "AI Room Design — Redesign Any Room & Backyard from a Photo | AI Room Design Pro",
+  title: "AI Room Design — Redesign Any Room & Backyard from a Photo",
   description:
     "Upload a room or yard photo and generate photorealistic AI interior & landscape redesigns in seconds. 12+ styles, exact wall preservation, and one-time credit packs valid for 365 days.",
   alternates: { canonical: "https://airoomdesign.pro" },

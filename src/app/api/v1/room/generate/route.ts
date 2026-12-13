@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { nanoid } from "nanoid";
 import { auth } from "@/lib/auth/auth";
+import { db, videos } from "@/db";
 import { creditService } from "@/services/credit";
 import { DESIGN_STYLES, type DesignMode } from "@/config/room-presets";
 
@@ -190,9 +191,38 @@ export async function POST(req: NextRequest) {
     if (evo.resultImageUrl) {
       await creditService.settle(jobId);
       heldJobId = null;
+
+      // Persist generation record so users always see their designs in /my-creations
+      await db
+        .insert(videos)
+        .values({
+          uuid: jobId,
+          userId,
+          prompt,
+          model: evo.model || "nano-banana-2-lite",
+          parameters: {
+            mode: body.mode,
+            spaceType: body.spaceType,
+            styleId: body.styleId,
+            creativity: body.creativity || "balanced",
+          },
+          status: "COMPLETED",
+          provider: "evolink",
+          videoUrl: evo.resultImageUrl,
+          thumbnailUrl: evo.resultImageUrl,
+          aspectRatio: "4:3",
+          resolution: "2K",
+          creditsUsed: ROOM_RENDER_CREDITS,
+          completedAt: new Date(),
+        })
+        .catch((dbErr) => {
+          console.error("[room/generate] Failed to persist creation record:", dbErr);
+        });
+
       const balance = await creditService.getBalance(userId).catch(() => null);
       return NextResponse.json({
         success: true,
+        creationUuid: jobId,
         provider: "evolink",
         model: evo.model,
         resultImageUrl: evo.resultImageUrl,

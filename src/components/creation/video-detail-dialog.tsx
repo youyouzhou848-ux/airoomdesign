@@ -66,6 +66,9 @@ export function VideoDetailDialog({
   }, [open]);
 
   if (!video) return null;
+  const isImage = !!(
+    video.videoUrl && /\.(png|jpe?g|webp|avif)(\?|$)/i.test(video.videoUrl)
+  );
 
   const handleDelete = async () => {
     await onDelete?.(video.uuid);
@@ -77,7 +80,9 @@ export function VideoDetailDialog({
     if (video.videoUrl) {
       const link = document.createElement("a");
       link.href = video.videoUrl;
-      link.download = `videofly-${video.uuid}.mp4`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.download = `airoomdesign-${video.uuid}.${isImage ? "png" : "mp4"}`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -113,7 +118,13 @@ export function VideoDetailDialog({
           <div className="flex flex-col lg:flex-row h-full">
             {/* Left: Video Player (~65% for better 16:9 display) */}
             <div className="lg:w-[65%] h-[60vh] lg:h-full bg-black flex items-center justify-center">
-              {video.videoUrl ? (
+              {video.videoUrl && isImage ? (
+                <img
+                  src={video.videoUrl}
+                  alt={video.prompt}
+                  className="max-h-full max-w-full object-contain"
+                />
+              ) : video.videoUrl ? (
                 <video
                   ref={videoRef}
                   src={video.videoUrl}

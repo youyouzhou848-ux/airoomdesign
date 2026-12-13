@@ -92,6 +92,9 @@ export function CreationCard({
     normalizedStatus === "uploading";
   const isFailed = normalizedStatus === "failed";
   const isCompleted = normalizedStatus === "completed";
+  const isImage = !!(
+    video.videoUrl && /\.(png|jpe?g|webp|avif)(\?|$)/i.test(video.videoUrl)
+  );
 
   const handleDelete = async () => {
     setShowDeleteDialog(false);
@@ -102,7 +105,9 @@ export function CreationCard({
     if (video.videoUrl) {
       const link = document.createElement("a");
       link.href = video.videoUrl;
-      link.download = `videofly-${video.uuid}.mp4`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.download = `airoomdesign-${video.uuid}.${isImage ? "png" : "mp4"}`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -111,7 +116,7 @@ export function CreationCard({
   };
 
   const handlePreviewStart = () => {
-    if (!isCompleted || !video.videoUrl) return;
+    if (!isCompleted || !video.videoUrl || isImage) return;
     const element = videoRef.current;
     if (!element) return;
     element.currentTime = 0;
@@ -138,7 +143,13 @@ export function CreationCard({
       >
         {/* Thumbnail / Preview */}
         <div className="aspect-[4/3] w-full overflow-hidden bg-muted relative">
-          {isCompleted && video.videoUrl ? (
+          {isCompleted && video.videoUrl && isImage ? (
+            <img
+              src={video.videoUrl}
+              alt={video.prompt}
+              className="h-full w-full object-cover"
+            />
+          ) : isCompleted && video.videoUrl ? (
             <video
               ref={videoRef}
               src={video.videoUrl}
