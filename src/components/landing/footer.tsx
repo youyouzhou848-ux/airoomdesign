@@ -19,12 +19,14 @@ export function LandingFooter() {
       ],
     },
     {
-      title: "Popular Styles",
+      title: "Popular Tools",
       links: [
-        { title: "All 12+ Design Styles", href: "/room-styles" },
-        { title: "Modern Minimalist & Japandi", href: "/room-styles" },
-        { title: "Modern Patio & Tropical Yard", href: "/ai-landscape-design" },
-        { title: "Empty Room Virtual Staging", href: "/ai-virtual-staging" },
+        { title: "AI Kitchen Design", href: "/ai-kitchen-design", badge: "New" },
+        { title: "AI Bathroom Design", href: "/ai-bathroom-design" },
+        { title: "AI Backyard & Patio", href: "/ai-backyard-design" },
+        { title: "AI Furniture Removal", href: "/ai-furniture-removal" },
+        { title: "Exterior Paint Visualizer", href: "/exterior-paint-visualizer" },
+        { title: "Floor Plan to 3D AI", href: "/floor-plan-to-3d" },
       ],
     },
     {

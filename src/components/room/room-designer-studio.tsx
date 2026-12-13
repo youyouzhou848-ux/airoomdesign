@@ -25,6 +25,8 @@ import {
 
 interface StudioProps {
   initialMode?: DesignMode;
+  initialSpaceType?: string;
+  initialCustomPrompt?: string;
 }
 
 const MODE_ICONS: Record<DesignMode, React.ComponentType<{ className?: string }>> = {
@@ -59,7 +61,11 @@ async function resizeImageToDataUrl(file: File, maxDim = 1024): Promise<string> 
   });
 }
 
-export function RoomDesignerStudio({ initialMode = "room" }: StudioProps) {
+export function RoomDesignerStudio({
+  initialMode = "room",
+  initialSpaceType,
+  initialCustomPrompt = "",
+}: StudioProps) {
   const [mode, setMode] = useState<DesignMode>(initialMode);
   const currentModeConfig = useMemo(
     () => DESIGN_MODES.find((m) => m.id === mode) ?? DESIGN_MODES[0],
@@ -71,12 +77,16 @@ export function RoomDesignerStudio({ initialMode = "room" }: StudioProps) {
     [mode]
   );
 
-  const [spaceType, setSpaceType] = useState(currentModeConfig.spaceTypes[0]);
+  const [spaceType, setSpaceType] = useState(
+    initialSpaceType && currentModeConfig.spaceTypes.includes(initialSpaceType)
+      ? initialSpaceType
+      : initialSpaceType || currentModeConfig.spaceTypes[0]
+  );
   const [styleId, setStyleId] = useState(
     DESIGN_STYLES.find((s) => s.modes.includes(initialMode))?.id ?? "modern-minimalist"
   );
   const [creativity, setCreativity] = useState<"faithful" | "balanced" | "bold">("balanced");
-  const [customPrompt, setCustomPrompt] = useState("");
+  const [customPrompt, setCustomPrompt] = useState(initialCustomPrompt);
 
   const defaultSample =
     SAMPLE_PHOTOS.find((p) => p.mode === initialMode) ?? SAMPLE_PHOTOS[0];

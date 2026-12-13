@@ -1,0 +1,580 @@
+import { STARTER_OFFER } from "@/config/room-billing";
+import type { DesignMode } from "@/config/room-presets";
+
+export interface ToolLandingConfig {
+  slug: string;
+  mode: DesignMode;
+  initialSpaceType?: string;
+  initialCustomPrompt?: string;
+  seoTitle: string;
+  seoDescription: string;
+  badge: string;
+  h1: string;
+  lead: string;
+  directAnswer: string;
+  useCases: { title: string; desc: string }[];
+  faqs: { q: string; a: string }[];
+}
+
+export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
+  "ai-kitchen-design": {
+    slug: "ai-kitchen-design",
+    mode: "room",
+    initialSpaceType: "Kitchen",
+    initialCustomPrompt:
+      "Redesign cabinets, countertops, island seating, backsplash tile, and pendant lighting while keeping plumbing, windows, and appliance wall positions intact.",
+    seoTitle: "AI Kitchen Design from Photo — Remodel Cabinets & Islands | AI Room Design Pro",
+    seoDescription:
+      "Upload a photo of your kitchen and visualize AI kitchen remodels in seconds. Preview cabinet colors, quartz countertops, islands, and backsplashes with one-time credit packs.",
+    badge: "AI Kitchen Remodel Visualizer · Cabinets, Countertops & Islands",
+    h1: "AI Kitchen Design from Your Kitchen Photo",
+    lead: "Upload a snapshot of your current kitchen to test white oak cabinets, marble islands, modern backsplashes, and warm pendant lighting—without moving your plumbing or windows.",
+    directAnswer: `AI Room Design Pro's AI Kitchen Design tool transforms any kitchen photo into photorealistic remodel concepts while locking your exact window placement, ceiling lines, and appliance layout. One-time credit packs start at ${STARTER_OFFER.summary} with zero recurring subscriptions.`,
+    useCases: [
+      {
+        title: "Cabinet & Countertop Previews",
+        desc: "Compare painted shaker cabinets, rift-cut white oak, matte black hardware, and veined quartz counters before ordering materials.",
+      },
+      {
+        title: "Backsplash & Lighting Upgrades",
+        desc: "Test zellige tile, full-height stone slabs, under-cabinet LEDs, and statement island pendants on your real kitchen photo.",
+      },
+      {
+        title: "Contractors & Kitchen Showrooms",
+        desc: `Show homeowners multiple remodel directions in minutes. Paid credit packs start at ${STARTER_OFFER.summary} with commercial rights.`,
+      },
+    ],
+    faqs: [
+      {
+        q: "Does the AI kitchen designer keep my sink and window layout?",
+        a: "Yes. Select Strict or Balanced Structure Lock to preserve walls, windows, ceiling height, and core appliance placement while upgrading cabinets, surfaces, and lighting.",
+      },
+      {
+        q: "Do I need a monthly subscription to remodel my kitchen?",
+        a: `No. Most homeowners remodel once—buy a one-time credit pack starting at ${STARTER_OFFER.summary} with no auto-renewal.`,
+      },
+      {
+        q: "Can I specify exact cabinet colors like sage green or warm walnut?",
+        a: "Yes. Type any cabinet finish, countertop stone, or backsplash preference in the custom instructions box before clicking Generate.",
+      },
+    ],
+  },
+
+  "ai-bathroom-design": {
+    slug: "ai-bathroom-design",
+    mode: "room",
+    initialSpaceType: "Bathroom",
+    initialCustomPrompt:
+      "Redesign vanity, mirror, shower enclosure, floor and wall tile, fixtures, and warm spa lighting while preserving exact plumbing walls and window geometry.",
+    seoTitle: "AI Bathroom Design from Photo — Vanity, Tile & Shower Remodel | AI Room Design Pro",
+    seoDescription:
+      "Upload a photo of your bathroom and generate photorealistic AI bathroom remodel concepts. Test walk-in showers, floating vanities, and spa tile with one-time credit packs.",
+    badge: "AI Bathroom Remodel Studio · Tile, Vanities & Walk-In Showers",
+    h1: "AI Bathroom Design from Your Photo in Seconds",
+    lead: "Turn an outdated bathroom photo into a spa-inspired remodel. Preview floating oak vanities, frameless glass showers, brass fixtures, and large-format porcelain tile.",
+    directAnswer: `AI Room Design Pro's AI Bathroom Design generator lets homeowners and remodelers upload any bathroom photo to preview tile, vanity, lighting, and fixture upgrades while keeping room walls and windows unchanged. One-time credit packs start at ${STARTER_OFFER.summary}.`,
+    useCases: [
+      {
+        title: "Small Bathroom & Powder Room Makeovers",
+        desc: "Maximize visual space with light microcement walls, wall-hung vanities, backlit mirrors, and frameless glass enclosures.",
+      },
+      {
+        title: "Primary Bath Spa Conversions",
+        desc: "Compare soaking tubs, travertine wet rooms, brushed brass faucets, and Japandi organic stone finishes side by side.",
+      },
+      {
+        title: "Clear Contractor Briefs",
+        desc: "Export watermark-free HD renders from paid packs to align your tile installer and plumber on the exact finish direction.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can AI redesign a small or windowless bathroom?",
+        a: "Yes. Upload any well-lit smartphone photo and the AI preserves your tight footprint while improving lighting warmth, mirrors, and tile scale.",
+      },
+      {
+        q: "What pricing options are available?",
+        a: `We offer one-time credit packs starting at ${STARTER_OFFER.summary}—no monthly subscription required.`,
+      },
+      {
+        q: "Are commercial usage rights included?",
+        a: "Yes. Paid credit packs include commercial usage rights for interior designers, remodelers, and real estate professionals.",
+      },
+    ],
+  },
+
+  "ai-living-room-design": {
+    slug: "ai-living-room-design",
+    mode: "room",
+    initialSpaceType: "Living Room",
+    initialCustomPrompt:
+      "Redesign the living room sofa, accent chairs, coffee table, area rug, curtains, wall art, and layered lighting while preserving exact walls, windows, and camera angle.",
+    seoTitle: "AI Living Room Design from Photo — 12+ Interior Styles | AI Room Design Pro",
+    seoDescription:
+      "Upload a photo of your living room and preview 12+ AI living room redesign styles including Modern Minimalist, Japandi, Organic Modern, and Mid-Century.",
+    badge: "AI Living Room Visualizer · Sofas, Rugs, Lighting & Layouts",
+    h1: "AI Living Room Design from Any Photo",
+    lead: "Snap a photo of your living room and instantly see it restyled with curated sectionals, warm wood accents, layered lighting, and designer rugs—keeping your exact room dimensions.",
+    directAnswer: `AI Room Design Pro's AI Living Room Design studio restyles your existing living room photo across 12+ architectural styles while preserving windows, fireplaces, and flooring geometry. Pay once with credit packs starting at ${STARTER_OFFER.summary}.`,
+    useCases: [
+      {
+        title: "Furniture & Color Palette Testing",
+        desc: "See how a boucle sectional, walnut media console, or warm limewash accent wall looks in your actual natural daylight.",
+      },
+      {
+        title: "Airbnb & Short-Term Rental Upgrades",
+        desc: "Plan high-converting living room refreshes that boost listing clicks and nightly rates before buying furniture.",
+      },
+      {
+        title: "Zero Subscription Lock-In",
+        desc: `Pay once for a credit pack starting at ${STARTER_OFFER.summary} instead of forgetting a $29/month subscription.`,
+      },
+    ],
+    faqs: [
+      {
+        q: "Will my fireplace and large windows stay in the same place?",
+        a: "Yes. Structure Lock keeps permanent architectural features like fireplaces, windows, doorways, and ceiling beams anchored.",
+      },
+      {
+        q: "Can I use it on an empty living room?",
+        a: "Yes—either generate right here or switch to Virtual Staging mode to furnish completely empty rooms.",
+      },
+      {
+        q: "How long do purchased credits last?",
+        a: `All one-time credit packs are valid for 365 days from purchase (${STARTER_OFFER.summary}).`,
+      },
+    ],
+  },
+
+  "ai-bedroom-design": {
+    slug: "ai-bedroom-design",
+    mode: "room",
+    initialSpaceType: "Bedroom",
+    initialCustomPrompt:
+      "Redesign the bedroom bed frame, linen bedding, nightstands, warm bedside lamps, curtains, wall color, and rug while keeping exact walls and windows.",
+    seoTitle: "AI Bedroom Design from Photo — Cozy & Luxury Bedroom Makeovers | AI Room Design Pro",
+    seoDescription:
+      "Upload your bedroom photo and preview photorealistic AI bedroom designs in Japandi, Modern Minimalist, Scandinavian, and Boutique Hotel styles.",
+    badge: "AI Bedroom Makeover · Bedding, Lighting & Wall Styling",
+    h1: "AI Bedroom Design from Your Room Photo",
+    lead: "Upload a photo of your master bedroom, guest room, or apartment bedroom. Preview calming Japandi wood tones, boutique hotel upholstery, and layered warm lighting in seconds.",
+    directAnswer: `AI Room Design Pro's AI Bedroom Design tool turns a smartphone photo of your bedroom into photorealistic makeover ideas while preserving your windows, closet doors, and ceiling lines. One-time credit packs start at ${STARTER_OFFER.summary}.`,
+    useCases: [
+      {
+        title: "Master Suite Refresh",
+        desc: "Test upholstered headboards, linen drapery, acoustic wood slat walls, and soft warm sconces before shopping.",
+      },
+      {
+        title: "Small Apartment & Guest Rooms",
+        desc: "Discover clean, clutter-free Scandinavian and Minimalist layouts that make compact bedrooms feel brighter and larger.",
+      },
+      {
+        title: "One-Time Pay-As-You-Go Pricing",
+        desc: `No recurring fees—start with a one-time pack at ${STARTER_OFFER.summary}.`,
+      },
+    ],
+    faqs: [
+      {
+        q: "Can the AI redesign my bedroom while keeping my existing window wall?",
+        a: "Yes. Strict and Balanced modes lock walls, windows, and camera perspective so the redesign fits your real room.",
+      },
+      {
+        q: "Can I ask for specific themes like cozy Japandi or moody hotel luxury?",
+        a: "Yes. Pick any of our 12+ style presets and refine details in the custom prompt box.",
+      },
+      {
+        q: "Are downloads watermark-free?",
+        a: "Yes. All paid credit packs include high-resolution, watermark-free downloads with commercial rights.",
+      },
+    ],
+  },
+
+  "ai-backyard-design": {
+    slug: "ai-backyard-design",
+    mode: "landscape",
+    initialSpaceType: "Backyard",
+    initialCustomPrompt:
+      "Redesign this backyard with cohesive hardscaping, pavers, lawn or drought-tolerant plantings, outdoor seating, and warm landscape lighting while preserving house facade and fence lines.",
+    seoTitle: "AI Backyard Design from Photo — Instant Yard & Garden Makeover | AI Room Design Pro",
+    seoDescription:
+      "Upload a photo of your backyard and generate photorealistic AI backyard designs with pergolas, fire pits, pavers, and lush landscaping. One-time credit packs.",
+    badge: "AI Backyard Generator · Pavers, Pergolas, Fire Pits & Planting",
+    h1: "AI Backyard Design from Your Yard Photo",
+    lead: "Turn bare dirt, patchy grass, or an outdated backyard into an inviting outdoor living space. Preview pavers, pergolas, fire pits, and native planting beds on your exact yard.",
+    directAnswer: `AI Room Design Pro's AI Backyard Design generator converts a single photo of your backyard into photorealistic landscape plans while preserving fences, house siding, and terrain slope. One-time credit packs start at ${STARTER_OFFER.summary}.`,
+    useCases: [
+      {
+        title: "Blank-Slate & New-Build Backyards",
+        desc: "Visualize complete patio zones, lawn borders, privacy hedges, and evening lighting before spending $20k+ on hardscaping.",
+      },
+      {
+        title: "Low-Maintenance & Xeriscape Conversions",
+        desc: "Replace thirsty turf with modern gravel paths, ornamental grasses, and climate-smart native planting beds.",
+      },
+      {
+        title: "Landscaping Proposals",
+        desc: `Help clients sign off faster with 3 visual concepts in minutes. Commercial rights included with paid packs (${STARTER_OFFER.summary}).`,
+      },
+    ],
+    faqs: [
+      {
+        q: "Does the AI keep my house exterior and property fence?",
+        a: "Yes. Our landscape preservation prompt anchors your house walls, roofline, fences, and ground slope.",
+      },
+      {
+        q: "Can I add a pergola, pool, or fire pit to my backyard photo?",
+        a: "Yes. Select Modern Patio or Tropical Resort and mention pergola, fire pit, or plunge pool in the custom prompt.",
+      },
+      {
+        q: "Is a monthly subscription required?",
+        a: `No. Buy a one-time credit pack starting at ${STARTER_OFFER.summary} with zero recurring billing.`,
+      },
+    ],
+  },
+
+  "ai-front-yard-design": {
+    slug: "ai-front-yard-design",
+    mode: "landscape",
+    initialSpaceType: "Front Yard",
+    initialCustomPrompt:
+      "Redesign the front yard landscaping, walkway pavers, foundation shrubs, ornamental flower beds, mulch borders, and warm pathway lighting while preserving the house architecture and driveway.",
+    seoTitle: "AI Front Yard Design from Photo — Instant Curb Appeal Landscaping | AI Room Design Pro",
+    seoDescription:
+      "Upload a photo of the front of your house to generate AI front yard landscaping ideas. Preview walkways, flower beds, low-water gardens, and curb appeal upgrades.",
+    badge: "AI Front Yard & Curb Appeal · Walkways, Borders & Planting",
+    h1: "AI Front Yard Design from Your House Photo",
+    lead: "Upload a front-of-house photo and instantly visualize modern stone walkways, layered evergreen foundation beds, drought-tolerant xeriscapes, and warm dusk pathway lights.",
+    directAnswer: `AI Room Design Pro's AI Front Yard Design tool lets homeowners preview high-impact curb appeal landscaping directly on their real house photo without altering architecture or driveways. One-time credit packs start at ${STARTER_OFFER.summary}.`,
+    useCases: [
+      {
+        title: "Instant Curb Appeal Before Selling",
+        desc: "Plan budget-friendly mulch borders, ornamental grasses, and entry walkways that elevate first impressions.",
+      },
+      {
+        title: "HOA-Friendly Native Planting",
+        desc: "Preview clean, structured front yard gardens using drought-tolerant shrubs and stone edging.",
+      },
+      {
+        title: "Evening Lighting Previews",
+        desc: "Visualize low-voltage path lights and uplighting on specimen trees before hiring an electrician.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Will the AI change my house or driveway?",
+        a: "No. Structure Lock preserves your house facade, roofline, front door, and driveway edges while upgrading the front yard.",
+      },
+      {
+        q: "Can I test drought-tolerant desert or xeriscape front yards?",
+        a: "Yes. Choose the Xeriscape Desert preset for rock gardens, agave, ornamental grasses, and flagstone walkways.",
+      },
+      {
+        q: "How much does it cost?",
+        a: `One-time credit packs start at ${STARTER_OFFER.summary} with no monthly subscription.`,
+      },
+    ],
+  },
+
+  "ai-patio-design": {
+    slug: "ai-patio-design",
+    mode: "landscape",
+    initialSpaceType: "Patio & Deck",
+    initialCustomPrompt:
+      "Redesign this patio area with large-format stone or concrete pavers, a cedar pergola or shade structure, comfortable outdoor lounge seating, fire pit, planters, and warm string lighting.",
+    seoTitle: "AI Patio Design from Photo — Pavers, Pergolas & Outdoor Living | AI Room Design Pro",
+    seoDescription:
+      "Upload a photo of your patio or concrete slab and generate AI patio design ideas with pavers, pergolas, outdoor kitchens, and seating zones.",
+    badge: "AI Patio & Outdoor Living · Pavers, Shade Pergolas & Seating",
+    h1: "AI Patio Design from Your Backyard Photo",
+    lead: "Transform a plain concrete slab or empty backyard corner into an outdoor entertaining patio. Preview stone pavers, cedar pergolas, fire pit lounges, and warm string lights.",
+    directAnswer: `AI Room Design Pro's AI Patio Design generator turns any patio or yard photo into photorealistic outdoor living layouts—complete with pavers, pergolas, seating, and lighting. One-time credit packs start at ${STARTER_OFFER.summary}.`,
+    useCases: [
+      {
+        title: "Concrete Slab Upgrades",
+        desc: "See how natural flagstone, travertine pavers, outdoor rugs, and lounge sectionals transform a bare concrete patio.",
+      },
+      {
+        title: "Pergola & Shade Planning",
+        desc: "Compare modern louvered aluminum pergolas vs. warm cedar timber beams over your dining zone.",
+      },
+      {
+        title: "Fire Pit & Outdoor Kitchen Layouts",
+        desc: "Test sunken seating, built-in grill islands, and planter borders before pouring concrete.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I upload a photo of a bare concrete slab or grass patch?",
+        a: "Yes. The AI recognizes open yard space and renders realistic pavers, furniture scale, and shadows matching your photo.",
+      },
+      {
+        q: "Do credits expire every month?",
+        a: `No monthly subscription—credits from one-time packs (${STARTER_OFFER.summary}) are valid for 365 days.`,
+      },
+      {
+        q: "Can hardscape contractors use these images with clients?",
+        a: "Yes. Paid credit packs include full commercial usage rights.",
+      },
+    ],
+  },
+
+  "ai-deck-design": {
+    slug: "ai-deck-design",
+    mode: "landscape",
+    initialSpaceType: "Patio & Deck",
+    initialCustomPrompt:
+      "Redesign this outdoor deck with modern composite or cedar decking boards, sleek black metal or cable railings, built-in steps, outdoor dining furniture, planters, and warm deck step lighting.",
+    seoTitle: "AI Deck Design from Photo — Composite, Cedar & Railing Visualizer | AI Room Design Pro",
+    seoDescription:
+      "Upload a photo of your deck or backyard to visualize AI deck designs. Compare composite decking colors, black cable railings, stairs, and pergola shade.",
+    badge: "AI Deck Visualizer · Composite Boards, Railings & Lighting",
+    h1: "AI Deck Design from Your Backyard Photo",
+    lead: "Visualize a new cedar or composite deck before calling a builder. Upload your backyard or aging wood deck photo to preview board colors, cable railings, stairs, and lighting.",
+    directAnswer: `AI Room Design Pro's AI Deck Design tool helps homeowners and deck builders visualize composite decking, railings, stairs, and outdoor furniture directly on a real backyard photo. One-time credit packs start at ${STARTER_OFFER.summary}.`,
+    useCases: [
+      {
+        title: "Aging Wood Deck Refreshes",
+        desc: "Preview resurfacing weathered planks with warm walnut composite boards and sleek matte-black cable railings.",
+      },
+      {
+        title: "Multi-Level Deck & Step Lighting",
+        desc: "Test wide wrap-around steps, built-in bench seating, and warm LED riser lights on your yard slope.",
+      },
+      {
+        title: "Deck Builder Client Quotes",
+        desc: "Attach photorealistic before-and-after visuals to estimates so homeowners approve upgrades faster.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I test different decking colors like driftwood gray or warm teak?",
+        a: "Yes. Type your preferred board tone and railing style in the custom prompt box.",
+      },
+      {
+        q: "Does it preserve my house siding and sliding glass doors?",
+        a: "Yes. Structure Lock keeps your house exterior doors, windows, and roofline intact.",
+      },
+      {
+        q: "How does pricing work?",
+        a: `Simple one-time credit packs starting at ${STARTER_OFFER.summary}, valid for 365 days with no auto-renewal.`,
+      },
+    ],
+  },
+
+  "exterior-paint-visualizer": {
+    slug: "exterior-paint-visualizer",
+    mode: "exterior",
+    initialSpaceType: "House Facade",
+    initialCustomPrompt:
+      "Repaint only the house exterior siding, stucco, trim, shutters, and front door in fresh cohesive architectural paint colors while strictly preserving the roof, windows, driveway, and landscaping.",
+    seoTitle: "AI Exterior Paint Visualizer — Upload House Photo to Test Colors | AI Room Design Pro",
+    seoDescription:
+      "Upload a photo of your house to test exterior paint colors with AI. Preview white siding, charcoal trim, sage stucco, and wood accents before buying paint.",
+    badge: "AI Exterior Paint Visualizer · Siding, Trim, Brick & Front Door",
+    h1: "AI Exterior Paint Visualizer from Your House Photo",
+    lead: "Stop guessing from tiny paper paint chips. Upload a photo of your home and instantly test crisp white siding, moody charcoal trim, warm greige stucco, and accent front doors.",
+    directAnswer: `AI Room Design Pro's AI Exterior Paint Visualizer lets you upload a real photo of your home to preview siding, brick, trim, shutter, and front door color combinations in realistic daylight. One-time credit packs start at ${STARTER_OFFER.summary}.`,
+    useCases: [
+      {
+        title: "Siding & Trim Color Combinations",
+        desc: "Compare warm white + black trim, sage green + cream trim, or deep navy + natural cedar accents on your actual facade.",
+      },
+      {
+        title: "Painted Brick & Limewash Previews",
+        desc: "See how German schmear, soft white limewash, or dark modern paint transforms dated red or orange brick.",
+      },
+      {
+        title: "Painting Contractors & HOA Approvals",
+        desc: "Generate clean visual mockups for HOA architectural review boards and homeowner color sign-offs.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Will the paint visualizer keep my roof, windows, and trees unchanged?",
+        a: "Yes. Use Strict Structure Lock so only exterior paint surfaces, trim, shutters, and doors change while architecture stays exact.",
+      },
+      {
+        q: "Can I type exact paint color ideas like warm white siding with black window frames?",
+        a: "Yes. Enter any color combination in the custom instructions box before generating.",
+      },
+      {
+        q: "Do I have to subscribe monthly?",
+        a: `No. Buy a one-time credit pack starting at ${STARTER_OFFER.summary} (valid for 365 days).`,
+      },
+    ],
+  },
+
+  "ai-furniture-removal": {
+    slug: "ai-furniture-removal",
+    mode: "staging",
+    initialSpaceType: "Empty Living Room",
+    initialCustomPrompt:
+      "Completely remove all furniture, clutter, boxes, rugs, wall decor, and personal items from this room so it becomes a clean, bright, completely empty room. Strictly preserve the exact walls, flooring, baseboards, windows, doors, ceiling, and lighting.",
+    seoTitle: "AI Furniture Removal & Room Declutter from Photo | AI Room Design Pro",
+    seoDescription:
+      "Upload any cluttered or furnished room photo to remove furniture and personal items with AI. Perfect for real estate agents, landlords, and virtual staging prep.",
+    badge: "AI Furniture Remover & Declutter · Clean Empty Rooms in Seconds",
+    h1: "AI Furniture Removal & Room Declutter from Photo",
+    lead: "Clear tenant clutter, dated furniture, and moving boxes from listing photos in seconds. Generate a clean, empty room ready for MLS listings or fresh AI virtual staging.",
+    directAnswer: `AI Room Design Pro's AI Furniture Removal tool strips unwanted furniture, clutter, and personal belongings from indoor photos while reconstructing realistic walls, baseboards, and flooring underneath. One-time credit packs start at ${STARTER_OFFER.summary}.`,
+    useCases: [
+      {
+        title: "Tenant-Occupied Real Estate Listings",
+        desc: "Digitally clear messy bedrooms and living rooms so buyers focus on floor space, natural light, and layout.",
+      },
+      {
+        title: "Prep for Fresh Virtual Staging",
+        desc: "Remove outdated furniture first, then restage the clean room in Modern Minimalist or Luxury Contemporary style.",
+      },
+      {
+        title: "Landlords & Property Managers",
+        desc: `Turn mid-moveout snapshots into clean rental listing photos with pay-as-you-go credit packs (${STARTER_OFFER.summary}).`,
+      },
+    ],
+    faqs: [
+      {
+        q: "Will removing furniture distort my walls or windows?",
+        a: "No. Strict preservation locks room geometry, windows, doors, and floor perspective while reconstructing clean surfaces behind removed items.",
+      },
+      {
+        q: "Can I restage the room right after removing furniture?",
+        a: "Yes. Download the decluttered image and re-upload it in Virtual Staging or Room Redesign mode.",
+      },
+      {
+        q: "Are commercial MLS rights included?",
+        a: "Yes. All paid credit packs include commercial usage rights for real estate marketing.",
+      },
+    ],
+  },
+
+  "floor-plan-to-3d": {
+    slug: "floor-plan-to-3d",
+    mode: "room",
+    initialSpaceType: "Living Room",
+    initialCustomPrompt:
+      "Convert this 2D architectural floor plan or blueprint into a crisp, photorealistic 3D isometric cutaway architectural rendering with realistic wood flooring, modern furniture, kitchen fixtures, natural shadows, and clean white background. Preserve exact room layout, wall proportions, and door openings.",
+    seoTitle: "Floor Plan to 3D AI — Convert 2D Blueprints to 3D Renders | AI Room Design Pro",
+    seoDescription:
+      "Upload any 2D floor plan or sketch and convert it into a photorealistic 3D architectural rendering with AI. Fast, affordable one-time credit packs.",
+    badge: "2D Floor Plan to 3D Render · Architectural Cutaway Visualization",
+    h1: "Convert Any 2D Floor Plan to 3D with AI",
+    lead: "Upload a 2D floor plan, blueprint, or hand-drawn sketch and instantly render a furnished 3D architectural cutaway with realistic flooring, furniture scale, and natural shadows.",
+    directAnswer: `AI Room Design Pro's Floor Plan to 3D AI tool transforms flat 2D floor plans into photorealistic 3D furnished renderings in seconds—ideal for real estate listings, architects, and homeowners. One-time credit packs start at ${STARTER_OFFER.summary}.`,
+    useCases: [
+      {
+        title: "Real Estate Marketing & Pre-Construction",
+        desc: "Turn black-and-white listing floor plans into vibrant 3D furnished cutaways that buyers understand immediately.",
+      },
+      {
+        title: "Homeowners & ADU Planning",
+        desc: "Visualize furniture flow, kitchen island clearance, and room proportions from your architect's 2D PDF screenshot.",
+      },
+      {
+        title: "Fast Concept Presentations",
+        desc: `Skip hours of 3D modeling for early concepts. One-time credit packs start at ${STARTER_OFFER.summary}.`,
+      },
+    ],
+    faqs: [
+      {
+        q: "What file types work for Floor Plan to 3D?",
+        a: "Upload any clear JPG, PNG, or WebP screenshot of a 2D floor plan, CAD drawing, or clean sketch.",
+      },
+      {
+        q: "Are 3D renders suitable as licensed engineering blueprints?",
+        a: "No—renders are conceptual architectural visualizations for marketing and planning. Always rely on licensed drawings for construction.",
+      },
+      {
+        q: "Is there a monthly subscription?",
+        a: `No. Pay once for a credit pack starting at ${STARTER_OFFER.summary}, valid for 365 days.`,
+      },
+    ],
+  },
+
+  "ai-flooring-design": {
+    slug: "ai-flooring-design",
+    mode: "room",
+    initialSpaceType: "Living Room",
+    initialCustomPrompt:
+      "Replace ONLY the floor surface with realistic wide-plank light white oak hardwood flooring (or user-specified tile/LVP) with accurate grain reflections and furniture contact shadows. Strictly keep all existing walls, furniture, cabinets, windows, and lighting unchanged.",
+    seoTitle: "AI Flooring Design & Visualizer — Preview Hardwood, Tile & LVP | AI Room Design Pro",
+    seoDescription:
+      "Upload a photo of your room to preview new hardwood, herringbone, LVP, or porcelain tile flooring with AI while keeping your furniture and walls intact.",
+    badge: "AI Flooring Visualizer · Hardwood, Herringbone, LVP & Tile",
+    h1: "AI Flooring Design Visualizer from Your Room Photo",
+    lead: "See how wide-plank white oak, warm walnut herringbone, matte porcelain tile, or luxury vinyl plank looks inside your real room—before buying a single box of flooring.",
+    directAnswer: `AI Room Design Pro's AI Flooring Design visualizer replaces only your room's floor surface with realistic wood, tile, or stone textures while keeping furniture, cabinets, and natural shadows intact. One-time credit packs start at ${STARTER_OFFER.summary}.`,
+    useCases: [
+      {
+        title: "Carpet-to-Hardwood Conversions",
+        desc: "Preview replacing dated beige carpet with natural white oak, honey oak, or smoked walnut planks.",
+      },
+      {
+        title: "Kitchen & Bath Tile Comparisons",
+        desc: "Compare herringbone wood, checkerboard marble, and large-format matte porcelain tile against your real cabinets.",
+      },
+      {
+        title: "Flooring Showrooms & Installers",
+        desc: "Help indecisive homeowners lock in plank tone and direction on the spot.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Will the AI keep my existing sofa and kitchen cabinets?",
+        a: "Yes. With Strict preservation and our flooring-only prompt, your furniture and walls remain intact while only the floor updates.",
+      },
+      {
+        q: "Can I specify herringbone oak or gray LVP?",
+        a: "Yes. Edit the prefilled prompt to specify any wood species, tile size, or grout tone.",
+      },
+      {
+        q: "How much does it cost?",
+        a: `One-time credit packs start at ${STARTER_OFFER.summary} with zero subscription traps.`,
+      },
+    ],
+  },
+
+  "ai-christmas-room-decor": {
+    slug: "ai-christmas-room-decor",
+    mode: "room",
+    initialSpaceType: "Living Room",
+    initialCustomPrompt:
+      "Decorate this exact room for Christmas with a lush lit Christmas tree, warm twinkling fairy lights, pine garland with ornaments on the mantel or shelves, cozy plaid throws, and soft golden holiday glow. Strictly keep all existing walls, windows, and main furniture layout intact.",
+    seoTitle: "AI Christmas Room Decor — Decorate Your Room Photo for the Holidays | AI Room Design Pro",
+    seoDescription:
+      "Upload a photo of your living room, porch, or house exterior and preview festive AI Christmas decorations, trees, garlands, and warm holiday lights in seconds.",
+    badge: "AI Holiday & Christmas Decorator · Trees, Garlands & Warm Lights",
+    h1: "AI Christmas Room Decor from Your Own Photo",
+    lead: "Upload a photo of your living room, fireplace mantel, or front porch to preview cozy Christmas trees, twinkling warm lights, pine garlands, and festive holiday styling.",
+    directAnswer: `AI Room Design Pro's AI Christmas Room Decor tool adds photorealistic Christmas trees, garlands, wreaths, and warm twinkling holiday lights directly onto your real room or porch photo. One-time credit packs start at ${STARTER_OFFER.summary}.`,
+    useCases: [
+      {
+        title: "Living Room & Fireplace Styling",
+        desc: "Preview classic red-and-gold, Nordic minimalist white, or cozy Ralph Lauren tartan holiday themes before buying decor.",
+      },
+      {
+        title: "Holiday Cards & Social Posts",
+        desc: "Create warm, magazine-worthy festive room transformations from your real home photo.",
+      },
+      {
+        title: "Airbnb & Boutique Hotel Seasonal Prep",
+        desc: "Plan tasteful holiday decor placements that elevate winter guest photos.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I decorate my front porch or house exterior for Christmas too?",
+        a: "Yes! Switch the studio tab to Exterior and upload your house photo to preview roofline lights, wreaths, and porch garlands.",
+      },
+      {
+        q: "Will my real furniture and walls stay the same?",
+        a: "Yes. Strict mode preserves your room layout while layering realistic holiday decor and warm ambient lighting.",
+      },
+      {
+        q: "Is this a recurring subscription?",
+        a: `No—ideal for seasonal projects. Buy a one-time pack starting at ${STARTER_OFFER.summary} with zero auto-renewal.`,
+      },
+    ],
+  },
+};
+
+export const TOOL_LANDING_SLUGS = Object.keys(TOOL_LANDINGS);

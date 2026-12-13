@@ -11,6 +11,8 @@ interface FaqItem {
 
 interface LandingProps {
   mode: DesignMode;
+  initialSpaceType?: string;
+  initialCustomPrompt?: string;
   badge: string;
   h1: string;
   lead: string;
@@ -21,6 +23,8 @@ interface LandingProps {
 
 export function DesignLandingPage({
   mode,
+  initialSpaceType,
+  initialCustomPrompt,
   badge,
   h1,
   lead,
@@ -83,7 +87,11 @@ export function DesignLandingPage({
           </div>
 
           <div id="studio" className="scroll-mt-20">
-            <RoomDesignerStudio initialMode={mode} />
+            <RoomDesignerStudio
+            initialMode={mode}
+            initialSpaceType={initialSpaceType}
+            initialCustomPrompt={initialCustomPrompt}
+          />
           </div>
 
           {/* GEO Answer-First Summary Box (Top 30% of page) */}
@@ -166,12 +174,25 @@ export function DesignLandingPage({
 
       {/* Cross-Tool Internal SEO Links */}
       <section className="container mx-auto px-4 py-14">
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+        <h2 className="mb-6 text-xl font-bold sm:text-2xl">Explore Specialized AI Design Tools</h2>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { href: "/", title: "AI Room Design", desc: "Living rooms, bedrooms & kitchens" },
-            { href: "/ai-landscape-design", title: "AI Landscape Design", desc: "Backyards, front yards & patios" },
+            { href: "/", title: "AI Room Design", desc: "All rooms & interior redesign" },
+            { href: "/ai-kitchen-design", title: "AI Kitchen Design", desc: "Cabinets, islands & backsplashes" },
+            { href: "/ai-bathroom-design", title: "AI Bathroom Design", desc: "Walk-in showers, vanities & tile" },
+            { href: "/ai-living-room-design", title: "AI Living Room Design", desc: "Sofas, lighting & wall styling" },
+            { href: "/ai-bedroom-design", title: "AI Bedroom Design", desc: "Cozy layouts & color palettes" },
+            { href: "/ai-backyard-design", title: "AI Backyard Design", desc: "Pavers, lawns & outdoor living" },
+            { href: "/ai-front-yard-design", title: "AI Front Yard Design", desc: "Walkways, borders & curb appeal" },
+            { href: "/ai-patio-design", title: "AI Patio Design", desc: "Pergolas, fire pits & stone seating" },
+            { href: "/ai-deck-design", title: "AI Deck Design", desc: "Composite & cedar deck layouts" },
+            { href: "/exterior-paint-visualizer", title: "Exterior Paint Visualizer", desc: "Test house siding & trim colors" },
+            { href: "/ai-furniture-removal", title: "AI Furniture Removal", desc: "Declutter & empty room photos" },
+            { href: "/floor-plan-to-3d", title: "Floor Plan to 3D AI", desc: "Render 2D blueprints in 3D" },
+            { href: "/ai-flooring-design", title: "AI Flooring Design", desc: "Preview hardwood, tile & LVP" },
             { href: "/ai-virtual-staging", title: "AI Virtual Staging", desc: "Furnish empty MLS listings" },
-            { href: "/ai-exterior-design", title: "AI Exterior Design", desc: "Siding, roof & curb appeal" },
+            { href: "/ai-landscape-design", title: "AI Landscape Design", desc: "Full yard & garden makeovers" },
+            { href: "/ai-christmas-room-decor", title: "AI Christmas Room Decor", desc: "Festive holiday trees & lights" },
           ].map((item) => (
             <Link
               key={item.href}
