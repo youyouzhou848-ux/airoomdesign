@@ -89,13 +89,22 @@ export function RoomDesignerStudio({
   const [customPrompt, setCustomPrompt] = useState(initialCustomPrompt);
 
   const defaultSample =
-    SAMPLE_PHOTOS.find((p) => p.mode === initialMode) ?? SAMPLE_PHOTOS[0];
+    (initialSpaceType
+      ? SAMPLE_PHOTOS.find(
+          (p) => p.mode === initialMode && p.spaceType === initialSpaceType
+        )
+      : undefined) ??
+    SAMPLE_PHOTOS.find((p) => p.mode === initialMode) ??
+    SAMPLE_PHOTOS[0];
   const [sourceImage, setSourceImage] = useState<string>(defaultSample.url);
   const [resultImage, setResultImage] = useState<string | null>(null);
   const [sliderPos, setSliderPos] = useState(50);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<React.ReactNode>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const isSamplePhoto = (url: string) =>
+    SAMPLE_PHOTOS.some((p) => p.url === url);
 
   const handleModeChange = (nextMode: DesignMode) => {
     setMode(nextMode);
@@ -104,9 +113,24 @@ export function RoomDesignerStudio({
     const firstStyle = DESIGN_STYLES.find((s) => s.modes.includes(nextMode));
     if (firstStyle) setStyleId(firstStyle.id);
     const sample = SAMPLE_PHOTOS.find((p) => p.mode === nextMode);
-    if (sample && sourceImage.startsWith("https://images.unsplash.com")) {
+    if (sample && isSamplePhoto(sourceImage)) {
       setSourceImage(sample.url);
     }
+    setResultImage(null);
+    setErrorMsg(null);
+  };
+
+  const handleSampleSelect = (sample: (typeof SAMPLE_PHOTOS)[number]) => {
+    if (sample.mode !== mode) {
+      setMode(sample.mode);
+    }
+    setSpaceType(sample.spaceType);
+    const currentStyle = DESIGN_STYLES.find((st) => st.id === styleId);
+    if (!currentStyle || !currentStyle.modes.includes(sample.mode)) {
+      const firstStyle = DESIGN_STYLES.find((st) => st.modes.includes(sample.mode));
+      if (firstStyle) setStyleId(firstStyle.id);
+    }
+    setSourceImage(sample.url);
     setResultImage(null);
     setErrorMsg(null);
   };
@@ -243,16 +267,12 @@ export function RoomDesignerStudio({
             </div>
 
             {/* Sample Quick Picks */}
-            <div className="mt-2.5 grid grid-cols-4 gap-2">
+            <div className="mt-2.5 grid grid-cols-3 gap-2 sm:grid-cols-5">
               {SAMPLE_PHOTOS.map((s) => (
                 <button
                   key={s.id}
                   type="button"
-                  onClick={() => {
-                    setSourceImage(s.url);
-                    setResultImage(null);
-                    setErrorMsg(null);
-                  }}
+                  onClick={() => handleSampleSelect(s)}
                   className={`overflow-hidden rounded-lg border text-left transition-all ${
                     sourceImage === s.url
                       ? "border-emerald-500 ring-2 ring-emerald-500/30"
