@@ -174,6 +174,13 @@ export const SAMPLE_PHOTOS: SamplePhoto[] = [
     url: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=960&q=80",
   },
   {
+    id: "kitchen",
+    label: "Kitchen",
+    mode: "room",
+    spaceType: "Kitchen",
+    url: "/images/samples/kitchen-before.jpg",
+  },
+  {
     id: "backyard",
     label: "Backyard",
     mode: "landscape",
@@ -185,6 +192,6 @@ export const SAMPLE_PHOTOS: SamplePhoto[] = [
     label: "Empty Listing",
     mode: "staging",
     spaceType: "Empty Living Room",
-    url: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=960&q=80",
+    url: "/images/samples/empty-living-room-before.jpg",
   },
 ];

@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ROOM_RENDER_CREDITS } from "@/config/room-billing";
 import { NextRequest, NextResponse } from "next/server";
 import { headers } from "next/headers";
@@ -5,7 +7,7 @@ import { nanoid } from "nanoid";
 import { auth } from "@/lib/auth/auth";
 import { db, videos } from "@/db";
 import { creditService } from "@/services/credit";
-import { DESIGN_STYLES, type DesignMode } from "@/config/room-presets";
+import { DESIGN_STYLES, SAMPLE_PHOTOS, type DesignMode } from "@/config/room-presets";
 import { scanPromptWithWaffo } from "@/services/waffo";
 
 export const maxDuration = 120;
@@ -17,6 +19,64 @@ interface GenerateRequestBody {
   creativity?: "faithful" | "balanced" | "bold";
   customPrompt?: string;
   imageDataUrl: string;
+}
+
+function isNonLocalHttpsUrl(rawUrl: string | undefined): rawUrl is string {
+  if (!rawUrl) return false;
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== "https:") return false;
+    const host = parsed.hostname.toLowerCase();
+    return (
+      host !== "localhost" &&
+      host !== "127.0.0.1" &&
+      host !== "::1" &&
+      host !== "[::1]" &&
+      !host.endsWith(".localhost")
+    );
+  } catch {
+    return false;
+  }
+}
+
+async function resolveImageInput(imageDataUrl: string): Promise<string | null> {
+  const trimmed = imageDataUrl.trim();
+  if (
+    trimmed.startsWith("https://") ||
+    trimmed.startsWith("http://") ||
+    trimmed.startsWith("data:image/")
+  ) {
+    return trimmed;
+  }
+
+  const allowedSample = SAMPLE_PHOTOS.find(
+    (sample) => sample.url.startsWith("/") && sample.url === trimmed
+  );
+  if (!allowedSample) {
+    return null;
+  }
+
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL;
+  if (isNonLocalHttpsUrl(appUrl)) {
+    return new URL(allowedSample.url, appUrl).toString();
+  }
+
+  const publicRoot = path.resolve(process.cwd(), "public");
+  const relativePath = allowedSample.url.replace(/^\/+/, "");
+  const absolutePath = path.resolve(publicRoot, relativePath);
+  if (!absolutePath.startsWith(publicRoot + path.sep)) {
+    return null;
+  }
+
+  const fileBuffer = await readFile(absolutePath);
+  const ext = path.extname(absolutePath).toLowerCase();
+  const mimeType =
+    ext === ".png"
+      ? "image/png"
+      : ext === ".webp"
+        ? "image/webp"
+        : "image/jpeg";
+  return `data:${mimeType};base64,${fileBuffer.toString("base64")}`;
 }
 
 function buildArchitecturalPrompt(body: GenerateRequestBody): string {
@@ -145,9 +205,17 @@ export async function POST(req: NextRequest) {
     }
 
     const body = (await req.json()) as GenerateRequestBody;
-    if (!body.imageDataUrl) {
+    if (!body.imageDataUrl || typeof body.imageDataUrl !== "string") {
       return NextResponse.json(
         { error: "Please upload a room or yard photo first." },
+        { status: 400 }
+      );
+    }
+
+    const resolvedImageInput = await resolveImageInput(body.imageDataUrl);
+    if (!resolvedImageInput) {
+      return NextResponse.json(
+        { error: "Invalid image source. Please upload a photo or pick a built-in sample." },
         { status: 400 }
       );
     }
@@ -201,7 +269,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Primary: EvoLink Image-to-Image (uses dedicated EVOLINK_API_KEY)
-    const evo = await generateWithEvolink(evolinkKey, prompt, body.imageDataUrl);
+    const evo = await generateWithEvolink(evolinkKey, prompt, resolvedImageInput);
     if (evo.resultImageUrl) {
       await creditService.settle(jobId);
       heldJobId = null;
