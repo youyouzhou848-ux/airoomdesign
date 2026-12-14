@@ -32,9 +32,9 @@ export const WAFFO_PRODUCTS: Record<string, WaffoProductMapping> = {
   "basic-yearly": { key: "basic-yearly", name: "Basic Plan (Yearly)", productType: "subscription", priceUsd: 99, credits: 3360, period: "year", expiryDays: 30, waffoProductId: null },
   "pro-yearly": { key: "pro-yearly", name: "Pro Plan (Yearly)", productType: "subscription", priceUsd: 299, credits: 11520, period: "year", expiryDays: 30, waffoProductId: null },
   "ultimate-yearly": { key: "ultimate-yearly", name: "Ultimate Plan (Yearly)", productType: "subscription", priceUsd: 799, credits: 34200, period: "year", expiryDays: 30, waffoProductId: null },
-  "starter-pack": { key: "starter-pack", ...ROOM_PACKS["starter-pack"], productType: "onetime", expiryDays: ROOM_PACK_DAYS, waffoProductId: "PROD_4AUGi7uWL0ziaVl0EYoKS1" },
-  "standard-pack": { key: "standard-pack", ...ROOM_PACKS["standard-pack"], productType: "onetime", expiryDays: ROOM_PACK_DAYS, waffoProductId: "PROD_6FzX91suSMf7fT2NpopzNB" },
-  "pro-pack": { key: "pro-pack", ...ROOM_PACKS["pro-pack"], productType: "onetime", expiryDays: ROOM_PACK_DAYS, waffoProductId: "PROD_5RCckuou53w2KtdXBd5Xzx" },
+  "starter-pack": { key: "starter-pack", ...ROOM_PACKS["starter-pack"], productType: "onetime", expiryDays: ROOM_PACK_DAYS, waffoProductId: "PROD_09pCFlFHogFOgcUFjPvDkg" },
+  "standard-pack": { key: "standard-pack", ...ROOM_PACKS["standard-pack"], productType: "onetime", expiryDays: ROOM_PACK_DAYS, waffoProductId: "PROD_3porKYpB8jZ9dE8Txzinba" },
+  "pro-pack": { key: "pro-pack", ...ROOM_PACKS["pro-pack"], productType: "onetime", expiryDays: ROOM_PACK_DAYS, waffoProductId: "PROD_2dysJLRWRNl4TrIlWgmHnB" },
 };
 
 export function getWaffoProductByKey(key: string): WaffoProductMapping | null {

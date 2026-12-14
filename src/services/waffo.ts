@@ -24,6 +24,13 @@ export interface WaffoClientLike {
       metadata?: Record<string, unknown>;
     }): Promise<{ checkoutUrl: string; sessionId: string; expiresAt?: string }>;
   };
+  contentSafety?: {
+    scanPrompt(params: {
+      prompt: string;
+      locale?: "en" | "zh" | "ja";
+      semantic?: "off" | "shadow" | "enforce";
+    }): Promise<{ action: string; reasonCode?: string; matchedCategories?: string[] }>;
+  };
 }
 
 type WaffoCtor = new (opts: { merchantId: string; privateKey: string }) => WaffoClientLike;
@@ -52,6 +59,35 @@ export function getWaffoClient(): WaffoClientLike {
 
 export function getWaffoStoreId(): string {
   return process.env.WAFFO_STORE_ID?.trim() || "STO_0TbszkFU9q4iz0fjv9IM07";
+}
+
+export async function scanPromptWithWaffo(prompt: string): Promise<{
+  allowed: boolean;
+  action: string;
+  reasonCode?: string;
+}> {
+  if (!isWaffoConfigured()) {
+    return { allowed: true, action: "skipped" };
+  }
+  const client = getWaffoClient();
+  if (!client.contentSafety?.scanPrompt) {
+    return { allowed: true, action: "unsupported" };
+  }
+  try {
+    const verdict = await client.contentSafety.scanPrompt({
+      prompt: prompt.slice(0, 10000),
+      locale: "en",
+      semantic: "enforce",
+    });
+    return {
+      allowed: verdict.action === "allow",
+      action: verdict.action,
+      reasonCode: verdict.reasonCode,
+    };
+  } catch (err) {
+    console.warn("[waffo/scanPrompt] transient error:", err instanceof Error ? err.message : err);
+    return { allowed: true, action: "error_bypass" };
+  }
 }
 
 export type { WaffoPancake };

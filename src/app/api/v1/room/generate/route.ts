@@ -6,6 +6,7 @@ import { auth } from "@/lib/auth/auth";
 import { db, videos } from "@/db";
 import { creditService } from "@/services/credit";
 import { DESIGN_STYLES, type DesignMode } from "@/config/room-presets";
+import { scanPromptWithWaffo } from "@/services/waffo";
 
 export const maxDuration = 120;
 
@@ -165,6 +166,21 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const prompt = buildArchitecturalPrompt(body);
+
+    // Waffo Pancake Content Safety pre-check before freezing credits or calling AI model
+    const safety = await scanPromptWithWaffo(prompt);
+    if (!safety.allowed) {
+      console.warn("[room/generate][safety] blocked:", safety.action, safety.reasonCode);
+      return NextResponse.json(
+        {
+          error: "Your design prompt did not pass our content safety check. Please revise your instructions and try again.",
+          code: "CONTENT_SAFETY_BLOCKED",
+        },
+        { status: 400 }
+      );
+    }
+
     // Freeze credits before calling upstream AI provider
     const jobId = `room_${nanoid(16)}`;
     try {
@@ -183,8 +199,6 @@ export async function POST(req: NextRequest) {
         { status: 402 }
       );
     }
-
-    const prompt = buildArchitecturalPrompt(body);
 
     // Primary: EvoLink Image-to-Image (uses dedicated EVOLINK_API_KEY)
     const evo = await generateWithEvolink(evolinkKey, prompt, body.imageDataUrl);
