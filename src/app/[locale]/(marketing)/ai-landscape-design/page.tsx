@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "AI Landscape Design — Backyard & Front Yard Generator from Photo",
   description:
     "Upload a photo of your backyard, front yard, or patio and generate photorealistic AI landscape designs in seconds. Modern Patio, Tropical Resort, English Garden & Xeriscape styles.",
-  alternates: { canonical: "https://airoomdesign.pro/ai-landscape-design" },
+  alternates: { canonical: "https://www.airoomdesign.pro/ai-landscape-design" },
 };
 
 export default function AiLandscapeDesignPage() {

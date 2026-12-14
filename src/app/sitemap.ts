@@ -1,5 +1,4 @@
 import { MetadataRoute } from "next";
-import { i18n } from "@/config/i18n-config";
 
 const ROUTES: {
   path: string;
@@ -33,22 +32,10 @@ const ROUTES: {
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://airoomdesign.pro";
-  const lastModified = new Date();
-  const result: MetadataRoute.Sitemap = [];
-
-  for (const route of ROUTES) {
-    for (const locale of i18n.locales) {
-      const localePath = locale === i18n.defaultLocale ? "" : `/${locale}`;
-      const url = `${baseUrl}${localePath}${route.path ? `/${route.path}` : ""}`;
-      result.push({
-        url,
-        lastModified,
-        changeFrequency: route.changeFrequency,
-        priority: route.priority,
-      });
-    }
-  }
-
-  return result;
+  // The /zh routes share the English page content. Keep only canonical URLs.
+  return ROUTES.map(({ path, changeFrequency, priority }) => ({
+    url: `https://www.airoomdesign.pro/${path}`,
+    changeFrequency,
+    priority,
+  }));
 }

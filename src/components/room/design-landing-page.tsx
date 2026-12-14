@@ -45,7 +45,7 @@ export function DesignLandingPage({
     name: "AI Room Design Pro",
     applicationCategory: "DesignApplication",
     operatingSystem: "Web",
-    url: "https://airoomdesign.pro",
+    url: "https://www.airoomdesign.pro/",
     offers: {
       "@type": "AggregateOffer",
       lowPrice: ROOM_PACKS["starter-pack"].priceUsd.toFixed(2),

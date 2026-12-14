@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://airoomdesign.pro";
   return {
     rules: [
       { userAgent: "OAI-SearchBot", allow: "/" },
@@ -11,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "Googlebot", allow: "/" },
       { userAgent: "*", allow: "/", disallow: ["/api/", "/admin/", "/settings", "/my-creations"] },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: "https://www.airoomdesign.pro/sitemap.xml",
   };
 }

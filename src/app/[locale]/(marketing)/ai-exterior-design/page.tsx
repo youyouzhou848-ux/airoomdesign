@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "AI Exterior Design — Redesign House Facade, Siding & Curb Appeal",
   description:
     "Upload a photo of your house exterior and preview new siding colors, modern farmhouse makeovers, lighting, and roof upgrades instantly with AI.",
-  alternates: { canonical: "https://airoomdesign.pro/ai-exterior-design" },
+  alternates: { canonical: "https://www.airoomdesign.pro/ai-exterior-design" },
 };
 
 export default function AiExteriorDesignPage() {

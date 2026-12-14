@@ -1,22 +1,7 @@
-import type { Locale } from "@/config/i18n-config";
-import { buildAlternates } from "@/lib/seo";
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: Locale }>;
-}) {
-  const { locale } = await params;
-  const alternates = buildAlternates("/acceptable-use-policy", locale);
-
-  return {
-    title: "Acceptable Use Policy",
-    alternates: {
-      canonical: alternates.canonical,
-      languages: alternates.languages,
-    },
-  };
-}
+export const metadata = {
+  title: "Acceptable Use Policy",
+  alternates: { canonical: "https://www.airoomdesign.pro/acceptable-use-policy" },
+};
 
 export default function AcceptableUsePolicyPage() {
   return (

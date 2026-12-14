@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "AI Virtual Staging — Furnish Empty Rooms Online for Real Estate",
   description:
     "Virtually stage empty living rooms, bedrooms, and condos in seconds. Photorealistic furniture scaling, MLS-ready HD exports, and pay-as-you-go credits.",
-  alternates: { canonical: "https://airoomdesign.pro/ai-virtual-staging" },
+  alternates: { canonical: "https://www.airoomdesign.pro/ai-virtual-staging" },
 };
 
 export default function AiVirtualStagingPage() {
