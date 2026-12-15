@@ -1,8 +1,18 @@
-import { STARTER_OFFER } from "@/config/room-billing";
+import {
+  ROOM_PACKS,
+  ROOM_PACK_DAYS,
+  STARTER_OFFER,
+  TRIAL_TERMS,
+  roomOffer,
+} from "@/config/room-billing";
 import type { DesignMode } from "@/config/room-presets";
+
+const STANDARD_OFFER = roomOffer(ROOM_PACKS["standard-pack"]);
+const PRO_OFFER = roomOffer(ROOM_PACKS["pro-pack"]);
 
 export interface ToolLandingConfig {
   slug: string;
+  breadcrumbLabel: string;
   mode: DesignMode;
   initialSpaceType?: string;
   initialCustomPrompt?: string;
@@ -19,6 +29,7 @@ export interface ToolLandingConfig {
 export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
   "ai-kitchen-design": {
     slug: "ai-kitchen-design",
+    breadcrumbLabel: "AI Kitchen Design",
     mode: "room",
     initialSpaceType: "Kitchen",
     initialCustomPrompt:
@@ -62,6 +73,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
 
   "ai-bathroom-design": {
     slug: "ai-bathroom-design",
+    breadcrumbLabel: "AI Bathroom Design",
     mode: "room",
     initialSpaceType: "Bathroom",
     initialCustomPrompt:
@@ -105,6 +117,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
 
   "ai-living-room-design": {
     slug: "ai-living-room-design",
+    breadcrumbLabel: "AI Living Room Design",
     mode: "room",
     initialSpaceType: "Living Room",
     initialCustomPrompt:
@@ -148,6 +161,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
 
   "ai-bedroom-design": {
     slug: "ai-bedroom-design",
+    breadcrumbLabel: "AI Bedroom Design",
     mode: "room",
     initialSpaceType: "Bedroom",
     initialCustomPrompt:
@@ -191,6 +205,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
 
   "ai-backyard-design": {
     slug: "ai-backyard-design",
+    breadcrumbLabel: "AI Backyard Design",
     mode: "landscape",
     initialSpaceType: "Backyard",
     initialCustomPrompt:
@@ -234,6 +249,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
 
   "ai-front-yard-design": {
     slug: "ai-front-yard-design",
+    breadcrumbLabel: "AI Front Yard Design",
     mode: "landscape",
     initialSpaceType: "Front Yard",
     initialCustomPrompt:
@@ -277,6 +293,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
 
   "ai-patio-design": {
     slug: "ai-patio-design",
+    breadcrumbLabel: "AI Patio Design",
     mode: "landscape",
     initialSpaceType: "Patio & Deck",
     initialCustomPrompt:
@@ -320,6 +337,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
 
   "ai-deck-design": {
     slug: "ai-deck-design",
+    breadcrumbLabel: "AI Deck Design",
     mode: "landscape",
     initialSpaceType: "Patio & Deck",
     initialCustomPrompt:
@@ -363,6 +381,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
 
   "exterior-paint-visualizer": {
     slug: "exterior-paint-visualizer",
+    breadcrumbLabel: "Exterior Paint Visualizer",
     mode: "exterior",
     initialSpaceType: "House Facade",
     initialCustomPrompt:
@@ -406,6 +425,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
 
   "ai-furniture-removal": {
     slug: "ai-furniture-removal",
+    breadcrumbLabel: "AI Furniture Removal",
     mode: "staging",
     initialSpaceType: "Empty Living Room",
     initialCustomPrompt:
@@ -449,6 +469,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
 
   "floor-plan-to-3d": {
     slug: "floor-plan-to-3d",
+    breadcrumbLabel: "Floor Plan to 3D AI",
     mode: "room",
     initialSpaceType: "Living Room",
     initialCustomPrompt:
@@ -492,6 +513,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
 
   "ai-flooring-design": {
     slug: "ai-flooring-design",
+    breadcrumbLabel: "AI Flooring Design",
     mode: "room",
     initialSpaceType: "Living Room",
     initialCustomPrompt:
@@ -535,6 +557,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
 
   "ai-christmas-room-decor": {
     slug: "ai-christmas-room-decor",
+    breadcrumbLabel: "AI Christmas Room Decor",
     mode: "room",
     initialSpaceType: "Living Room",
     initialCustomPrompt:
@@ -572,6 +595,96 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
       {
         q: "Is this a recurring subscription?",
         a: `No—ideal for seasonal projects. Buy a one-time pack starting at ${STARTER_OFFER.summary} with zero auto-renewal.`,
+      },
+    ],
+  },
+
+  "roomgpt-alternative": {
+    slug: "roomgpt-alternative",
+    breadcrumbLabel: "RoomGPT Alternative",
+    mode: "room",
+    initialSpaceType: "Living Room",
+    seoTitle: "RoomGPT Alternative — Pay-Once AI Room, Yard & Staging Studio",
+    seoDescription: `Looking for a RoomGPT alternative? AI Room Design Pro offers one-time ${ROOM_PACK_DAYS}-day credit packs from ${STARTER_OFFER.summary} (down to ${PRO_OFFER.perRender}/render), Structure Lock, and Interior, Yard, Staging & Exterior modes.`,
+    badge: "RoomGPT Alternative · Pay-Once Credit Packs & 4-Mode Studio",
+    h1: "A Pay-Once RoomGPT Alternative for Rooms, Yards & Staging",
+    lead: `Exploring alternatives to RoomGPT? Upload any room, backyard, or exterior photo and preview 12+ architectural styles with Strict, Balanced, or Bold Structure Lock — backed by one-time ${ROOM_PACK_DAYS}-day credit packs with no recurring subscription.`,
+    directAnswer: `AI Room Design Pro is a pay-as-you-go RoomGPT alternative built for homeowners, Airbnb hosts, and real estate agents who want flexible one-time credit packs instead of recurring subscriptions. Packs start at ${STARTER_OFFER.summary} (down to ${PRO_OFFER.perRender} per render on the Pro Studio Pack), stay valid for ${ROOM_PACK_DAYS} days, and include Interior Room, Yard & Garden, Virtual Staging, and House Exterior modes in one studio.`,
+    useCases: [
+      {
+        title: `Pay Once, Keep Credits for ${ROOM_PACK_DAYS} Days`,
+        desc: `Buy a one-time pack starting at ${STARTER_OFFER.summary} — or as low as ${PRO_OFFER.perRender} per render on the Pro Studio Pack. Credits remain valid for ${ROOM_PACK_DAYS} days with no auto-renewal.`,
+      },
+      {
+        title: "Structure Lock for True Room Proportions",
+        desc: "Switch between Strict, Balanced, and Bold Structure Lock to preserve your real walls, windows, doors, and camera angle while testing Modern Minimalist, Japandi, Scandinavian, and 9 more curated styles.",
+      },
+      {
+        title: "Four Design Modes + Commercial & MLS Rights",
+        desc: "Use one shared credit balance across Interior Room redesign, Yard & Garden landscaping, Virtual Staging, and House Exterior visualization — with commercial and MLS listing rights included on paid packs.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Why consider AI Room Design Pro as a RoomGPT alternative?",
+        a: `RoomGPT helped popularize instant AI room makeovers, and many homeowners and agents also look for pay-once pricing, adjustable layout preservation, and outdoor modes in the same workflow. AI Room Design Pro combines Structure Lock (Strict, Balanced, Bold), four built-in modes (Interior, Yard & Garden, Virtual Staging, and House Exterior), and one-time credit packs valid for ${ROOM_PACK_DAYS} days.`,
+      },
+      {
+        q: "Do I need a monthly subscription to use AI Room Design Pro?",
+        a: `No. Every pack is a one-time purchase with no auto-renewal — starting at ${STARTER_OFFER.summary} and scaling down to ${PRO_OFFER.perRender} per render on the Pro Studio Pack (${PRO_OFFER.summary}). ${TRIAL_TERMS}`,
+      },
+      {
+        q: "Can I redesign backyards, house exteriors, and empty listings too?",
+        a: "Yes. Switch between Interior Room, Yard & Garden, Virtual Staging, and House Exterior tabs in the studio using the same credit balance, and use paid renders commercially for MLS listings, Airbnb, or client proposals.",
+      },
+      {
+        q: "How does Structure Lock keep my windows and walls accurate?",
+        a: "Strict and Balanced Structure Lock anchor your existing walls, window frames, doorways, and perspective while updating furniture, flooring, paint, lighting, and decor — helping your previews stay realistic for your actual space.",
+      },
+    ],
+  },
+
+  "interior-ai-alternative": {
+    slug: "interior-ai-alternative",
+    breadcrumbLabel: "Interior AI Alternative",
+    mode: "room",
+    initialSpaceType: "Living Room",
+    seoTitle: "Interior AI Alternative — No-Subscription AI Interior & Staging Studio",
+    seoDescription: `Comparing Interior AI alternatives? AI Room Design Pro offers pay-once ${ROOM_PACK_DAYS}-day credit packs from ${STARTER_OFFER.summary} (down to ${PRO_OFFER.perRender}/render), Structure Lock, and 4 modes including Virtual Staging & Landscape.`,
+    badge: `Interior AI Alternative · No Subscription · ${ROOM_PACK_DAYS}-Day Credits`,
+    h1: "An Interior AI Alternative Without Monthly Subscriptions",
+    lead: `Looking for an Interior AI alternative for home remodels, virtual staging, or outdoor concepts? Pay once for ${ROOM_PACK_DAYS}-day credits, preserve your exact room layout with Structure Lock, and switch seamlessly between interiors, yards, staging, and exteriors.`,
+    directAnswer: `AI Room Design Pro is a practical Interior AI alternative designed for projects where a recurring subscription is unnecessary. One-time credit packs start at ${STARTER_OFFER.summary} (as low as ${PRO_OFFER.perRender} per render on the Pro Studio Pack), remain valid for ${ROOM_PACK_DAYS} days, include commercial and MLS listing rights on paid packs, and cover Interior Room, Yard & Garden, Virtual Staging, and House Exterior modes in one studio.`,
+    useCases: [
+      {
+        title: "One-Time Packs Built for Real Project Cycles",
+        desc: `Remodeling a room or staging listings rarely calls for year-round recurring billing. Start with ${STARTER_OFFER.summary} or scale down to ${PRO_OFFER.perRender} per render on the Pro Studio Pack — all valid for ${ROOM_PACK_DAYS} days.`,
+      },
+      {
+        title: "Strict, Balanced & Bold Structure Lock",
+        desc: "Control how closely each redesign follows your original photo. Keep exact walls, windows, and room geometry intact when comparing furniture, flooring, paint, and lighting ideas.",
+      },
+      {
+        title: "Indoors, Outdoors & MLS Virtual Staging Together",
+        desc: "Move from bedroom and kitchen redesigns to backyard landscaping, house exteriors, and empty-room virtual staging without switching tools. Paid packs include commercial and MLS rights.",
+      },
+    ],
+    faqs: [
+      {
+        q: "When is AI Room Design Pro a good Interior AI alternative?",
+        a: `Interior AI is widely known for AI interior rendering workflows. AI Room Design Pro is a strong alternative if you prefer one-time credit packs valid for ${ROOM_PACK_DAYS} days instead of a monthly subscription, want adjustable Structure Lock modes (Strict, Balanced, Bold), or need Interior, Yard & Garden, Virtual Staging, and House Exterior tools under one credit balance.`,
+      },
+      {
+        q: "How much does each render cost on AI Room Design Pro?",
+        a: `Each render costs 10 credits. Starter Pack is ${STARTER_OFFER.summary} (${STARTER_OFFER.perRender} per render), Standard Pack is ${STANDARD_OFFER.summary} (${STANDARD_OFFER.perRender} per render), and Pro Studio Pack is ${PRO_OFFER.summary} (${PRO_OFFER.perRender} per render). ${TRIAL_TERMS}`,
+      },
+      {
+        q: "Are paid renders cleared for MLS listings and commercial client work?",
+        a: "Yes. Every paid credit pack includes high-resolution downloads with full commercial and MLS listing usage rights, suitable for real estate agents, Airbnb hosts, designers, and contractors.",
+      },
+      {
+        q: "Can I test the studio before buying a credit pack?",
+        a: `Yes. ${TRIAL_TERMS} You can upload your own room photo or preview the built-in sample spaces directly in the studio above.`,
       },
     ],
   },

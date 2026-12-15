@@ -13,6 +13,8 @@ export default function AirbnbRoomMakeoverPage() {
   return (
     <DesignLandingPage
       mode="room"
+      pageUrl="https://www.airoomdesign.pro/airbnb-room-makeover-ai"
+      breadcrumbLabel="Airbnb Room Makeover AI"
       badge="For Airbnb & VRBO Hosts · Boost Click-Through & Nightly Rates"
       h1="Airbnb Room Makeover AI — Preview High-Converting Interiors"
       lead="Test paint colors, accent walls, lighting, and furniture concepts on your actual rental rooms before spending thousands on decor. Keep your exact room layout while visualizing boutique-hotel upgrades."

@@ -13,6 +13,8 @@ export default function AiLandscapeDesignPage() {
   return (
     <DesignLandingPage
       mode="landscape"
+      pageUrl="https://www.airoomdesign.pro/ai-landscape-design"
+      breadcrumbLabel="AI Landscape Design"
       badge="AI Landscape & Yard Generator · Backyard, Front Yard & Patio"
       h1="AI Landscape Design from Your Yard Photo"
       lead="Upload a quick photo of your backyard, front lawn, or empty patio. Instantly visualize modern pavers, cedar pergolas, lush gardens, or low-water xeriscapes before hiring a landscaper."

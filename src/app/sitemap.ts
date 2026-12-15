@@ -24,6 +24,8 @@ const ROUTES: {
   { path: "floor-plan-to-3d", priority: 0.85, changeFrequency: "weekly" },
   { path: "ai-flooring-design", priority: 0.85, changeFrequency: "weekly" },
   { path: "ai-christmas-room-decor", priority: 0.8, changeFrequency: "weekly" },
+  { path: "roomgpt-alternative", priority: 0.85, changeFrequency: "weekly" },
+  { path: "interior-ai-alternative", priority: 0.85, changeFrequency: "weekly" },
   { path: "room-styles", priority: 0.8, changeFrequency: "weekly" },
   { path: "pricing", priority: 0.9, changeFrequency: "weekly" },
   { path: "faq", priority: 0.7, changeFrequency: "weekly" },

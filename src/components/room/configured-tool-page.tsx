@@ -20,6 +20,8 @@ export function ConfiguredToolLandingPage({ slug }: { slug: string }) {
       mode={cfg.mode}
       initialSpaceType={cfg.initialSpaceType}
       initialCustomPrompt={cfg.initialCustomPrompt}
+      pageUrl={`https://www.airoomdesign.pro/${cfg.slug}`}
+      breadcrumbLabel={cfg.breadcrumbLabel}
       badge={cfg.badge}
       h1={cfg.h1}
       lead={cfg.lead}
