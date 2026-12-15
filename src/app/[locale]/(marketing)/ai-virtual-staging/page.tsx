@@ -13,6 +13,8 @@ export default function AiVirtualStagingPage() {
   return (
     <DesignLandingPage
       mode="staging"
+      pageUrl="https://www.airoomdesign.pro/ai-virtual-staging"
+      breadcrumbLabel="AI Virtual Staging"
       badge="Real Estate AI Virtual Staging · Pay Per Pack, Not $29/Photo"
       h1="AI Virtual Staging for Empty Listings in Seconds"
       lead="Upload photos of empty rooms and furnish them with buyer-ready Modern, Scandinavian, or Luxury Contemporary decor at a fraction of traditional $35/photo staging fees."

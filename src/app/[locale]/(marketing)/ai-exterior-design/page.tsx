@@ -12,6 +12,8 @@ export default function AiExteriorDesignPage() {
   return (
     <DesignLandingPage
       mode="exterior"
+      pageUrl="https://www.airoomdesign.pro/ai-exterior-design"
+      breadcrumbLabel="AI Exterior Design"
       badge="AI House Exterior & Curb Appeal Generator"
       h1="AI Exterior Design for Instant Curb Appeal"
       lead="Upload a front elevation photo of your home. Preview Modern Farmhouse, Luxury Contemporary, Coastal, or Mid-Century siding, trim, and exterior lighting before painting."

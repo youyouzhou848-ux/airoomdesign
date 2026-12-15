@@ -2,18 +2,22 @@ import { roomOffer, ROOM_PACKS, STARTER_OFFER, ROOM_PACK_DAYS } from "@/config/r
 import type { Metadata } from "next";
 import { DesignLandingPage } from "@/components/room/design-landing-page";
 
+const PRO_PER_RENDER = roomOffer(ROOM_PACKS["pro-pack"]).perRender;
+
 export const metadata: Metadata = {
-  title: "Virtual Staging for Real Estate Agents — MLS-Ready AI Staging from $0.04/Photo",
+  title: `Virtual Staging for Real Estate Agents — MLS-Ready AI Staging from ${PRO_PER_RENDER}/Photo`,
   description:
     "Stage vacant listings in seconds for MLS, Zillow, and Realtor.com. Keep exact walls and windows intact with Strict Structure Lock. Pay once for 365-day credits — no monthly subscription.",
   alternates: { canonical: "https://www.airoomdesign.pro/virtual-staging-for-realtors" },
 };
 
 export default function VirtualStagingForRealtorsPage() {
-  const proPerRender = roomOffer(ROOM_PACKS["pro-pack"]).perRender;
+  const proPerRender = PRO_PER_RENDER;
   return (
     <DesignLandingPage
       mode="staging"
+      pageUrl="https://www.airoomdesign.pro/virtual-staging-for-realtors"
+      breadcrumbLabel="Virtual Staging for Realtors"
       badge="Built for Real Estate Agents & Brokerages · Full MLS Commercial Rights"
       h1="Virtual Staging for Real Estate Agents — Without $35/Photo Fees"
       lead="Turn empty living rooms, bedrooms, and open-concept condos into buyer-ready listings in under 30 seconds. Strict Structure Lock keeps every wall, window, and doorway true to the property."

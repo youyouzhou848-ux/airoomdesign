@@ -13,6 +13,8 @@ export default function HomePage() {
   return (
     <DesignLandingPage
       mode="room"
+      pageUrl="https://www.airoomdesign.pro/"
+      previewSubject="AI Room Design"
       badge="AI Interior & Landscape Studio · One-Time Credits, No Subscription Trap"
       h1="AI Room Design from Any Photo"
       lead="Upload a snapshot of your living room, bedroom, kitchen, or backyard. Preview 12+ architectural styles while keeping your exact walls, windows, and layout intact."

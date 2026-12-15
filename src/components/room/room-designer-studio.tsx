@@ -27,6 +27,7 @@ interface StudioProps {
   initialMode?: DesignMode;
   initialSpaceType?: string;
   initialCustomPrompt?: string;
+  previewSubject?: string;
 }
 
 const MODE_ICONS: Record<DesignMode, React.ComponentType<{ className?: string }>> = {
@@ -65,12 +66,14 @@ export function RoomDesignerStudio({
   initialMode = "room",
   initialSpaceType,
   initialCustomPrompt = "",
+  previewSubject,
 }: StudioProps) {
   const [mode, setMode] = useState<DesignMode>(initialMode);
   const currentModeConfig = useMemo(
     () => DESIGN_MODES.find((m) => m.id === mode) ?? DESIGN_MODES[0],
     [mode]
   );
+  const subject = previewSubject || currentModeConfig.label;
 
   const filteredStyles = useMemo(
     () => DESIGN_STYLES.filter((s) => s.modes.includes(mode)),
@@ -281,7 +284,8 @@ export function RoomDesignerStudio({
                 >
                   <img
                     src={s.url}
-                    alt={s.label}
+                    alt={`${s.label} sample photo for ${subject} (${s.spaceType})`}
+                    title={`Preview ${s.label} sample — ${subject} (${s.spaceType})`}
                     className="h-12 w-full object-cover"
                   />
                   <div className="truncate bg-background/90 px-1.5 py-0.5 text-[10px] font-medium">
@@ -417,7 +421,16 @@ export function RoomDesignerStudio({
             {/* Base (Original or After) */}
             <img
               src={resultImage || sourceImage}
-              alt={resultImage ? "AI Redesigned Space" : "Original Photo"}
+              alt={
+                resultImage
+                  ? `${subject} after AI redesign preview — ${spaceType}`
+                  : `${subject} before and after preview — ${spaceType}`
+              }
+              title={
+                resultImage
+                  ? `${subject} after AI redesign preview — ${spaceType}`
+                  : `${subject} before and after preview — ${spaceType}`
+              }
               className="h-full w-full object-cover"
             />
 
@@ -430,7 +443,8 @@ export function RoomDesignerStudio({
                 >
                   <img
                     src={sourceImage}
-                    alt="Original Before Photo"
+                    alt={`${subject} before photo — ${spaceType}`}
+                    title={`${subject} before photo — ${spaceType}`}
                     className="h-full w-full max-w-none object-cover"
                     style={{ width: "100%", minWidth: "100%" }}
                   />
