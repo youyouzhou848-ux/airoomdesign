@@ -30,7 +30,7 @@ export function TrustSection() {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-2xl font-bold text-white mb-3">
-            Why creators choose NanoVideo
+            Why creators choose AI Room Design Pro
           </h2>
           <p className="text-gray-400">
             Next-gen AI video generation powered by Sora 2, Veo 3.1 and more
@@ -58,7 +58,7 @@ export function TrustSection() {
         {/* SEO-friendly text content for search engines */}
         <div className="mt-12 max-w-3xl mx-auto text-center">
           <p className="text-sm text-gray-400 leading-relaxed">
-            NanoVideo is an independent AI video platform integrating leading third-party models
+            AI Room Design Pro is an independent AI video platform integrating leading third-party models
             including Sora 2, Veo 3.1, and Seedance. Create professional videos from text or images
             with up to 1080p resolution, native audio, and multi-shot storytelling. Perfect for
             product launches, social media content, music videos, and educational tutorials.

@@ -321,9 +321,9 @@ export function CreemPricing({
           Email{" "}
           <a
             className={cn(buttonVariants({ variant: "link", className: "p-0" }))}
-            href="mailto:support@nanovideo.ai"
+            href="mailto:support@airoomdesign.pro"
           >
-            support@nanovideo.ai
+            support@airoomdesign.pro
           </a>{" "}
           {dictPrice.contact}
           <br />

@@ -163,7 +163,7 @@ export async function sendWelcomeEmail(props: {
  * await sendResetPasswordEmail({
  *   to: "user@example.com",
  *   name: "John",
- *   resetUrl: "https://nanovideo.ai/reset-password?token=xxx",
+ *   resetUrl: "https://www.airoomdesign.pro/reset-password?token=xxx",
  *   locale: "en",
  * });
  * ```

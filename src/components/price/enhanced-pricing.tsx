@@ -229,7 +229,7 @@ export function EnhancedPricing({ userId, dictCredits, embedded = false }: Enhan
                 </div>
 
                 <p className="mt-1.5 text-xs text-zinc-400 min-h-[32px]">
-                  {product.displayDescription || "Full access to every frontier model on NanoVideo."}
+                  {product.displayDescription || "Full access to every frontier model on AI Room Design Pro."}
                 </p>
 
                 {/* Price */}

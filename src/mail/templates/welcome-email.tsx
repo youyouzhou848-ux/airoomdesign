@@ -11,7 +11,7 @@ interface WelcomeEmailProps extends BaseEmailProps {
 
 export default function WelcomeEmail({
   name = "there",
-  appUrl = "https://nanovideo.ai",
+  appUrl = "https://www.airoomdesign.pro",
   locale,
   messages,
 }: WelcomeEmailProps) {
@@ -62,9 +62,9 @@ WelcomeEmail.PreviewProps = {
       },
       welcome: {
         greeting: "Hi {name},",
-        title: "Welcome to NanoVideo!",
-        body: "Thank you for joining NanoVideo! We're thrilled to have you on board.",
-        features: "With NanoVideo, you can:",
+        title: "Welcome to AI Room Design Pro!",
+        body: "Thank you for joining AI Room Design Pro! We're thrilled to have you on board.",
+        features: "With AI Room Design Pro, you can:",
         featuresList: {
           generate: "Generate stunning AI videos in minutes",
           models: "Use multiple AI models like Sora 2, Veo 3.1, and more",
@@ -76,5 +76,5 @@ WelcomeEmail.PreviewProps = {
     },
   },
   name: "John Doe",
-  appUrl: "https://nanovideo.ai",
+  appUrl: "https://www.airoomdesign.pro",
 };

@@ -23,7 +23,7 @@ interface CompareItem {
 const compareData: CompareItem[] = [
   {
     feature: "AI Model",
-    seedance: "NanoVideo",
+    seedance: "AI Room Design Pro",
     others: "Legacy models",
     highlight: true,
   },

@@ -141,10 +141,10 @@ export function FAQSection() {
               <p className="text-muted-foreground">
                 {t("contact")}
                 <a
-                  href="mailto:support@nanovideo.ai"
+                  href="mailto:support@airoomdesign.pro"
                   className="text-transparent bg-gradient-to-r from-[#7C3AED] to-[#EC4899] bg-clip-text hover:underline mx-1 font-medium"
                 >
-                  support@nanovideo.ai
+                  support@airoomdesign.pro
                 </a>
               </p>
             </motion.div>

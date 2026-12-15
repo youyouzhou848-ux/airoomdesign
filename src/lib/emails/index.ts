@@ -1,7 +1,7 @@
 /**
  * Email Templates
  *
- * All email templates and utilities for NanoVideo
+ * All email templates and utilities for AI Room Design Pro
  */
 
 export { MagicLinkEmail } from "./magic-link-email";

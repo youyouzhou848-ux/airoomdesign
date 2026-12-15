@@ -37,7 +37,7 @@ export const WelcomeEmail = ({
   name = "",
   locale = "en",
   translations,
-  appUrl = "https://nanovideo.ai",
+  appUrl = "https://www.airoomdesign.pro",
 }: WelcomeEmailProps) => {
   const currentYear = new Date().getFullYear();
 
@@ -68,7 +68,7 @@ export const WelcomeEmail = ({
                 color: "#18181b",
               }}
             >
-              NanoVideo
+              AI Room Design Pro
             </Text>
           </Section>
 

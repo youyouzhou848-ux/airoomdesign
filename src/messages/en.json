@@ -1,6 +1,6 @@
 {
   "Metadata": {
-    "title": "NanoVideo — All-in-One AI Video Generator (Happy Wan, Gemini Omni, Veo 3.1, Wan 3.0)",
+    "title": "AI Room Design Pro — All-in-One AI Video Generator (Happy Wan, Gemini Omni, Veo 3.1, Wan 3.0)",
     "description": "Generate HD AI videos with native audio using Happy Wan 1.0, Gemini Omni 1.2 Flash, Veo 3.1, Wan 3.0, Seedance 2.5, Kling 4.0 and Sora 2 — one credit balance, failed runs refunded."
   },
   "Common": {
@@ -189,11 +189,11 @@
   },
   "FAQ": {
     "title": "Frequently Asked Questions",
-    "subtitle": "Everything you need to know about NanoVideo",
+    "subtitle": "Everything you need to know about AI Room Design Pro",
     "contact": "Still have questions? Contact us at",
     "whatIs": {
-      "question": "What is NanoVideo?",
-      "answer": "NanoVideo is an independent multi-model AI video platform that turns text prompts and images into HD videos with native audio. You can switch between Happy Wan 1.0 (Wan 4.0), Gemini Omni 1.2 Flash, Veo 3.1 & Lite, Wan 3.0, Seedance 2.5, Kling 4.0 and Sora 2 from a single credit balance."
+      "question": "What is AI Room Design Pro?",
+      "answer": "AI Room Design Pro is an independent multi-model AI video platform that turns text prompts and images into HD videos with native audio. You can switch between Happy Wan 1.0 (Wan 4.0), Gemini Omni 1.2 Flash, Veo 3.1 & Lite, Wan 3.0, Seedance 2.5, Kling 4.0 and Sora 2 from a single credit balance."
     },
     "howToUse": {
       "question": "How do I generate a video?",
@@ -201,7 +201,7 @@
     },
     "aiModels": {
       "question": "Which AI models are supported?",
-      "answer": "NanoVideo supports Happy Wan 1.0 & Prime (up to 45s with native audio), Gemini Omni 1.2 Flash (3–15s budget clips with synced audio), Google Veo 3.1 & Lite, Alibaba Wan 3.0, ByteDance Seedance 2.5, Kuaishou Kling 4.0, and Sora 2 — with FLUX 3.1 Video coming soon."
+      "answer": "AI Room Design Pro supports Happy Wan 1.0 & Prime (up to 45s with native audio), Gemini Omni 1.2 Flash (3–15s budget clips with synced audio), Google Veo 3.1 & Lite, Alibaba Wan 3.0, ByteDance Seedance 2.5, Kuaishou Kling 4.0, and Sora 2 — with FLUX 3.1 Video coming soon."
     },
     "pricing": {
       "question": "How much does it cost to generate videos?",
@@ -213,14 +213,14 @@
     },
     "commercial": {
       "question": "Can I use the generated videos commercially?",
-      "answer": "Yes! All videos you generate on NanoVideo are yours to use however you want - including commercial purposes, social media, advertising, and more. You own full rights to your created content."
+      "answer": "Yes! All videos you generate on AI Room Design Pro are yours to use however you want - including commercial purposes, social media, advertising, and more. You own full rights to your created content."
     }
   },
   "Footer": {
     "product": "Product",
     "company": "Company",
     "legal": "Legal",
-    "copyright": "© {year} NanoVideo. All rights reserved."
+    "copyright": "© {year} AI Room Design Pro. All rights reserved."
   },
   "Credits": {
     "title": "Credits",
@@ -341,7 +341,7 @@
   },
   "SignInModal": {
     "signin_title": "Sign in to your account",
-    "signin_subtitle": "Get started with NanoVideo today",
+    "signin_subtitle": "Get started with AI Room Design Pro today",
     "privacy": "By continuing, you agree to our Terms of Service and Privacy Policy.",
     "continue_google": "Continue with Google",
     "continue_email": "Continue with Email",
@@ -350,10 +350,10 @@
     "terms_notice": "By continuing, you agree to our Terms of Service and Privacy Policy."
   },
   "MainNav": {
-    "introducing": "Introducing NanoVideo"
+    "introducing": "Introducing AI Room Design Pro"
   },
   "SiteFooter": {
-    "copyright": "© {currentYear} NanoVideo. All rights reserved."
+    "copyright": "© {currentYear} AI Room Design Pro. All rights reserved."
   },
   "Mail": {
     "common": {
@@ -361,11 +361,11 @@
       "copyright": "© {year} All Rights Reserved."
     },
     "welcome": {
-      "subject": "Welcome to NanoVideo!",
+      "subject": "Welcome to AI Room Design Pro!",
       "greeting": "Hi {name},",
-      "title": "Welcome to NanoVideo!",
-      "body": "Thank you for joining NanoVideo! We're thrilled to have you on board.",
-      "features": "With NanoVideo, you can:",
+      "title": "Welcome to AI Room Design Pro!",
+      "body": "Thank you for joining AI Room Design Pro! We're thrilled to have you on board.",
+      "features": "With AI Room Design Pro, you can:",
       "featuresList": {
         "generate": "Generate stunning AI videos in minutes",
         "models": "Use multiple AI models like Sora 2, Veo 3.1, and more",
@@ -378,7 +378,7 @@
       "subject": "Reset Your Password",
       "greeting": "Hi {name},",
       "title": "Reset Your Password",
-      "body": "We received a request to reset your password for your NanoVideo account.",
+      "body": "We received a request to reset your password for your AI Room Design Pro account.",
       "instruction": "Click the button below to reset your password:",
       "button": "Reset Password",
       "validity": "This link will expire in 30 minutes and can only be used once.",
@@ -387,10 +387,10 @@
       "footer": "If you didn't request this, please ignore this email."
     },
     "magicLink": {
-      "subject": "Sign In to NanoVideo",
+      "subject": "Sign In to AI Room Design Pro",
       "greeting": "Hi {name},",
-      "title": "Sign In to NanoVideo",
-      "body": "We received a request to sign in to your NanoVideo account.",
+      "title": "Sign In to AI Room Design Pro",
+      "body": "We received a request to sign in to your AI Room Design Pro account.",
       "instruction": "Click the button below to sign in:",
       "button": "Sign In",
       "validity": "This link will expire in 24 hours.",
@@ -400,11 +400,11 @@
   },
   "Emails": {
     "welcome": {
-      "subject": "Welcome to NanoVideo!",
+      "subject": "Welcome to AI Room Design Pro!",
       "greeting": "Hi {name},",
-      "title": "Welcome to NanoVideo!",
-      "body": "Thank you for joining NanoVideo! We're thrilled to have you on board.",
-      "features": "With NanoVideo, you can:",
+      "title": "Welcome to AI Room Design Pro!",
+      "body": "Thank you for joining AI Room Design Pro! We're thrilled to have you on board.",
+      "features": "With AI Room Design Pro, you can:",
       "featuresList": {
         "generate": "Generate stunning AI videos in minutes",
         "models": "Use multiple AI models like Sora 2, Veo 3.1, and more",
@@ -412,20 +412,20 @@
       },
       "cta": "Start Creating Videos",
       "footer": "If you have any questions, feel free to reach out to our support team.",
-      "copyright": "© {year} NanoVideo. All rights reserved."
+      "copyright": "© {year} AI Room Design Pro. All rights reserved."
     },
     "resetPassword": {
       "subject": "Reset Your Password",
       "greeting": "Hi {name},",
       "title": "Reset Your Password",
-      "body": "We received a request to reset your password for your NanoVideo account.",
+      "body": "We received a request to reset your password for your AI Room Design Pro account.",
       "instruction": "Click the button below to reset your password:",
       "button": "Reset Password",
       "validity": "This link will expire in 30 minutes and can only be used once.",
       "ignore": "If you did not request a password reset, you can safely ignore this email.",
       "security": "For security reasons, this link expires after 30 minutes.",
       "footer": "If you didn't request this, please ignore this email.",
-      "copyright": "© {year} NanoVideo. All rights reserved."
+      "copyright": "© {year} AI Room Design Pro. All rights reserved."
     }
   },
   "dashboard": {
@@ -525,26 +525,26 @@
   },
   "Faq": {
     "title": "Frequently Asked Questions",
-    "subtitle": "Everything you need to know about NanoVideo and the AI models we integrate. Can't find your answer? Contact our support team.",
+    "subtitle": "Everything you need to know about AI Room Design Pro and the AI models we integrate. Can't find your answer? Contact our support team.",
     "categories": [
       {
         "title": "Getting Started",
         "items": [
           {
-            "q": "What is NanoVideo?",
-            "a": "NanoVideo is an independent AI video generation platform that integrates multiple third-party models — Sora 2, Veo 3.1, Seedance, and Wan 2.6 — behind one simple interface. NanoVideo is not affiliated with OpenAI, Google, ByteDance, or Alibaba; all model names are trademarks of their respective owners."
+            "q": "What is AI Room Design Pro?",
+            "a": "AI Room Design Pro is an independent AI video generation platform that integrates multiple third-party models — Sora 2, Veo 3.1, Seedance, and Wan 2.6 — behind one simple interface. AI Room Design Pro is not affiliated with OpenAI, Google, ByteDance, or Alibaba; all model names are trademarks of their respective owners."
           },
           {
             "q": "How do I get started?",
-            "a": "Simply visit nanovideo.ai, create a free account, and you'll receive free credits to start generating videos immediately. No credit card required. You can type a text prompt or upload an image to create your first AI video in minutes."
+            "a": "Simply visit airoomdesign.pro, create a free account, and you'll receive free credits to start generating videos immediately. No credit card required. You can type a text prompt or upload an image to create your first AI video in minutes."
           },
           {
-            "q": "Is NanoVideo free to use?",
+            "q": "Is AI Room Design Pro free to use?",
             "a": "New users receive free credits to try the platform. After that, choose a credit pack or subscription that fits your needs."
           },
           {
             "q": "What video formats are supported?",
-            "a": "NanoVideo supports multiple aspect ratios (16:9, 9:16, 1:1) and resolutions up to 1080p. Available durations depend on the selected model and plan."
+            "a": "AI Room Design Pro supports multiple aspect ratios (16:9, 9:16, 1:1) and resolutions up to 1080p. Available durations depend on the selected model and plan."
           }
         ]
       },
@@ -586,7 +586,7 @@
           },
           {
             "q": "Can I get a refund?",
-            "a": "We offer refunds for unused credits within 14 days of purchase. Contact our support team at support@nanovideo.ai for assistance."
+            "a": "We offer refunds for unused credits within 14 days of purchase. Contact our support team at support@airoomdesign.pro for assistance."
           },
           {
             "q": "What payment methods do you accept?",
@@ -603,7 +603,7 @@
         "items": [
           {
             "q": "What browsers are supported?",
-            "a": "NanoVideo works on all modern browsers including Chrome, Firefox, Safari, and Edge. For the best experience, we recommend the latest version of Chrome or Firefox."
+            "a": "AI Room Design Pro works on all modern browsers including Chrome, Firefox, Safari, and Edge. For the best experience, we recommend the latest version of Chrome or Firefox."
           },
           {
             "q": "Can I use generated videos commercially?",
@@ -615,7 +615,7 @@
           },
           {
             "q": "What AI models are available?",
-            "a": "NanoVideo integrates several leading third-party models: Sora 2 (OpenAI), Veo 3.1 (Google), Seedance (ByteDance), and Wan 2.6 (Alibaba). Each model has different strengths — compare outputs side by side and pick the best one for your scene."
+            "a": "AI Room Design Pro integrates several leading third-party models: Sora 2 (OpenAI), Veo 3.1 (Google), Seedance (ByteDance), and Wan 2.6 (Alibaba). Each model has different strengths — compare outputs side by side and pick the best one for your scene."
           }
         ]
       }
@@ -627,19 +627,19 @@
     }
   },
   "Compare": {
-    "title": "Why Choose NanoVideo?",
+    "title": "Why Choose AI Room Design Pro?",
     "description": "See how we compare to other AI video generation platforms",
-    "seedance": "NanoVideo",
+    "seedance": "AI Room Design Pro",
     "others": "Others",
     "note": "Comparison based on typical features of AI video generation platforms as of 2024"
   },
   "About": {
-    "title": "About NanoVideo",
+    "title": "About AI Room Design Pro",
     "subtitle": "We're making professional video creation accessible to everyone through the power of AI — as an independent platform, not affiliated with any model provider.",
     "mission": {
       "title": "Our Mission",
-      "paragraph1": "Video is the most powerful form of communication, but creating professional-quality videos has traditionally required expensive equipment, years of training, and significant time investment. NanoVideo changes that.",
-      "paragraph2": "NanoVideo is an independent AI video platform that integrates multiple third-party state-of-the-art models — including Sora 2, Veo 3.1, Seedance, and Wan — behind one simple interface. Whether you need a product showcase, social media content, or a short film, NanoVideo makes it possible in minutes, not weeks."
+      "paragraph1": "Video is the most powerful form of communication, but creating professional-quality videos has traditionally required expensive equipment, years of training, and significant time investment. AI Room Design Pro changes that.",
+      "paragraph2": "AI Room Design Pro is an independent AI video platform that integrates multiple third-party state-of-the-art models — including Sora 2, Veo 3.1, Seedance, and Wan — behind one simple interface. Whether you need a product showcase, social media content, or a short film, AI Room Design Pro makes it possible in minutes, not weeks."
     },
     "differentiators": {
       "title": "What Makes Us Different",
@@ -661,14 +661,14 @@
       }
     },
     "stats": {
-      "title": "NanoVideo in Numbers",
+      "title": "AI Room Design Pro in Numbers",
       "credits": "Free credits to start",
       "resolution": "Up to 1080p output",
       "ranking": "AI video models integrated"
     },
     "cta": {
       "title": "Ready to Create?",
-      "description": "Join creators using NanoVideo to turn ideas into stunning videos — powered by the world's leading AI models through one independent interface.",
+      "description": "Join creators using AI Room Design Pro to turn ideas into stunning videos — powered by the world's leading AI models through one independent interface.",
       "startButton": "Start Creating",
       "pricingButton": "View Pricing"
     }
@@ -679,11 +679,11 @@
     "sections": [
       {
         "title": "1. Overview",
-        "content": "This Acceptable Use Policy (\"AUP\") outlines the rules and guidelines for using NanoVideo, an AI-powered video generation platform. By using our service, you agree to comply with this policy. Violations may result in account suspension or termination."
+        "content": "This Acceptable Use Policy (\"AUP\") outlines the rules and guidelines for using AI Room Design Pro, an AI-powered video generation platform. By using our service, you agree to comply with this policy. Violations may result in account suspension or termination."
       },
       {
         "title": "2. Prohibited Content",
-        "intro": "You must not use NanoVideo to generate content that:",
+        "intro": "You must not use AI Room Design Pro to generate content that:",
         "subsections": [
           {
             "title": "2.1 Sexually Explicit Content (NSFW)",
@@ -749,7 +749,7 @@
       },
       {
         "title": "3. Content Moderation",
-        "intro": "NanoVideo uses automated content moderation systems to screen all video generation requests and prevent the creation of prohibited content.",
+        "intro": "AI Room Design Pro uses automated content moderation systems to screen all video generation requests and prevent the creation of prohibited content.",
         "important": "Important",
         "reserveRight": "We reserve the right to:",
         "rights": [
@@ -761,7 +761,7 @@
       },
       {
         "title": "4. User Responsibilities",
-        "intro": "As a user of NanoVideo, you agree to:",
+        "intro": "As a user of AI Room Design Pro, you agree to:",
         "items": [
           "Use the service only for lawful purposes",
           "Comply with all applicable laws and regulations",
@@ -800,7 +800,7 @@
       },
       {
         "title": "6. Reporting Violations",
-        "content": "If you believe someone is using NanoVideo to violate this policy, please contact us at:",
+        "content": "If you believe someone is using AI Room Design Pro to violate this policy, please contact us at:",
         "followUp": "Include details about the violation and any relevant evidence. We review all reports and take appropriate action."
       },
       {

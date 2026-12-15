@@ -52,8 +52,8 @@ MagicLinkEmail.PreviewProps = {
       },
       magicLink: {
         greeting: "Hi {name},",
-        title: "Sign In to NanoVideo",
-        body: "We received a request to sign in to your NanoVideo account.",
+        title: "Sign In to AI Room Design Pro",
+        body: "We received a request to sign in to your AI Room Design Pro account.",
         instruction: "Click the button below to sign in:",
         button: "Sign In",
         validity: "This link will expire in 24 hours.",
@@ -63,5 +63,5 @@ MagicLinkEmail.PreviewProps = {
     },
   },
   name: "John Doe",
-  magicLink: "https://nanovideo.ai/auth/callback?token=abc123",
+  magicLink: "https://www.airoomdesign.pro/auth/callback?token=abc123",
 };

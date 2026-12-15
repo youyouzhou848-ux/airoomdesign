@@ -145,9 +145,9 @@ export function PricingCards({
           Email{" "}
           <a
             className="font-medium text-primary hover:underline"
-            href="mailto:support@nanovideo.ai"
+            href="mailto:support@airoomdesign.pro"
           >
-            support@nanovideo.ai
+            support@airoomdesign.pro
           </a>{" "}
           {t('contact')}
           <br />

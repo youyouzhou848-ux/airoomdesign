@@ -1,6 +1,6 @@
 /**
  * SEO 优化的页面元数据生成器
- * 帮助 NanoVideo 在搜索引擎中获得更好的排名
+ * 帮助 AI Room Design Pro 在搜索引擎中获得更好的排名
  */
 
 import { Metadata } from "next";
@@ -9,22 +9,21 @@ import { Metadata } from "next";
  * 站点基础信息
  */
 const SITE_INFO = {
-  name: "NanoVideo",
-  url: "https://nanovideo.ai",
-  description: "AI 视频生成平台 - 使用 Sora 2、Veo 3.1 等先进模型快速生成高质量视频",
+  name: "AI Room Design Pro",
+  url: "https://www.airoomdesign.pro",
+  description: "AI interior design, kitchen remodeling, exterior redesign, backyard landscaping, and virtual staging from a single photo.",
   keywords: [
-    "AI 视频生成",
-    "Sora 2",
-    "Veo 3.1",
-    "文本生成视频",
-    "图片生成视频",
-    "AI 创作工具",
-    "视频制作",
-    "人工智能",
-    "NanoVideo",
+    "AI room design",
+    "AI interior design",
+    "AI backyard landscaping",
+    "AI kitchen design",
+    "AI virtual staging",
+    "AI exterior redesign",
+    "room redesign AI",
+    "AI Room Design Pro",
   ],
-  author: "NanoVideo Team",
-  locale: "zh_CN",
+  author: "AI Room Design Pro Team",
+  locale: "en_US",
 };
 
 /**
@@ -76,7 +75,7 @@ export function generatePageMetadata(config: {
       title: `${title} | ${SITE_INFO.name}`,
       description,
       images: [ogImage || defaultOgImage],
-      creator: "@nanovideo_ai",
+      creator: "@airoomdesignpro",
     },
 
     // Robots

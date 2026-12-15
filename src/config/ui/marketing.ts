@@ -13,7 +13,7 @@ export const getMarketingConfig = async ({
   return {
     mainNav: [
       {
-        title: "NanoVideo",
+        title: "AI Room Design Pro",
         href: "/",
       },
       {
