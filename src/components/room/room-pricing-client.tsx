@@ -113,12 +113,21 @@ export function RoomPricingClient({ isLoggedIn }: { isLoggedIn: boolean }) {
         })}
       </div>
 
-      <div className="mx-auto mt-10 flex max-w-2xl items-center justify-center gap-2 text-xs text-muted-foreground">
-        <ShieldCheck className="h-4 w-4 text-emerald-500" />
-        <span>
-          Secure global checkout powered by Waffo · Instant credit delivery · Commercial &amp; MLS
-          rights included
-        </span>
+      <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-border/70 bg-muted/20 p-5 text-center space-y-2.5">
+        <p className="text-sm text-foreground">
+          <strong>Why homeowners, Airbnb hosts &amp; realtors switch:</strong> Traditional virtual
+          staging costs <strong>$30–$100 per photo</strong> and most AI apps lock you into{" "}
+          <strong>$29/month subscriptions</strong>. Here you pay once, keep credits for{" "}
+          <strong>{ROOM_PACK_DAYS} days</strong>, and failed renders are automatically refunded.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5">
+            <ShieldCheck className="h-4 w-4 text-emerald-500" />
+            Secure Global Checkout (Visa · Mastercard · Apple Pay · Google Pay · Alipay)
+          </span>
+          <span>· Instant Credit Delivery</span>
+          <span>· Commercial &amp; MLS Rights Included</span>
+        </div>
       </div>
     </div>
   );

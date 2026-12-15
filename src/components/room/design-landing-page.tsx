@@ -296,6 +296,8 @@ export function DesignLandingPage({
             { href: "/floor-plan-to-3d", title: "Floor Plan to 3D AI", desc: "Render 2D blueprints in 3D" },
             { href: "/ai-flooring-design", title: "AI Flooring Design", desc: "Preview hardwood, tile & LVP" },
             { href: "/ai-virtual-staging", title: "AI Virtual Staging", desc: "Furnish empty MLS listings" },
+            { href: "/virtual-staging-for-realtors", title: "Virtual Staging for Realtors", desc: "MLS-ready staging from $0.04/photo" },
+            { href: "/airbnb-room-makeover-ai", title: "Airbnb Room Makeover AI", desc: "Preview STR upgrades before buying" },
             { href: "/ai-landscape-design", title: "AI Landscape Design", desc: "Full yard & garden makeovers" },
             { href: "/ai-christmas-room-decor", title: "AI Christmas Room Decor", desc: "Festive holiday trees & lights" },
           ].map((item) => (

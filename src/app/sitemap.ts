@@ -8,6 +8,8 @@ const ROUTES: {
   { path: "", priority: 1.0, changeFrequency: "daily" },
   { path: "ai-landscape-design", priority: 0.95, changeFrequency: "daily" },
   { path: "ai-virtual-staging", priority: 0.9, changeFrequency: "weekly" },
+  { path: "virtual-staging-for-realtors", priority: 0.9, changeFrequency: "weekly" },
+  { path: "airbnb-room-makeover-ai", priority: 0.9, changeFrequency: "weekly" },
   { path: "ai-exterior-design", priority: 0.85, changeFrequency: "weekly" },
   { path: "ai-kitchen-design", priority: 0.9, changeFrequency: "weekly" },
   { path: "ai-bathroom-design", priority: 0.9, changeFrequency: "weekly" },
