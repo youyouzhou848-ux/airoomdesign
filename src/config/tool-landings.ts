@@ -1,6 +1,7 @@
 import {
   ROOM_PACKS,
   ROOM_PACK_DAYS,
+  ROOM_RENDER_CREDITS,
   STARTER_OFFER,
   TRIAL_TERMS,
   roomOffer,
@@ -387,8 +388,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
     initialCustomPrompt:
       "Design a complete pool zone in this yard — a modern swimming pool or plunge pool with stone coping, surrounding paver pool deck, safety fencing, lounge terraces, and layered landscape lighting while preserving the house facade, fence lines, and terrain slope.",
     seoTitle: "AI Pool Design from Photo — Plunge Pools, Decks & Coping",
-    seoDescription:
-      "Upload a yard photo and preview photorealistic AI pool designs — plunge pools, infinity edges, stone coping and decks. One-time 365-day credits.",
+    seoDescription: `Upload a yard photo and preview photorealistic AI pool designs — plunge pools, infinity edges, stone coping and decks. One-time ${ROOM_PACK_DAYS}-day credits.`,
     badge: "AI Pool Design Generator · Plunge Pools, Coping & Pool Decks",
     h1: "AI Pool Design from Your Yard Photo",
     lead: "Turn a bare lawn, dated pool deck, or empty side yard into a photorealistic pool concept. Preview plunge pools, infinity edges, travertine coping, and lounge terraces on your exact yard—before contacting a pool builder.",
@@ -414,7 +414,7 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
       },
       {
         q: "How much does it cost to design a pool with AI?",
-        a: `Each render costs 10 credits. One-time packs start at ${STARTER_OFFER.summary} and stay valid for ${ROOM_PACK_DAYS} days—no monthly subscription.`,
+        a: `Each render costs ${ROOM_RENDER_CREDITS} credits. One-time packs start at ${STARTER_OFFER.summary} and stay valid for ${ROOM_PACK_DAYS} days—no monthly subscription.`,
       },
       {
         q: "Does it work for small yards or plunge pools?",
