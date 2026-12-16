@@ -43,6 +43,12 @@ interface CreditsState {
 
 const CACHE_DURATION = 30 * 1000; // 30 seconds
 
+let inFlightFetch: {
+  userId: string;
+  seq: number;
+  promise: Promise<void>;
+} | null = null;
+
 export const useCreditsStore = create<CreditsState>()(
   devtools(
     persist(
@@ -59,6 +65,7 @@ export const useCreditsStore = create<CreditsState>()(
         syncUser: (nextUserId) => {
           const { userId, requestSeq } = get();
           if (userId === nextUserId) return;
+          inFlightFetch = null;
           set({
             userId: nextUserId,
             requestSeq: requestSeq + 1,
@@ -121,8 +128,16 @@ export const useCreditsStore = create<CreditsState>()(
 
           const { isLoading, lastFetchedAt, userId, requestSeq } = get();
 
-          // 防止同一用户重复请求
-          if (isLoading && userId === effectiveUserId) return;
+          // 复用同一用户的在途请求，确保调用方（含 force 刷新）真正等待余额返回
+          if (
+            isLoading &&
+            userId === effectiveUserId &&
+            inFlightFetch &&
+            inFlightFetch.userId === effectiveUserId &&
+            inFlightFetch.seq === requestSeq
+          ) {
+            return inFlightFetch.promise;
+          }
 
           // 使用同一用户的有效缓存（非 force 模式下）
           if (
@@ -142,52 +157,62 @@ export const useCreditsStore = create<CreditsState>()(
             error: null,
           });
 
-          try {
-            const response = await fetch("/api/v1/credit/balance");
-            if (get().requestSeq !== seq || get().userId !== effectiveUserId) {
-              return;
-            }
-            if (response.status === 401) {
-              // 401 时只清空余额并保留 userId + 冷却时间戳，避免 useCredits 触发无限重试循环
+          const promise = (async () => {
+            try {
+              const response = await fetch("/api/v1/credit/balance");
+              if (get().requestSeq !== seq || get().userId !== effectiveUserId) {
+                return;
+              }
+              if (response.status === 401) {
+                // 401 时只清空余额并保留 userId + 冷却时间戳，避免 useCredits 触发无限重试循环
+                set({
+                  userId: effectiveUserId,
+                  balance: null,
+                  isLoading: false,
+                  lastFetchedAt: Date.now(),
+                  error: "Unauthorized",
+                });
+                return;
+              }
+              if (!response.ok) {
+                throw new Error("Failed to fetch balance");
+              }
+
+              const { data } = await response.json();
+              if (get().requestSeq !== seq || get().userId !== effectiveUserId) {
+                return;
+              }
               set({
-                userId: effectiveUserId,
-                balance: null,
+                balance: data,
                 isLoading: false,
                 lastFetchedAt: Date.now(),
-                error: "Unauthorized",
+                error: null,
               });
-              return;
+            } catch (error) {
+              if (get().requestSeq !== seq || get().userId !== effectiveUserId) {
+                return;
+              }
+              set({
+                error: error instanceof Error ? error.message : "Unknown error",
+                isLoading: false,
+              });
             }
-            if (!response.ok) {
-              throw new Error("Failed to fetch balance");
+          })().finally(() => {
+            if (inFlightFetch?.seq === seq) {
+              inFlightFetch = null;
             }
+          });
 
-            const { data } = await response.json();
-            if (get().requestSeq !== seq || get().userId !== effectiveUserId) {
-              return;
-            }
-            set({
-              balance: data,
-              isLoading: false,
-              lastFetchedAt: Date.now(),
-              error: null,
-            });
-          } catch (error) {
-            if (get().requestSeq !== seq || get().userId !== effectiveUserId) {
-              return;
-            }
-            set({
-              error: error instanceof Error ? error.message : "Unknown error",
-              isLoading: false,
-            });
-          }
+          inFlightFetch = { userId: effectiveUserId, seq, promise };
+          return promise;
         },
 
         // 使缓存失效
         invalidate: () => set({ lastFetchedAt: null }),
 
         // 重置状态（显式登出时调用，递增 requestSeq 阻止在途请求回写）
-        reset: () =>
+        reset: () => {
+          inFlightFetch = null;
           set((state) => ({
             userId: null,
             requestSeq: state.requestSeq + 1,
@@ -195,7 +220,8 @@ export const useCreditsStore = create<CreditsState>()(
             isLoading: false,
             error: null,
             lastFetchedAt: null,
-          })),
+          }));
+        },
       }),
       {
         name: "credits-storage",
@@ -264,7 +290,8 @@ export function useCredits(input?: UseCreditsInput) {
       const hasFreshCache =
         state.lastFetchedAt !== null &&
         Date.now() - state.lastFetchedAt < CACHE_DURATION;
-      if (!state.error && !hasFreshCache) {
+      const isUnauthorized = state.error === "Unauthorized";
+      if (!isUnauthorized && !hasFreshCache) {
         fetchBalance(false, resolvedUserId);
       }
     } else if (hasExplicitUserId && !resolvedUserId && storeUserId !== null) {
