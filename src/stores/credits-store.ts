@@ -300,8 +300,8 @@ export function useCredits(input?: UseCreditsInput) {
       const hasFreshCache =
         state.lastFetchedAt !== null &&
         Date.now() - state.lastFetchedAt < CACHE_DURATION;
-      const isUnauthorized = state.error === "Unauthorized";
-      if (!isUnauthorized && !hasFreshCache) {
+      // 有错误时统一交给下方的退避重试 effect（401 不重试、非 401 严格受 MAX_TRANSIENT_RETRIES 上限约束），避免重挂载绕过退避与上限
+      if (!state.error && !hasFreshCache) {
         fetchBalance(false, resolvedUserId);
       }
     } else if (hasExplicitUserId && !resolvedUserId && storeUserId !== null) {
