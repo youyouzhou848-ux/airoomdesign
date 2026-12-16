@@ -28,6 +28,7 @@ export default async function DashboardLayout({
     <div className="min-h-screen bg-background">
       <HeaderSimple
         user={{
+          id: user.id,
           name: user.name,
           image: user.image,
           email: user.email,
