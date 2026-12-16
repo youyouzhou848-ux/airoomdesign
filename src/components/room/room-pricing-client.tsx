@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ROOM_PACKS, ROOM_PACK_DAYS, RENDER_COST, TRIAL_TERMS, roomOffer } from "@/config/room-billing";
 import { Check, Sparkles, ShieldCheck, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import { authClient } from "@/lib/auth/client";
 
 const CREDIT_PACKS = [
@@ -14,26 +15,48 @@ const CREDIT_PACKS = [
 export function RoomPricingClient({ isLoggedIn: initialLoggedIn }: { isLoggedIn?: boolean } = {}) {
   const [loadingKey, setLoadingKey] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
-  const { data: session, isPending: isSessionPending } = authClient.useSession();
+  const {
+    data: session,
+    isPending: isSessionPending,
+    error: sessionError,
+    refetch: refetchSession,
+  } = authClient.useSession();
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  const isLoggedIn = initialLoggedIn ?? (mounted && !!session?.user);
+  const isAuthLoading =
+    initialLoggedIn === undefined && (!mounted || isSessionPending);
+  const hasSessionError =
+    initialLoggedIn === undefined && mounted && !isSessionPending && !!sessionError;
+  const isLoggedIn =
+    initialLoggedIn ??
+    (mounted && !isSessionPending && !sessionError && !!session?.user);
   const isConfirmedLoggedOut =
-    initialLoggedIn === false || (mounted && !isSessionPending && !session?.user);
-  const isAuthPending = initialLoggedIn === undefined && mounted && isSessionPending;
+    initialLoggedIn === false ||
+    (mounted && !isSessionPending && !sessionError && !session?.user);
+  const isButtonDisabled =
+    loadingKey !== null || (initialLoggedIn === undefined && mounted && isSessionPending);
 
   async function handleCheckout(key: keyof typeof ROOM_PACKS) {
-    if (loadingKey || isAuthPending) return;
+    if (loadingKey || isAuthLoading) return;
     setLoadingKey(key);
     try {
       let authenticated = isLoggedIn;
-      if (!authenticated && initialLoggedIn === undefined && (!mounted || isSessionPending)) {
+
+      // Never treat a session fetch error as logged-out; re-verify before routing.
+      if (hasSessionError) {
+        refetchSession?.();
         const freshSession = await authClient.getSession();
+        if (freshSession?.error) {
+          toast.error("Unable to verify your sign-in status. Please try again.");
+          setLoadingKey(null);
+          return;
+        }
         authenticated = !!freshSession?.data?.user;
       }
+
       // This GET creates a session and redirects to Waffo. Never prefetch it.
       window.location.assign(
         authenticated
@@ -41,6 +64,7 @@ export function RoomPricingClient({ isLoggedIn: initialLoggedIn }: { isLoggedIn?
           : "/login?from=/pricing"
       );
     } catch {
+      toast.error("Unable to verify your sign-in status. Please try again.");
       setLoadingKey(null);
     }
   }
@@ -112,7 +136,7 @@ export function RoomPricingClient({ isLoggedIn: initialLoggedIn }: { isLoggedIn?
 
               <button
                 type="button"
-                disabled={loadingKey !== null || isAuthPending}
+                disabled={isButtonDisabled}
                 onClick={() => handleCheckout(key)}
                 className={`mt-8 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition-all disabled:opacity-60 ${
                   popular

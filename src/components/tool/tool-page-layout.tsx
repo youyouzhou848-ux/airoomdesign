@@ -120,9 +120,15 @@ export function ToolPageLayout({
   const router = useRouter();
   const searchParams = useSearchParams();
   const [mounted, setMounted] = useState(false);
-  const { data: session, isPending: isSessionPending } = authClient.useSession();
-  const user = mounted ? (session?.user ?? null) : null;
-  const { balance } = useCredits({ enabled: !!user?.id });
+  const {
+    data: session,
+    isPending: isSessionPending,
+    error: sessionError,
+    refetch: refetchSession,
+  } = authClient.useSession();
+  const user =
+    mounted && !isSessionPending && !sessionError ? (session?.user ?? null) : null;
+  const { balance } = useCredits(user?.id ?? null);
   const videoIdFromQuery = searchParams.get("id");
   const NOTIFICATION_ASKED_KEY = "videofly_notification_asked";
   const tNotify = useTranslations("Notifications");
@@ -220,8 +226,24 @@ export function ToolPageLayout({
       return;
     }
 
+    let activeUser = user;
+    if (!activeUser && sessionError) {
+      refetchSession?.();
+      try {
+        const freshSession = await authClient.getSession();
+        if (freshSession?.error) {
+          toast.error("Unable to verify your session. Please try again.");
+          return;
+        }
+        activeUser = freshSession?.data?.user ?? null;
+      } catch {
+        toast.error("Unable to verify your session. Please try again.");
+        return;
+      }
+    }
+
     // 检查登录
-    if (!user) {
+    if (!activeUser) {
       router.push(`/${locale}/login`);
       return;
     }
@@ -288,9 +310,9 @@ export function ToolPageLayout({
       addGeneratingId(videoUuid);
       startPolling(videoUuid);
 
-      if (user?.id) {
+      if (activeUser?.id) {
         videoTaskStorage.addTask({
-          userId: user.id,
+          userId: activeUser.id,
           videoId: videoUuid,
           taskId: result.data.taskId,
           prompt: data.prompt,
@@ -311,7 +333,7 @@ export function ToolPageLayout({
       });
     }
     setIsSubmitting(false);
-  }, [mounted, isSessionPending, user, locale, router, balance, config, startPolling, addGeneratingId]);
+  }, [mounted, isSessionPending, sessionError, refetchSession, user, locale, router, balance, config, startPolling, addGeneratingId]);
 
   // 处理重新生成
   const handleRegenerate = useCallback(() => {

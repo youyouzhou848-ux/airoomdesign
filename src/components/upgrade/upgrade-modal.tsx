@@ -20,7 +20,6 @@ import {
 } from "@/components/ui/dialog";
 import { DarkPricing } from "@/components/price/dark-pricing";
 import { useUpgradeModal } from "@/hooks/use-upgrade-modal";
-import { useCredits } from "@/stores/credits-store";
 import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth/client";
 

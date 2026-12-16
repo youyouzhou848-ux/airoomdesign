@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { create } from "zustand";
 import { devtools, persist } from "zustand/middleware";
 
@@ -15,12 +15,15 @@ export interface CreditBalance {
 
 interface CreditsState {
   // 状态
+  userId: string | null;
+  requestSeq: number;
   balance: CreditBalance | null;
   isLoading: boolean;
   error: string | null;
   lastFetchedAt: number | null;
 
   // 操作
+  syncUser: (userId: string | null) => void;
   setBalance: (balance: CreditBalance) => void;
   setLoading: (loading: boolean) => void;
   setError: (error: string | null) => void;
@@ -30,7 +33,7 @@ interface CreditsState {
   optimisticRelease: (credits: number) => void;
 
   // 数据获取
-  fetchBalance: () => Promise<void>;
+  fetchBalance: (targetUserId?: string | null) => Promise<void>;
   invalidate: () => void;
   reset: () => void;
 }
@@ -42,10 +45,26 @@ export const useCreditsStore = create<CreditsState>()(
     persist(
       (set, get) => ({
         // 初始状态
+        userId: null,
+        requestSeq: 0,
         balance: null,
         isLoading: false,
         error: null,
         lastFetchedAt: null,
+
+        // 按用户隔离缓存：切换用户或登出时清空旧数据并递增序号以丢弃在途旧响应
+        syncUser: (nextUserId) => {
+          const { userId, requestSeq } = get();
+          if (userId === nextUserId) return;
+          set({
+            userId: nextUserId,
+            requestSeq: requestSeq + 1,
+            balance: null,
+            isLoading: false,
+            error: null,
+            lastFetchedAt: null,
+          });
+        },
 
         // 基础操作
         setBalance: (balance) =>
@@ -81,22 +100,46 @@ export const useCreditsStore = create<CreditsState>()(
           });
         },
 
-        // 获取积分余额
-        fetchBalance: async () => {
-          const { isLoading, lastFetchedAt } = get();
+        // 获取积分余额（按 userId 隔离并通过 requestSeq 防止登出/切号后旧响应回写）
+        fetchBalance: async (targetUserId) => {
+          const effectiveUserId =
+            targetUserId !== undefined ? targetUserId : get().userId;
 
-          // 防止重复请求
-          if (isLoading) return;
-
-          // 使用缓存
-          if (lastFetchedAt && Date.now() - lastFetchedAt < CACHE_DURATION) {
+          if (!effectiveUserId) {
             return;
           }
 
-          set({ isLoading: true, error: null });
+          if (get().userId !== effectiveUserId) {
+            get().syncUser(effectiveUserId);
+          }
+
+          const { isLoading, lastFetchedAt, userId, requestSeq } = get();
+
+          // 防止同一用户重复请求
+          if (isLoading && userId === effectiveUserId) return;
+
+          // 使用同一用户的有效缓存
+          if (
+            userId === effectiveUserId &&
+            lastFetchedAt &&
+            Date.now() - lastFetchedAt < CACHE_DURATION
+          ) {
+            return;
+          }
+
+          const seq = requestSeq + 1;
+          set({
+            userId: effectiveUserId,
+            requestSeq: seq,
+            isLoading: true,
+            error: null,
+          });
 
           try {
             const response = await fetch("/api/v1/credit/balance");
+            if (get().requestSeq !== seq || get().userId !== effectiveUserId) {
+              return;
+            }
             if (response.status === 401) {
               get().reset();
               return;
@@ -106,12 +149,19 @@ export const useCreditsStore = create<CreditsState>()(
             }
 
             const { data } = await response.json();
+            if (get().requestSeq !== seq || get().userId !== effectiveUserId) {
+              return;
+            }
             set({
               balance: data,
               isLoading: false,
               lastFetchedAt: Date.now(),
+              error: null,
             });
           } catch (error) {
+            if (get().requestSeq !== seq || get().userId !== effectiveUserId) {
+              return;
+            }
             set({
               error: error instanceof Error ? error.message : "Unknown error",
               isLoading: false,
@@ -122,18 +172,21 @@ export const useCreditsStore = create<CreditsState>()(
         // 使缓存失效
         invalidate: () => set({ lastFetchedAt: null }),
 
-        // 重置状态（登出时调用）
+        // 重置状态（登出/401 时调用，递增 requestSeq 阻止在途请求回写）
         reset: () =>
-          set({
+          set((state) => ({
+            userId: null,
+            requestSeq: state.requestSeq + 1,
             balance: null,
             isLoading: false,
             error: null,
             lastFetchedAt: null,
-          }),
+          })),
       }),
       {
         name: "credits-storage",
         partialize: (state) => ({
+          userId: state.userId,
           balance: state.balance,
           lastFetchedAt: state.lastFetchedAt,
         }),
@@ -147,17 +200,74 @@ export const useCreditsStore = create<CreditsState>()(
 // React Hooks
 // ============================================
 
-/** 获取积分余额（默认关闭，仅在已登录 enabled=true 时请求） */
-export function useCredits(options?: { enabled?: boolean }) {
-  const enabled = options?.enabled ?? false;
-  const { balance, isLoading, error, fetchBalance, optimisticFreeze, optimisticRelease, invalidate, reset } = useCreditsStore();
+export type UseCreditsInput =
+  | string
+  | null
+  | undefined
+  | { enabled?: boolean; userId?: string | null };
+
+/** 获取积分余额（按 userId 隔离缓存；未传 userId 或 enabled=false 时不请求） */
+export function useCredits(input?: UseCreditsInput) {
+  let resolvedUserId: string | null = null;
+  let enabled = false;
+  let hasExplicitUserId = false;
+
+  if (typeof input === "string") {
+    resolvedUserId = input || null;
+    enabled = Boolean(resolvedUserId);
+    hasExplicitUserId = true;
+  } else if (input === null) {
+    resolvedUserId = null;
+    enabled = false;
+    hasExplicitUserId = true;
+  } else if (typeof input === "object" && input !== null) {
+    resolvedUserId = input.userId ?? null;
+    hasExplicitUserId = "userId" in input;
+    enabled = Boolean(input.enabled ?? resolvedUserId) && Boolean(resolvedUserId);
+  }
+
+  const {
+    userId: storeUserId,
+    balance: storeBalance,
+    isLoading,
+    error,
+    syncUser,
+    fetchBalance,
+    optimisticFreeze,
+    optimisticRelease,
+    invalidate,
+    reset,
+  } = useCreditsStore();
 
   useEffect(() => {
-    if (!enabled) return;
-    fetchBalance();
-  }, [enabled, fetchBalance]);
+    if (enabled && resolvedUserId) {
+      syncUser(resolvedUserId);
+      fetchBalance(resolvedUserId);
+    } else if (hasExplicitUserId && !resolvedUserId && storeUserId !== null) {
+      reset();
+    }
+  }, [enabled, resolvedUserId, hasExplicitUserId, storeUserId, syncUser, fetchBalance, reset]);
 
-  return { balance, isLoading, error, refetch: fetchBalance, optimisticFreeze, optimisticRelease, invalidate, reset };
+  const balance =
+    enabled && resolvedUserId && storeUserId === resolvedUserId
+      ? storeBalance
+      : null;
+
+  const refetch = useCallback(
+    () => fetchBalance(resolvedUserId),
+    [fetchBalance, resolvedUserId]
+  );
+
+  return {
+    balance,
+    isLoading,
+    error,
+    refetch,
+    optimisticFreeze,
+    optimisticRelease,
+    invalidate,
+    reset,
+  };
 }
 
 /** 获取可用积分数量 */

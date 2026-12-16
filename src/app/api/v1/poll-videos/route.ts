@@ -17,8 +17,8 @@ function isValidCronRequest(request: NextRequest): boolean {
   const authHeader = request.headers.get("authorization");
   if (!authHeader) return false;
   const expected = `Bearer ${cronSecret}`;
-  const actualBuf = Buffer.from(authHeader);
-  const expectedBuf = Buffer.from(expected);
+  const actualBuf = Buffer.from(authHeader, "utf8");
+  const expectedBuf = Buffer.from(expected, "utf8");
   if (actualBuf.length !== expectedBuf.length) return false;
   return timingSafeEqual(actualBuf, expectedBuf);
 }
@@ -105,8 +105,8 @@ export async function GET(request: NextRequest) {
           results.stillProcessing++;
         }
       } catch (error) {
-        const msg = `Error checking video ${video.uuid}: ${error instanceof Error ? error.message : "Unknown error"}`;
-        results.errors.push(msg);
+        console.error(`[poll-videos] Error checking video ${video.uuid}:`, error);
+        results.errors.push(`Error checking video ${video.uuid}`);
       }
     }
 
@@ -116,10 +116,10 @@ export async function GET(request: NextRequest) {
     });
 
   } catch (error) {
+    console.error("[poll-videos] Failed to poll videos:", error);
     return NextResponse.json(
       {
         error: "Failed to poll videos",
-        details: error instanceof Error ? error.message : "Unknown error",
       },
       { status: 500 }
     );

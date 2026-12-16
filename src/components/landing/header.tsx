@@ -43,6 +43,7 @@ import { NanoVideoLogo } from "@/components/nanovideo-logo";
 import type { User } from "@/lib/auth/client";
 import { useSigninModal } from "@/hooks/use-signin-modal";
 import { authClient } from "@/lib/auth/client";
+import { toast } from "sonner";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   ImagePlay,
@@ -60,15 +61,52 @@ export function LandingHeader({ user }: { user?: User | null }) {
   const [isPending, startTransition] = useTransition();
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const { data: session, isPending: isSessionPending } = authClient.useSession();
+  const {
+    data: session,
+    isPending: isSessionPending,
+    error: sessionError,
+    refetch: refetchSession,
+  } = authClient.useSession();
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
   const activeUser =
-    user ?? (mounted ? ((session?.user as User | undefined) ?? null) : null);
+    user ??
+    (mounted && !isSessionPending && !sessionError
+      ? ((session?.user as User | undefined) ?? null)
+      : null);
   const isAuthPending = !user && mounted && isSessionPending;
+
+  useEffect(() => {
+    if (!user && mounted && !isSessionPending && !sessionError && !activeUser) {
+      if (useCreditsStore.getState().userId !== null) {
+        useCreditsStore.getState().reset();
+      }
+    }
+  }, [user, mounted, isSessionPending, sessionError, activeUser]);
+
+  const handleOpenSignIn = async () => {
+    if (!user && (!mounted || isSessionPending)) return;
+    if (!user && sessionError) {
+      refetchSession?.();
+      try {
+        const freshSession = await authClient.getSession();
+        if (freshSession?.error) {
+          toast.error("Unable to verify your sign-in status. Please try again.");
+          return;
+        }
+        if (freshSession?.data?.user) {
+          return;
+        }
+      } catch {
+        toast.error("Unable to verify your sign-in status. Please try again.");
+        return;
+      }
+    }
+    signInModal.onOpen();
+  };
 
   const handleSignOut = async () => {
     useCreditsStore.getState().reset();
@@ -225,7 +263,7 @@ export function LandingHeader({ user }: { user?: User | null }) {
             {activeUser && (
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-muted/80 backdrop-blur-sm border border-border/50">
                 <Gem className="h-4 w-4 text-amber-500" />
-                <CreditsDisplay enabled={!!activeUser.id} />
+                <CreditsDisplay userId={activeUser.id} />
               </div>
             )}
 
@@ -268,7 +306,7 @@ export function LandingHeader({ user }: { user?: User | null }) {
                 variant="ghost"
                 size="sm"
                 disabled={isAuthPending}
-                onClick={signInModal.onOpen}
+                onClick={handleOpenSignIn}
               >
                 {t('Common.login')}
               </Button>
@@ -293,7 +331,7 @@ export function LandingHeader({ user }: { user?: User | null }) {
               <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-muted border border-border">
                 <Gem className="h-3 w-3 text-amber-500" />
                 <span className="text-xs font-medium">
-                  <CreditsDisplay enabled={!!activeUser.id} />
+                  <CreditsDisplay userId={activeUser.id} />
                 </span>
               </div>
             )}
@@ -402,7 +440,7 @@ export function LandingHeader({ user }: { user?: User | null }) {
                     <Button
                       variant="outline"
                       disabled={isAuthPending}
-                      onClick={signInModal.onOpen}
+                      onClick={handleOpenSignIn}
                     >
                       {t('Common.login')}
                     </Button>
@@ -418,7 +456,7 @@ export function LandingHeader({ user }: { user?: User | null }) {
 }
 
 // Separate component to avoid hydration issues with credits
-function CreditsDisplay({ enabled }: { enabled: boolean }) {
-  const { balance } = useCredits({ enabled });
+function CreditsDisplay({ userId }: { userId: string }) {
+  const { balance } = useCredits(userId);
   return <span>{balance?.availableCredits ?? 0}</span>;
 }

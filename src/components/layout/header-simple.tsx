@@ -1,9 +1,11 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLocalePathname, useLocaleRouter } from "@/i18n/navigation";
 import { Gem, Globe, Menu } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 
 import { authClient, type User } from "@/lib/auth/client";
 import { Button } from "@/components/ui/button";
@@ -23,7 +25,7 @@ import { userMenuItems } from "@/config/navigation";
 import { i18n, localeMap } from "@/config/i18n-config";
 
 interface HeaderSimpleProps {
-  user?: Pick<User, "name" | "image" | "email"> | null;
+  user?: (Pick<User, "name" | "image" | "email"> & { id?: string }) | null;
   lang?: string;
   mobileMenuOpen?: boolean;
   onMobileMenuToggle?: () => void;
@@ -35,13 +37,53 @@ export function HeaderSimple({
   mobileMenuOpen = false,
   onMobileMenuToggle,
 }: HeaderSimpleProps) {
-  const { balance } = useCredits({ enabled: !!user });
+  const [mounted, setMounted] = useState(false);
+  const {
+    data: session,
+    isPending: isSessionPending,
+    error: sessionError,
+    refetch: refetchSession,
+  } = authClient.useSession();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const activeUser =
+    user ??
+    (mounted && !isSessionPending && !sessionError
+      ? ((session?.user as (Pick<User, "name" | "image" | "email"> & { id?: string }) | undefined) ?? null)
+      : null);
+  const isAuthPending = !user && mounted && isSessionPending;
+  const creditUserKey = activeUser ? (activeUser.id ?? activeUser.email ?? null) : null;
+  const { balance } = useCredits(creditUserKey);
   const signInModal = useSigninModal();
   const router = useLocaleRouter();
   const pathname = useLocalePathname();
   const tCommon = useTranslations("Common");
   const tHeader = useTranslations("Header");
   const currentLocale = lang || "en";
+
+  const handleOpenSignIn = async () => {
+    if (!user && (!mounted || isSessionPending)) return;
+    if (!user && sessionError) {
+      refetchSession?.();
+      try {
+        const freshSession = await authClient.getSession();
+        if (freshSession?.error) {
+          toast.error("Unable to verify your sign-in status. Please try again.");
+          return;
+        }
+        if (freshSession?.data?.user) {
+          return;
+        }
+      } catch {
+        toast.error("Unable to verify your sign-in status. Please try again.");
+        return;
+      }
+    }
+    signInModal.onOpen();
+  };
 
   const switchLocale = (nextLocale: string) => {
     router.push(pathname, { locale: nextLocale });
@@ -106,7 +148,7 @@ export function HeaderSimple({
           </DropdownMenu>
 
           {/* Credits Display */}
-          {user && balance && (
+          {activeUser && balance && (
             <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-muted border border-border">
               <Gem className="h-4 w-4 text-amber-500" />
               <span className="text-sm font-medium">
@@ -116,18 +158,18 @@ export function HeaderSimple({
           )}
 
           {/* User Menu */}
-          {user ? (
+          {activeUser ? (
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-2">
                 <UserAvatar
-                  user={{ name: user.name ?? null, image: user.image ?? null }}
+                  user={{ name: activeUser.name ?? null, image: activeUser.image ?? null }}
                   className="h-8 w-8"
                 />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
-                {user.email && (
+                {activeUser.email && (
                   <div className="px-2 py-1.5 text-sm text-muted-foreground">
-                    {user.email}
+                    {activeUser.email}
                   </div>
                 )}
                 <DropdownMenuSeparator />
@@ -153,7 +195,12 @@ export function HeaderSimple({
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button variant="default" size="sm" onClick={signInModal.onOpen}>
+            <Button
+              variant="default"
+              size="sm"
+              disabled={isAuthPending}
+              onClick={handleOpenSignIn}
+            >
               {tCommon("login")}
             </Button>
           )}
