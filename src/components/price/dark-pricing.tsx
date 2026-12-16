@@ -62,7 +62,7 @@ export function DarkPricing({
   const [activeProductId, setActiveProductId] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const signInModal = useSigninModal();
-  const { balance } = useCredits(userId ?? null);
+  const { balance } = useCredits(userId);
   const userPlan = balance?.plan || "FREE";
   const isFreeUser = !userPlan || userPlan === "FREE";
 

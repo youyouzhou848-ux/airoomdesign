@@ -55,8 +55,9 @@ export function HeaderSimple({
       ? ((session?.user as (Pick<User, "name" | "image" | "email"> & { id?: string }) | undefined) ?? null)
       : null);
   const isAuthPending = !user && mounted && isSessionPending;
+  const isSessionUncertain = !user && (!mounted || isSessionPending || !!sessionError);
   const creditUserKey = activeUser ? (activeUser.id ?? activeUser.email ?? null) : null;
-  const { balance } = useCredits(creditUserKey);
+  const { balance } = useCredits(isSessionUncertain ? undefined : creditUserKey);
   const signInModal = useSigninModal();
   const router = useLocaleRouter();
   const pathname = useLocalePathname();

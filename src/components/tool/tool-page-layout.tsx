@@ -126,9 +126,9 @@ export function ToolPageLayout({
     error: sessionError,
     refetch: refetchSession,
   } = authClient.useSession();
-  const user =
-    mounted && !isSessionPending && !sessionError ? (session?.user ?? null) : null;
-  const { balance } = useCredits(user?.id ?? null);
+  const isSessionUncertain = !mounted || isSessionPending || !!sessionError;
+  const user = isSessionUncertain ? null : (session?.user ?? null);
+  const { balance } = useCredits(isSessionUncertain ? undefined : (user?.id ?? null));
   const videoIdFromQuery = searchParams.get("id");
   const NOTIFICATION_ASKED_KEY = "videofly_notification_asked";
   const tNotify = useTranslations("Notifications");
