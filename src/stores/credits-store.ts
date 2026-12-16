@@ -20,6 +20,7 @@ interface CreditsState {
   balance: CreditBalance | null;
   isLoading: boolean;
   error: string | null;
+  transientRetryCount: number;
   lastFetchedAt: number | null;
 
   // 操作
@@ -42,6 +43,8 @@ interface CreditsState {
 }
 
 const CACHE_DURATION = 30 * 1000; // 30 seconds
+const MAX_TRANSIENT_RETRIES = 2;
+const RETRY_BASE_DELAY_MS = 5 * 1000;
 
 let inFlightFetch: {
   userId: string;
@@ -59,6 +62,7 @@ export const useCreditsStore = create<CreditsState>()(
         balance: null,
         isLoading: false,
         error: null,
+        transientRetryCount: 0,
         lastFetchedAt: null,
 
         // 按用户隔离缓存：切换用户或登出时清空旧数据并递增序号以丢弃在途旧响应
@@ -72,6 +76,7 @@ export const useCreditsStore = create<CreditsState>()(
             balance: null,
             isLoading: false,
             error: null,
+            transientRetryCount: 0,
             lastFetchedAt: null,
           });
         },
@@ -171,6 +176,7 @@ export const useCreditsStore = create<CreditsState>()(
                   isLoading: false,
                   lastFetchedAt: Date.now(),
                   error: "Unauthorized",
+                  transientRetryCount: 0,
                 });
                 return;
               }
@@ -187,15 +193,17 @@ export const useCreditsStore = create<CreditsState>()(
                 isLoading: false,
                 lastFetchedAt: Date.now(),
                 error: null,
+                transientRetryCount: 0,
               });
             } catch (error) {
               if (get().requestSeq !== seq || get().userId !== effectiveUserId) {
                 return;
               }
-              set({
+              set((state) => ({
                 error: error instanceof Error ? error.message : "Unknown error",
                 isLoading: false,
-              });
+                transientRetryCount: state.transientRetryCount + 1,
+              }));
             }
           })().finally(() => {
             if (inFlightFetch?.seq === seq) {
@@ -219,6 +227,7 @@ export const useCreditsStore = create<CreditsState>()(
             balance: null,
             isLoading: false,
             error: null,
+            transientRetryCount: 0,
             lastFetchedAt: null,
           }));
         },
@@ -271,6 +280,7 @@ export function useCredits(input?: UseCreditsInput) {
     balance: storeBalance,
     isLoading,
     error,
+    transientRetryCount,
     syncUser,
     fetchBalance,
     optimisticFreeze,
@@ -298,6 +308,35 @@ export function useCredits(input?: UseCreditsInput) {
       reset();
     }
   }, [enabled, resolvedUserId, hasExplicitUserId, storeUserId, syncUser, fetchBalance, reset]);
+
+  // 非 401 瞬时错误的有上限退避自动恢复（全局最多重试 2 次：5s / 10s），401 永不自动重试
+  useEffect(() => {
+    if (
+      !enabled ||
+      !resolvedUserId ||
+      storeUserId !== resolvedUserId ||
+      !error ||
+      error === "Unauthorized" ||
+      transientRetryCount > MAX_TRANSIENT_RETRIES
+    ) {
+      return;
+    }
+    const delayMs = RETRY_BASE_DELAY_MS * Math.max(1, transientRetryCount);
+    const timerId = setTimeout(() => {
+      const current = useCreditsStore.getState();
+      if (
+        current.userId !== resolvedUserId ||
+        !current.error ||
+        current.error === "Unauthorized" ||
+        current.transientRetryCount > MAX_TRANSIENT_RETRIES
+      ) {
+        return;
+      }
+      fetchBalance(true, resolvedUserId);
+    }, delayMs);
+
+    return () => clearTimeout(timerId);
+  }, [enabled, resolvedUserId, storeUserId, error, transientRetryCount, fetchBalance]);
 
   const balance =
     enabled && resolvedUserId && storeUserId === resolvedUserId
