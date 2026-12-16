@@ -36,55 +36,55 @@ export function StatsCards({ stats }: StatsCardsProps) {
       />
 
       <StatCard
-        title="订单总数"
+        title="购入积分流水"
         value={stats.totalOrders.toLocaleString()}
-        description="所有订单记录"
+        description="Waffo 发放记录，未扣退款"
         icon={Rocket}
       />
 
       <StatCard
-        title="付费订单"
+        title="发放订单"
         value={stats.paidOrders.toLocaleString()}
-        description="去重后的付费订单"
+        description="去重后的发放订单"
         icon={Billing}
       />
 
       <StatCard
-        title="视频总数"
+        title="出图任务数"
         value={stats.totalVideos.toLocaleString()}
-        description="生成的视频数量"
+        description="含结算、释放和冻结"
         icon={Video}
       />
 
       <StatCard
-        title="首视频转化率"
+        title="发起任务转化率"
         value={`${stats.firstVideoConversionRate}%`}
-        description="生成首个视频的用户占比"
+        description="发起任务的用户占比"
         icon={TrendingUp}
         valueClassName="text-purple-600"
       />
 
       <StatCard
-        title="支付转化率"
+        title="购入积分用户占比"
         value={`${stats.paymentConversionRate}%`}
-        description="有付费记录的用户占比"
+        description="未核销退款或其他测试账号"
         icon={Billing}
         valueClassName="text-green-600"
       />
 
       <StatCard
-        title="视频成功率"
+        title="任务结算率"
         value={`${stats.videoSuccessRate}%`}
-        description="成功完成的视频占比"
+        description="结算 ÷（结算＋释放）"
         icon={CheckCircle}
         iconClassName="text-green-600"
         valueClassName="text-green-600"
       />
 
       <StatCard
-        title="未生成视频用户"
+        title="未发起任务用户"
         value={stats.usersWithoutVideos.toLocaleString()}
-        description="从未生成视频的用户数"
+        description="从未冻结任务积分"
         icon={User}
       />
     </div>

@@ -37,7 +37,7 @@ export function TrendChart({ data }: TrendChartProps) {
       <CardHeader>
         <CardTitle>转化率趋势</CardTitle>
         <CardDescription>
-          首视频转化率和首个视频成功率的每日变化趋势
+          发起任务转化率和尝试用户结算率的按注册日统计，跳过无注册日
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -63,10 +63,10 @@ export function TrendChart({ data }: TrendChartProps) {
               className="text-xs"
             />
             <Tooltip
-              formatter={(value: number, name: string) => {
-                const formattedValue = typeof value === "number" ? `${value.toFixed(1)}%` : value;
+              formatter={(value, name) => {
+                const formattedValue = typeof value === "number" ? `${Number(value ?? 0).toFixed(1)}%` : value;
                 const formattedName =
-                  name === "firstVideoConversionRate" ? "首视频转化率" : "首个视频成功率";
+                  name === "firstVideoConversionRate" ? "发起任务转化率" : "尝试用户结算率";
                 return [formattedValue, formattedName];
               }}
               labelFormatter={(label) => `日期: ${label}`}
@@ -78,7 +78,7 @@ export function TrendChart({ data }: TrendChartProps) {
             />
             <Legend
               formatter={(value) =>
-                value === "firstVideoConversionRate" ? "首视频转化率" : "首个视频成功率"
+                value === "firstVideoConversionRate" ? "发起任务转化率" : "尝试用户结算率"
               }
             />
             <Line
@@ -105,7 +105,7 @@ export function TrendChart({ data }: TrendChartProps) {
         {/* Summary stats */}
         <div className="mt-4 grid grid-cols-2 gap-4">
           <div>
-            <p className="text-sm text-muted-foreground">平均首视频转化率</p>
+            <p className="text-sm text-muted-foreground">平均发起任务转化率</p>
             <p className="text-2xl font-bold text-purple-600">
               {data.length > 0
                 ? (
@@ -116,7 +116,7 @@ export function TrendChart({ data }: TrendChartProps) {
             </p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">平均首个视频成功率</p>
+            <p className="text-sm text-muted-foreground">平均尝试用户结算率</p>
             <p className="text-2xl font-bold text-green-600">
               {data.length > 0
                 ? (
