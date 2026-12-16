@@ -19,6 +19,7 @@ const ROUTES: {
   { path: "ai-front-yard-design", priority: 0.85, changeFrequency: "weekly" },
   { path: "ai-patio-design", priority: 0.85, changeFrequency: "weekly" },
   { path: "ai-deck-design", priority: 0.85, changeFrequency: "weekly" },
+  { path: "ai-pool-design", priority: 0.9, changeFrequency: "weekly" },
   { path: "exterior-paint-visualizer", priority: 0.85, changeFrequency: "weekly" },
   { path: "ai-furniture-removal", priority: 0.85, changeFrequency: "weekly" },
   { path: "floor-plan-to-3d", priority: 0.85, changeFrequency: "weekly" },

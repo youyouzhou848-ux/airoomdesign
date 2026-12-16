@@ -166,6 +166,13 @@ export function DesignLandingPage({
       ctaTitle: "Try AI Deck Design on your deck or backyard photo",
     },
     {
+      href: "/ai-pool-design",
+      title: "AI Pool Design",
+      desc: "Plunge pools, coping & pool decks",
+      linkTitle: "AI Pool Design — Plunge Pools, Infinity Edges, Coping & Pool Decks",
+      ctaTitle: "Generate AI pool design on your backyard or yard photo",
+    },
+    {
       href: "/ai-exterior-design",
       title: "AI Exterior Design",
       desc: "House facade, siding & curb appeal",

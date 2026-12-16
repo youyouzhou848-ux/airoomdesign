@@ -379,6 +379,50 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
     ],
   },
 
+  "ai-pool-design": {
+    slug: "ai-pool-design",
+    breadcrumbLabel: "AI Pool Design",
+    mode: "landscape",
+    initialSpaceType: "Poolside",
+    initialCustomPrompt:
+      "Design a complete pool zone in this yard — a modern swimming pool or plunge pool with stone coping, surrounding paver pool deck, safety fencing, lounge terraces, and layered landscape lighting while preserving the house facade, fence lines, and terrain slope.",
+    seoTitle: "AI Pool Design from Photo — Plunge Pools, Decks & Coping",
+    seoDescription:
+      "Upload a yard photo and preview photorealistic AI pool designs — plunge pools, infinity edges, stone coping and decks. One-time 365-day credits.",
+    badge: "AI Pool Design Generator · Plunge Pools, Coping & Pool Decks",
+    h1: "AI Pool Design from Your Yard Photo",
+    lead: "Turn a bare lawn, dated pool deck, or empty side yard into a photorealistic pool concept. Preview plunge pools, infinity edges, travertine coping, and lounge terraces on your exact yard—before contacting a pool builder.",
+    directAnswer: `AI Room Design Pro's AI Pool Design generator converts a single photo of your yard into photorealistic pool concepts—swimming pools, plunge pools, stone coping, and surrounding decks—while preserving your house facade, fences, and terrain slope. One-time credit packs start at ${STARTER_OFFER.summary}.`,
+    useCases: [
+      {
+        title: "New Pool Planning Before the First Quote",
+        desc: "Compare plunge pools, rectangular lap pools, and freeform shapes on your real yard before committing $50,000+ to excavation and finishes.",
+      },
+      {
+        title: "Pool Deck & Coping Makeovers",
+        desc: "Refresh an existing pool area with travertine or paver decking, glass safety fencing, and sun shelves—without draining the pool.",
+      },
+      {
+        title: "Pool Builders & Landscapers",
+        desc: `Show clients three pool concepts in minutes instead of one hand-sketch. Paid credit packs start at ${STARTER_OFFER.summary} with commercial rights.`,
+      },
+    ],
+    faqs: [
+      {
+        q: "Can the AI add a pool to my existing yard photo?",
+        a: "Yes. Upload a clear photo of your yard, select a landscape style such as Modern Patio or Tropical Resort, and the preset prompt adds a pool with coping, decking, and lighting while anchoring your house and fence lines.",
+      },
+      {
+        q: "How much does it cost to design a pool with AI?",
+        a: `Each render costs 10 credits. One-time packs start at ${STARTER_OFFER.summary} and stay valid for ${ROOM_PACK_DAYS} days—no monthly subscription.`,
+      },
+      {
+        q: "Does it work for small yards or plunge pools?",
+        a: "Yes. The generator fits plunge pools and compact spa pools into tight side yards and urban backyards while preserving your property boundaries.",
+      },
+    ],
+  },
+
   "exterior-paint-visualizer": {
     slug: "exterior-paint-visualizer",
     breadcrumbLabel: "Exterior Paint Visualizer",
