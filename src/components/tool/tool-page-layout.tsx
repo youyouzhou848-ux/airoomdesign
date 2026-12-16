@@ -16,7 +16,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { authClient } from "@/lib/auth/client";
-import { useCredits } from "@/stores/credits-store";
+import { useCredits, useCreditsStore } from "@/stores/credits-store";
 import { useVideoPolling } from "@/hooks/use-video-polling";
 import { videoTaskStorage } from "@/lib/video-task-storage";
 import type { Video } from "@/db";
@@ -248,20 +248,35 @@ export function ToolPageLayout({
       return;
     }
 
-    // 检查积分
-    const requiredCredits = data.estimatedCredits || 0;
-    const availableCredits = balance?.availableCredits ?? 0;
+    // 检查积分：若当前 store 尚未同步该用户余额（如会话错误复验后刚恢复），先强制拉取一次
+    let latestBalance = balance;
+    if (activeUser.id) {
+      const storeState = useCreditsStore.getState();
+      if (storeState.userId !== activeUser.id || storeState.balance === null) {
+        await storeState.fetchBalance(true, activeUser.id);
+        const updatedState = useCreditsStore.getState();
+        latestBalance =
+          updatedState.userId === activeUser.id ? updatedState.balance : null;
+      } else {
+        latestBalance = storeState.balance;
+      }
+    }
 
-    if (availableCredits < requiredCredits) {
-      // 显示友好的积分不足提示
-      toast.error("积分不足", {
-        description: `需要 ${requiredCredits} 积分，当前只有 ${availableCredits} 积分。请充值后再试。`,
-        action: {
-          label: "去充值",
-          onClick: () => router.push(`/${locale}/pricing`),
-        },
-      });
-      return;
+    const requiredCredits = data.estimatedCredits || 0;
+    if (latestBalance !== null) {
+      const availableCredits = latestBalance.availableCredits ?? 0;
+
+      if (availableCredits < requiredCredits) {
+        // 显示友好的积分不足提示
+        toast.error("积分不足", {
+          description: `需要 ${requiredCredits} 积分，当前只有 ${availableCredits} 积分。请充值后再试。`,
+          action: {
+            label: "去充值",
+            onClick: () => router.push(`/${locale}/pricing`),
+          },
+        });
+        return;
+      }
     }
 
     // 开始提交

@@ -33,7 +33,10 @@ interface CreditsState {
   optimisticRelease: (credits: number) => void;
 
   // 数据获取
-  fetchBalance: (targetUserId?: string | null) => Promise<void>;
+  fetchBalance: (
+    forceOrUserId?: boolean | string | null,
+    targetUserId?: string | null
+  ) => Promise<void>;
   invalidate: () => void;
   reset: () => void;
 }
@@ -101,9 +104,12 @@ export const useCreditsStore = create<CreditsState>()(
         },
 
         // 获取积分余额（按 userId 隔离并通过 requestSeq 防止登出/切号后旧响应回写）
-        fetchBalance: async (targetUserId) => {
+        fetchBalance: async (forceOrUserId, targetUserId) => {
+          const force = typeof forceOrUserId === "boolean" ? forceOrUserId : false;
+          const explicitUserId =
+            typeof forceOrUserId === "boolean" ? targetUserId : forceOrUserId;
           const effectiveUserId =
-            targetUserId !== undefined ? targetUserId : get().userId;
+            explicitUserId !== undefined ? explicitUserId : get().userId;
 
           if (!effectiveUserId) {
             return;
@@ -118,8 +124,9 @@ export const useCreditsStore = create<CreditsState>()(
           // 防止同一用户重复请求
           if (isLoading && userId === effectiveUserId) return;
 
-          // 使用同一用户的有效缓存
+          // 使用同一用户的有效缓存（非 force 模式下）
           if (
+            !force &&
             userId === effectiveUserId &&
             lastFetchedAt &&
             Date.now() - lastFetchedAt < CACHE_DURATION
@@ -141,7 +148,14 @@ export const useCreditsStore = create<CreditsState>()(
               return;
             }
             if (response.status === 401) {
-              get().reset();
+              // 401 时只清空余额并保留 userId + 冷却时间戳，避免 useCredits 触发无限重试循环
+              set({
+                userId: effectiveUserId,
+                balance: null,
+                isLoading: false,
+                lastFetchedAt: Date.now(),
+                error: "Unauthorized",
+              });
               return;
             }
             if (!response.ok) {
@@ -172,7 +186,7 @@ export const useCreditsStore = create<CreditsState>()(
         // 使缓存失效
         invalidate: () => set({ lastFetchedAt: null }),
 
-        // 重置状态（登出/401 时调用，递增 requestSeq 阻止在途请求回写）
+        // 重置状态（显式登出时调用，递增 requestSeq 阻止在途请求回写）
         reset: () =>
           set((state) => ({
             userId: null,
@@ -241,8 +255,18 @@ export function useCredits(input?: UseCreditsInput) {
 
   useEffect(() => {
     if (enabled && resolvedUserId) {
-      syncUser(resolvedUserId);
-      fetchBalance(resolvedUserId);
+      const state = useCreditsStore.getState();
+      if (state.userId !== resolvedUserId) {
+        syncUser(resolvedUserId);
+        fetchBalance(false, resolvedUserId);
+        return;
+      }
+      const hasFreshCache =
+        state.lastFetchedAt !== null &&
+        Date.now() - state.lastFetchedAt < CACHE_DURATION;
+      if (!state.error && !hasFreshCache) {
+        fetchBalance(false, resolvedUserId);
+      }
     } else if (hasExplicitUserId && !resolvedUserId && storeUserId !== null) {
       reset();
     }
@@ -254,7 +278,7 @@ export function useCredits(input?: UseCreditsInput) {
       : null;
 
   const refetch = useCallback(
-    () => fetchBalance(resolvedUserId),
+    () => fetchBalance(true, resolvedUserId),
     [fetchBalance, resolvedUserId]
   );
 
