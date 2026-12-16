@@ -35,7 +35,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { cn } from "@/components/ui";
-import { useCredits } from "@/stores/credits-store";
+import { useCredits, useCreditsStore } from "@/stores/credits-store";
 import { headerModels, headerTools } from "@/config/navigation";
 import { Gem, ImagePlay, Sparkles, Type, Video } from "lucide-react";
 import { LocaleLink } from "@/i18n/navigation";
@@ -59,8 +59,19 @@ export function LandingHeader({ user }: { user?: User | null }) {
   const router = useLocaleRouter();
   const [isPending, startTransition] = useTransition();
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const { data: session, isPending: isSessionPending } = authClient.useSession();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const activeUser =
+    user ?? (mounted ? ((session?.user as User | undefined) ?? null) : null);
+  const isAuthPending = !user && mounted && isSessionPending;
 
   const handleSignOut = async () => {
+    useCreditsStore.getState().reset();
     await authClient.signOut();
     router.push(`/${locale}`);
     router.refresh();
@@ -211,21 +222,21 @@ export function LandingHeader({ user }: { user?: User | null }) {
             </DropdownMenu>
 
             {/* Credits Display */}
-            {user && (
+            {activeUser && (
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-muted/80 backdrop-blur-sm border border-border/50">
                 <Gem className="h-4 w-4 text-amber-500" />
-                <CreditsDisplay />
+                <CreditsDisplay enabled={!!activeUser.id} />
               </div>
             )}
 
             {/* User Menu */}
-            {user ? (
+            {activeUser ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button className="flex items-center gap-2 hover:opacity-80 transition-opacity">
                     <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center ring-2 ring-background/20">
                       <span className="text-sm font-medium">
-                        {user.name?.[0]?.toUpperCase() || user.email?.[0]?.toUpperCase()}
+                        {activeUser.name?.[0]?.toUpperCase() || activeUser.email?.[0]?.toUpperCase()}
                       </span>
                     </div>
                   </button>
@@ -253,7 +264,12 @@ export function LandingHeader({ user }: { user?: User | null }) {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Button variant="ghost" size="sm" onClick={signInModal.onOpen}>
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={isAuthPending}
+                onClick={signInModal.onOpen}
+              >
                 {t('Common.login')}
               </Button>
             )}
@@ -273,11 +289,11 @@ export function LandingHeader({ user }: { user?: User | null }) {
           {/* Mobile Menu */}
           <div className="flex items-center gap-3">
             {/* Credits Display */}
-            {user && (
+            {activeUser && (
               <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-muted border border-border">
                 <Gem className="h-3 w-3 text-amber-500" />
                 <span className="text-xs font-medium">
-                  <CreditsDisplay />
+                  <CreditsDisplay enabled={!!activeUser.id} />
                 </span>
               </div>
             )}
@@ -355,7 +371,7 @@ export function LandingHeader({ user }: { user?: User | null }) {
 
                 {/* Auth Section */}
                 <div className="border-t pt-4 mt-4">
-                  {user ? (
+                  {activeUser ? (
                     <div className="flex flex-col gap-2">
                       <LocaleLink
                         href="/my-creations"
@@ -383,7 +399,11 @@ export function LandingHeader({ user }: { user?: User | null }) {
                       </button>
                     </div>
                   ) : (
-                    <Button variant="outline" onClick={signInModal.onOpen}>
+                    <Button
+                      variant="outline"
+                      disabled={isAuthPending}
+                      onClick={signInModal.onOpen}
+                    >
                       {t('Common.login')}
                     </Button>
                   )}
@@ -398,7 +418,7 @@ export function LandingHeader({ user }: { user?: User | null }) {
 }
 
 // Separate component to avoid hydration issues with credits
-function CreditsDisplay() {
-  const { balance } = useCredits();
+function CreditsDisplay({ enabled }: { enabled: boolean }) {
+  const { balance } = useCredits({ enabled });
   return <span>{balance?.availableCredits ?? 0}</span>;
 }

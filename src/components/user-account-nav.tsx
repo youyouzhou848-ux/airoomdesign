@@ -14,6 +14,7 @@ import {
 
 import { UserAvatar } from "@/components/user-avatar";
 import { LocaleLink } from "@/i18n/navigation";
+import { useCreditsStore } from "@/stores/credits-store";
 
 export function UserAccountNav({
   user,
@@ -57,6 +58,7 @@ export function UserAccountNav({
         <DropdownMenuItem
           className="cursor-pointer"
           onSelect={async () => {
+            useCreditsStore.getState().reset();
             await authClient.signOut();
             router.push(`/${locale}`);
             router.refresh();

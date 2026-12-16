@@ -78,8 +78,8 @@ export const config = {
   // - _next (Next.js internals)
   // - static files (images, fonts, etc.)
   matcher: [
-    // Match all pathnames except those starting with api, _next, or having a file extension
-    "/((?!api|_next|.*\\..*).*)",
+    // Match all pathnames except those starting with api, _next, _vercel, or having a file extension
+    "/((?!api|_next|_vercel|.*\\..*).*)",
     // Match root pathname
     "/",
   ],

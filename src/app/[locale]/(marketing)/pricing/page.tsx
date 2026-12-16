@@ -1,6 +1,6 @@
 import { STARTER_OFFER } from "@/config/room-billing";
 import type { Metadata } from "next";
-import { getCurrentUser } from "@/lib/auth";
+import { setRequestLocale } from "next-intl/server";
 import { RoomPricingClient } from "@/components/room/room-pricing-client";
 
 export const metadata: Metadata = {
@@ -10,7 +10,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.airoomdesign.pro/pricing" },
 };
 
-export default async function PricingPage() {
-  const user = await getCurrentUser();
-  return <RoomPricingClient isLoggedIn={!!user} />;
+export default async function PricingPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  return <RoomPricingClient />;
 }

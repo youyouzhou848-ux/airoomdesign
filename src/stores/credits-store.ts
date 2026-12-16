@@ -97,6 +97,10 @@ export const useCreditsStore = create<CreditsState>()(
 
           try {
             const response = await fetch("/api/v1/credit/balance");
+            if (response.status === 401) {
+              get().reset();
+              return;
+            }
             if (!response.ok) {
               throw new Error("Failed to fetch balance");
             }
@@ -143,16 +147,17 @@ export const useCreditsStore = create<CreditsState>()(
 // React Hooks
 // ============================================
 
-/** 获取积分余额（自动获取） */
-export function useCredits() {
-  const { balance, isLoading, error, fetchBalance, optimisticFreeze, optimisticRelease, invalidate } = useCreditsStore();
+/** 获取积分余额（默认关闭，仅在已登录 enabled=true 时请求） */
+export function useCredits(options?: { enabled?: boolean }) {
+  const enabled = options?.enabled ?? false;
+  const { balance, isLoading, error, fetchBalance, optimisticFreeze, optimisticRelease, invalidate, reset } = useCreditsStore();
 
-  // 自动获取
   useEffect(() => {
+    if (!enabled) return;
     fetchBalance();
-  }, [fetchBalance]);
+  }, [enabled, fetchBalance]);
 
-  return { balance, isLoading, error, refetch: fetchBalance, optimisticFreeze, optimisticRelease, invalidate };
+  return { balance, isLoading, error, refetch: fetchBalance, optimisticFreeze, optimisticRelease, invalidate, reset };
 }
 
 /** 获取可用积分数量 */

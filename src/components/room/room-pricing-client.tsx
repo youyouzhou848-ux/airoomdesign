@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ROOM_PACKS, ROOM_PACK_DAYS, RENDER_COST, TRIAL_TERMS, roomOffer } from "@/config/room-billing";
 import { Check, Sparkles, ShieldCheck, Loader2 } from "lucide-react";
+import { authClient } from "@/lib/auth/client";
 
 const CREDIT_PACKS = [
   { key: "starter-pack", tagline: "For remodeling a room or backyard" },
@@ -10,16 +11,38 @@ const CREDIT_PACKS = [
   { key: "pro-pack", tagline: "For brokerages, stagers and landscapers" },
 ] as const;
 
-export function RoomPricingClient({ isLoggedIn }: { isLoggedIn: boolean }) {
+export function RoomPricingClient({ isLoggedIn: initialLoggedIn }: { isLoggedIn?: boolean } = {}) {
   const [loadingKey, setLoadingKey] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
+  const { data: session, isPending: isSessionPending } = authClient.useSession();
 
-  function handleCheckout(key: keyof typeof ROOM_PACKS) {
-    if (loadingKey) return;
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isLoggedIn = initialLoggedIn ?? (mounted && !!session?.user);
+  const isConfirmedLoggedOut =
+    initialLoggedIn === false || (mounted && !isSessionPending && !session?.user);
+  const isAuthPending = initialLoggedIn === undefined && mounted && isSessionPending;
+
+  async function handleCheckout(key: keyof typeof ROOM_PACKS) {
+    if (loadingKey || isAuthPending) return;
     setLoadingKey(key);
-    // This GET creates a session and redirects to Waffo. Never prefetch it.
-    window.location.assign(isLoggedIn
-      ? `/api/v1/checkout/waffo?product=${encodeURIComponent(key)}`
-      : "/login?from=/pricing");
+    try {
+      let authenticated = isLoggedIn;
+      if (!authenticated && initialLoggedIn === undefined && (!mounted || isSessionPending)) {
+        const freshSession = await authClient.getSession();
+        authenticated = !!freshSession?.data?.user;
+      }
+      // This GET creates a session and redirects to Waffo. Never prefetch it.
+      window.location.assign(
+        authenticated
+          ? `/api/v1/checkout/waffo?product=${encodeURIComponent(key)}`
+          : "/login?from=/pricing"
+      );
+    } catch {
+      setLoadingKey(null);
+    }
   }
 
   return (
@@ -89,7 +112,7 @@ export function RoomPricingClient({ isLoggedIn }: { isLoggedIn: boolean }) {
 
               <button
                 type="button"
-                disabled={loadingKey !== null}
+                disabled={loadingKey !== null || isAuthPending}
                 onClick={() => handleCheckout(key)}
                 className={`mt-8 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition-all disabled:opacity-60 ${
                   popular
@@ -102,10 +125,10 @@ export function RoomPricingClient({ isLoggedIn }: { isLoggedIn: boolean }) {
                     <Loader2 className="h-4 w-4 animate-spin" />
                     Opening Secure Checkout...
                   </>
-                ) : isLoggedIn ? (
-                  `Buy ${pack.name}`
-                ) : (
+                ) : isConfirmedLoggedOut ? (
                   `Sign in to Buy ${pack.name}`
+                ) : (
+                  `Buy ${pack.name}`
                 )}
               </button>
             </div>

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { setRequestLocale } from "next-intl/server";
 
 import { cn } from "@/components/ui";
 import { buttonVariants } from "@/components/ui/button";
@@ -23,6 +24,7 @@ export default async function LoginPage({
   }>;
 }) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const dict = await getDictionary(locale);
   return (
     <div className="container flex h-screen w-screen flex-col items-center justify-center">

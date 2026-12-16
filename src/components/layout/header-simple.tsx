@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 import { authClient, type User } from "@/lib/auth/client";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/components/ui";
-import { useCredits } from "@/stores/credits-store";
+import { useCredits, useCreditsStore } from "@/stores/credits-store";
 import { UserAvatar } from "@/components/user-avatar";
 import { useSigninModal } from "@/hooks/use-signin-modal";
 import { NanoVideoLogo } from "@/components/nanovideo-logo";
@@ -35,7 +35,7 @@ export function HeaderSimple({
   mobileMenuOpen = false,
   onMobileMenuToggle,
 }: HeaderSimpleProps) {
-  const { balance } = useCredits();
+  const { balance } = useCredits({ enabled: !!user });
   const signInModal = useSigninModal();
   const router = useLocaleRouter();
   const pathname = useLocalePathname();
@@ -142,6 +142,7 @@ export function HeaderSimple({
                 <DropdownMenuItem
                   className="cursor-pointer text-destructive"
                   onSelect={async () => {
+                    useCreditsStore.getState().reset();
                     await authClient.signOut();
                     router.push(`/${lang}`);
                     router.refresh();

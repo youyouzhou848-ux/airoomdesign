@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { setRequestLocale } from "next-intl/server";
 
 import { cn } from "@/components/ui";
 import { buttonVariants } from "@/components/ui/button";
@@ -21,6 +22,7 @@ export default async function RegisterPage({
   }>;
 }) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const dict = await getDictionary(locale);
 
   return (

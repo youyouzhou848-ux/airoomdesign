@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { SignInModalContent } from "@/components/sign-in-modal";
 import { useSigninModal } from "@/hooks/use-signin-modal";
 import { useMounted } from "@/hooks/use-mounted";
@@ -37,7 +38,9 @@ export const ModalProvider = ({
             <DialogTitle className="sr-only">
               Sign In
             </DialogTitle>
-            <SignInModalContent lang={locale} dict={dict as Record<string, string>} />
+            <Suspense fallback={null}>
+              <SignInModalContent lang={locale} dict={dict as Record<string, string>} />
+            </Suspense>
           </DialogContent>
         </Dialog>
       )}

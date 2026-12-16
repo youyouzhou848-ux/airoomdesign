@@ -3,14 +3,34 @@
  * Call this endpoint to check for completed videos and update the database
  */
 
-import { NextResponse } from "next/server";
+import { timingSafeEqual } from "crypto";
+import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/db";
 import { videos, VideoStatus } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
 import { getProvider } from "@/ai";
+import { isAdmin } from "@/lib/auth/admin";
 
-export async function GET() {
+function isValidCronRequest(request: NextRequest): boolean {
+  const cronSecret = process.env.CRON_SECRET;
+  if (!cronSecret) return false;
+  const authHeader = request.headers.get("authorization");
+  if (!authHeader) return false;
+  const expected = `Bearer ${cronSecret}`;
+  const actualBuf = Buffer.from(authHeader);
+  const expectedBuf = Buffer.from(expected);
+  if (actualBuf.length !== expectedBuf.length) return false;
+  return timingSafeEqual(actualBuf, expectedBuf);
+}
+
+export async function GET(request: NextRequest) {
   try {
+    const isCronAuthorized = isValidCronRequest(request);
+    const adminAuthorized = isCronAuthorized ? false : await isAdmin();
+
+    if (!isCronAuthorized && !adminAuthorized) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     // Get all videos in GENERATING status
     const pendingVideos = await db
       .select()

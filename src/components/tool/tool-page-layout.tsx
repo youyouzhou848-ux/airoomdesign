@@ -119,13 +119,19 @@ export function ToolPageLayout({
 }: ToolPageLayoutProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { balance } = useCredits();
+  const [mounted, setMounted] = useState(false);
+  const { data: session, isPending: isSessionPending } = authClient.useSession();
+  const user = mounted ? (session?.user ?? null) : null;
+  const { balance } = useCredits({ enabled: !!user?.id });
   const videoIdFromQuery = searchParams.get("id");
   const NOTIFICATION_ASKED_KEY = "videofly_notification_asked";
   const tNotify = useTranslations("Notifications");
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   // 状态
-  const [user, setUser] = useState<any>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [currentVideos, setCurrentVideos] = useState<Video[]>([]);
   const [generatingIds, setGeneratingIds] = useState<string[]>([]);
@@ -184,12 +190,7 @@ export function ToolPageLayout({
     ),
   });
 
-  // 检查登录状态
-  useEffect(() => {
-    authClient.getSession().then((session) => {
-      setUser(session?.data?.user ?? null);
-    });
-  }, []);
+  // Session is resolved via mount-guarded authClient.useSession() above.
 
   useEffect(() => {
     if (!user?.id) return;
@@ -214,6 +215,11 @@ export function ToolPageLayout({
 
   // 处理生成提交
   const handleSubmit = useCallback(async (data: any) => {
+    // Wait for session hydration so signed-in users are never bounced to /login
+    if (!mounted || isSessionPending) {
+      return;
+    }
+
     // 检查登录
     if (!user) {
       router.push(`/${locale}/login`);
@@ -305,7 +311,7 @@ export function ToolPageLayout({
       });
     }
     setIsSubmitting(false);
-  }, [user, locale, router, balance, config, startPolling, addGeneratingId]);
+  }, [mounted, isSessionPending, user, locale, router, balance, config, startPolling, addGeneratingId]);
 
   // 处理重新生成
   const handleRegenerate = useCallback(() => {

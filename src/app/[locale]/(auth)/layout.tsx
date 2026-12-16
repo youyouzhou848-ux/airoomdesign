@@ -1,7 +1,14 @@
+import { setRequestLocale } from "next-intl/server";
+
 interface AuthLayoutProps {
   children: React.ReactNode;
+  params: Promise<{
+    locale: string;
+  }>;
 }
 
-export default function AuthLayout({ children }: AuthLayoutProps) {
+export default async function AuthLayout({ children, params }: AuthLayoutProps) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return <div className="min-h-screen">{children}</div>;
 }

@@ -1,5 +1,6 @@
 import { RENDER_COST, TRIAL_TERMS, PACK_SUMMARY } from "@/config/room-billing";
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { ChevronDown, ChevronRight } from "lucide-react";
 import { LocaleLink } from "@/i18n/navigation";
 
@@ -80,7 +81,13 @@ const FAQ_CATEGORIES = [
   },
 ];
 
-export default function FAQPage() {
+export default async function FAQPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
