@@ -37,6 +37,9 @@ export const metadata = {
     apple: "/icon.svg",
   },
   metadataBase: new URL(siteConfig.url),
+  other: {
+    "websitelaunches-verification": "d92fee3ff22dbc613fc7cda7009da6bd",
+  },
 };
 
 export default function RootLayout({
