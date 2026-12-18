@@ -42,14 +42,14 @@ import {
   headerOutdoor,
   headerRealEstate,
 } from "@/config/navigation";
-import { ROOM_PACKS, roomOffer } from "@/config/room-billing";
+import { PRO_OFFER } from "@/config/room-billing";
 import { NanoVideoLogo } from "@/components/nanovideo-logo";
 import type { User } from "@/lib/auth/client";
 import { useSigninModal } from "@/hooks/use-signin-modal";
 import { authClient } from "@/lib/auth/client";
 import { toast } from "sonner";
 
-const PRO_PER_RENDER = roomOffer(ROOM_PACKS["pro-pack"]).perRender;
+const PRO_PER_RENDER = PRO_OFFER.perRender;
 
 export function LandingHeader({ user }: { user?: User | null }) {
   const signInModal = useSigninModal();
@@ -61,6 +61,12 @@ export function LandingHeader({ user }: { user?: User | null }) {
   const [, startTransition] = useTransition();
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
   const {
     data: session,
     isPending: isSessionPending,
@@ -109,10 +115,23 @@ export function LandingHeader({ user }: { user?: User | null }) {
   };
 
   const handleSignOut = async () => {
-    useCreditsStore.getState().reset();
-    await authClient.signOut();
-    router.push("/");
-    router.refresh();
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      const result = await authClient.signOut();
+      if (result && typeof result === "object" && "error" in result && result.error) {
+        toast.error("Failed to sign out. Please try again.");
+        return;
+      }
+      useCreditsStore.getState().reset();
+      setMobileMenuOpen(false);
+      router.push("/");
+      router.refresh();
+    } catch {
+      toast.error("Failed to sign out. Please try again.");
+    } finally {
+      setSigningOut(false);
+    }
   };
 
   useEffect(() => {
@@ -338,6 +357,7 @@ export function LandingHeader({ user }: { user?: User | null }) {
                 <DropdownMenuTrigger asChild>
                   <button
                     type="button"
+                    aria-label="Open account menu"
                     className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-muted text-xs font-bold text-foreground transition-colors hover:border-primary/40"
                   >
                     {activeUser.name?.[0]?.toUpperCase() ||
@@ -363,6 +383,7 @@ export function LandingHeader({ user }: { user?: User | null }) {
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
+                    disabled={signingOut}
                     className="cursor-pointer text-destructive focus:text-destructive"
                     onClick={handleSignOut}
                   >
@@ -408,7 +429,7 @@ export function LandingHeader({ user }: { user?: User | null }) {
               </div>
             )}
 
-            <Sheet>
+            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon" aria-label="Open menu">
                   <Menu className="h-5 w-5" />
@@ -542,8 +563,9 @@ export function LandingHeader({ user }: { user?: User | null }) {
                       </LocaleLink>
                       <button
                         type="button"
+                        disabled={signingOut}
                         onClick={handleSignOut}
-                        className="rounded-lg p-2 text-left text-sm text-destructive hover:bg-destructive/10"
+                        className="rounded-lg p-2 text-left text-sm text-destructive hover:bg-destructive/10 disabled:opacity-60"
                       >
                         {t("Common.logout")}
                       </button>

@@ -3,11 +3,13 @@
 import {
   RENDER_COST,
   ROOM_RENDER_CREDITS,
+  ROOM_TRIAL,
+  TRIAL_RENDERS,
   TRIAL_TERMS,
   STARTER_OFFER,
   ROOM_PACK_DAYS,
 } from "@/config/room-billing";
-import { useState, useRef, useMemo } from "react";
+import { useState, useRef, useMemo, useEffect, useId } from "react";
 import Link from "next/link";
 import {
   Upload,
@@ -30,12 +32,22 @@ import {
   type DesignMode,
 } from "@/config/room-presets";
 import { trackFunnelEvent } from "@/lib/analytics/funnel";
+import { useCreditsStore } from "@/stores/credits-store";
 
 interface StudioProps {
   initialMode?: DesignMode;
   initialSpaceType?: string;
   initialCustomPrompt?: string;
   previewSubject?: string;
+}
+
+interface GeneratedResultSnapshot {
+  url: string;
+  sourceUrl: string;
+  mode: DesignMode;
+  spaceType: string;
+  styleId: string;
+  styleName: string;
 }
 
 const MODE_ICONS: Record<DesignMode, React.ComponentType<{ className?: string }>> = {
@@ -70,12 +82,24 @@ async function resizeImageToDataUrl(file: File, maxDim = 1024): Promise<string> 
   });
 }
 
+function refreshCurrentUserCredits(): void {
+  const store = useCreditsStore.getState();
+  const uid = store.userId;
+  store.invalidate();
+  if (uid) {
+    void store.fetchBalance(uid, true);
+  }
+}
+
 export function RoomDesignerStudio({
   initialMode = "room",
   initialSpaceType,
   initialCustomPrompt = "",
   previewSubject,
 }: StudioProps) {
+  const spaceTypeSelectId = useId();
+  const fidelitySelectId = useId();
+
   const [mode, setMode] = useState<DesignMode>(initialMode);
   const currentModeConfig = useMemo(
     () => DESIGN_MODES.find((m) => m.id === mode) ?? DESIGN_MODES[0],
@@ -88,10 +112,16 @@ export function RoomDesignerStudio({
     [mode]
   );
 
+  const spaceTypeOptions = useMemo(() => {
+    const base = currentModeConfig.spaceTypes;
+    if (initialSpaceType && !base.includes(initialSpaceType) && mode === initialMode) {
+      return [initialSpaceType, ...base];
+    }
+    return base;
+  }, [currentModeConfig.spaceTypes, initialMode, initialSpaceType, mode]);
+
   const [spaceType, setSpaceType] = useState(
-    initialSpaceType && currentModeConfig.spaceTypes.includes(initialSpaceType)
-      ? initialSpaceType
-      : initialSpaceType || currentModeConfig.spaceTypes[0]
+    initialSpaceType || currentModeConfig.spaceTypes[0]
   );
   const [styleId, setStyleId] = useState(
     DESIGN_STYLES.find((s) => s.modes.includes(initialMode))?.id ?? "modern-minimalist"
@@ -106,36 +136,70 @@ export function RoomDesignerStudio({
         )
       : undefined) ??
     SAMPLE_PHOTOS.find((p) => p.mode === initialMode) ??
+    (initialMode === "exterior"
+      ? SAMPLE_PHOTOS.find((p) => p.mode === "landscape")
+      : undefined) ??
     SAMPLE_PHOTOS[0];
+
   const [sourceImage, setSourceImage] = useState<string>(defaultSample.url);
   const [isCustomUpload, setIsCustomUpload] = useState(false);
-  const [resultImage, setResultImage] = useState<string | null>(null);
+  const [result, setResult] = useState<GeneratedResultSnapshot | null>(null);
   const [sliderPos, setSliderPos] = useState(50);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<React.ReactNode>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const requestSeqRef = useRef(0);
+
+  // Bounded credit balance sync when returning from Waffo payment (?payment=success).
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("payment") !== "success") return;
+
+    let attempts = 0;
+    const triggerRefresh = () => {
+      attempts += 1;
+      refreshCurrentUserCredits();
+    };
+    triggerRefresh();
+    const timer = window.setInterval(() => {
+      if (attempts >= 3) {
+        window.clearInterval(timer);
+        return;
+      }
+      triggerRefresh();
+    }, 2500);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const isSamplePhoto = (url: string) =>
     SAMPLE_PHOTOS.some((p) => p.url === url);
 
   const handleModeChange = (nextMode: DesignMode) => {
+    if (loading) return;
     setMode(nextMode);
     const cfg = DESIGN_MODES.find((m) => m.id === nextMode) ?? DESIGN_MODES[0];
     setSpaceType(cfg.spaceTypes[0]);
     const firstStyle = DESIGN_STYLES.find((s) => s.modes.includes(nextMode));
     if (firstStyle) setStyleId(firstStyle.id);
-    const sample = SAMPLE_PHOTOS.find((p) => p.mode === nextMode);
+    const sample =
+      SAMPLE_PHOTOS.find((p) => p.mode === nextMode) ??
+      (nextMode === "exterior"
+        ? SAMPLE_PHOTOS.find((p) => p.mode === "landscape")
+        : undefined);
     if (sample && isSamplePhoto(sourceImage)) {
       setSourceImage(sample.url);
       setIsCustomUpload(false);
     }
-    setResultImage(null);
+    setResult(null);
     setErrorMsg(null);
-    trackFunnelEvent("mode_select", { mode: nextMode });
+    trackFunnelEvent("mode_select", { mode: nextMode, source: "tab" });
   };
 
   const handleSampleSelect = (sample: (typeof SAMPLE_PHOTOS)[number]) => {
-    if (sample.mode !== mode) {
+    if (loading) return;
+    const modeChanged = sample.mode !== mode;
+    if (modeChanged) {
       setMode(sample.mode);
     }
     setSpaceType(sample.spaceType);
@@ -146,16 +210,18 @@ export function RoomDesignerStudio({
     }
     setSourceImage(sample.url);
     setIsCustomUpload(false);
-    setResultImage(null);
+    setResult(null);
     setErrorMsg(null);
     trackFunnelEvent("sample_select", {
       mode: sample.mode,
       sample_id: sample.id,
       space_type: sample.spaceType,
+      mode_auto_switched: modeChanged,
     });
   };
 
   const openFilePicker = () => {
+    if (loading) return;
     trackFunnelEvent("upload_click", { mode, space_type: spaceType });
     fileInputRef.current?.click();
   };
@@ -168,8 +234,8 @@ export function RoomDesignerStudio({
       const dataUrl = await resizeImageToDataUrl(file);
       setSourceImage(dataUrl);
       setIsCustomUpload(true);
-      setResultImage(null);
-      trackFunnelEvent("upload_success", {
+      setResult(null);
+      trackFunnelEvent("image_prepared", {
         mode,
         space_type: spaceType,
         file_kb: Math.round(file.size / 1024),
@@ -180,57 +246,80 @@ export function RoomDesignerStudio({
   };
 
   const handleStyleSelect = (nextStyleId: string) => {
+    if (loading) return;
     setStyleId(nextStyleId);
     trackFunnelEvent("style_select", { mode, style_id: nextStyleId });
   };
 
   const handleToggleStrictLock = () => {
+    if (loading) return;
     setCreativity((prev) => (prev === "faithful" ? "balanced" : "faithful"));
   };
 
   const handleGenerate = async () => {
+    if (loading) return;
+    const currentSeq = ++requestSeqRef.current;
+    const snapMode = mode;
+    const snapSpaceType = spaceType;
+    const snapStyleId = styleId;
+    const snapStyleName =
+      DESIGN_STYLES.find((s) => s.id === snapStyleId)?.name ?? "Modern Minimalist";
+    const snapCreativity = creativity;
+    const snapPrompt = customPrompt;
+    const snapSource = sourceImage;
+    const snapCustomUpload = isCustomUpload;
+
     setLoading(true);
     setErrorMsg(null);
-    trackFunnelEvent("generate_click", {
-      mode,
-      space_type: spaceType,
-      style_id: styleId,
-      creativity,
-      custom_upload: isCustomUpload,
-    });
 
     try {
+      trackFunnelEvent("generate_click", {
+        mode: snapMode,
+        space_type: snapSpaceType,
+        style_id: snapStyleId,
+        creativity: snapCreativity,
+        custom_upload: snapCustomUpload,
+      });
+
       const res = await fetch("/api/v1/room/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          mode,
-          spaceType,
-          styleId,
-          creativity,
-          customPrompt,
-          imageDataUrl: sourceImage,
+          mode: snapMode,
+          spaceType: snapSpaceType,
+          styleId: snapStyleId,
+          creativity: snapCreativity,
+          customPrompt: snapPrompt,
+          imageDataUrl: snapSource,
         }),
       });
       const data = await res.json();
+
+      if (requestSeqRef.current !== currentSeq) return;
+
       if (!res.ok || !data.resultImageUrl) {
         if (data.code === "UNAUTHORIZED") {
           trackFunnelEvent("generate_auth_gate", {
-            mode,
-            style_id: styleId,
-            custom_upload: isCustomUpload,
+            mode: snapMode,
+            style_id: snapStyleId,
+            custom_upload: snapCustomUpload,
           });
           const from = encodeURIComponent(window.location.pathname);
           setErrorMsg(
             <Link className="font-semibold underline underline-offset-2" href={`/login?from=${from}`}>
-              Sign in (free 10 trial credits included) to generate your design →
+              Sign in to generate your design
+              {ROOM_TRIAL.enabled
+                ? ` (${TRIAL_RENDERS} free trial render granted on your first request)`
+                : ""}{" "}
+              →
             </Link>
           );
         } else if (data.code === "INSUFFICIENT_CREDITS") {
+          refreshCurrentUserCredits();
           trackFunnelEvent("generate_credits_gate", {
-            mode,
-            style_id: styleId,
-            custom_upload: isCustomUpload,
+            mode: snapMode,
+            style_id: snapStyleId,
+            custom_upload: snapCustomUpload,
           });
           setErrorMsg(
             <>
@@ -242,39 +331,52 @@ export function RoomDesignerStudio({
           );
         } else {
           trackFunnelEvent("generate_error", {
-            mode,
+            mode: snapMode,
             status: res.status,
           });
           setErrorMsg(data.error || "Redesign failed. Please try again.");
         }
       } else {
+        refreshCurrentUserCredits();
         trackFunnelEvent("generate_success", {
-          mode,
-          space_type: spaceType,
-          style_id: styleId,
-          custom_upload: isCustomUpload,
+          mode: snapMode,
+          space_type: snapSpaceType,
+          style_id: snapStyleId,
+          custom_upload: snapCustomUpload,
         });
-        setResultImage(data.resultImageUrl);
+        setResult({
+          url: data.resultImageUrl,
+          sourceUrl: snapSource,
+          mode: snapMode,
+          spaceType: snapSpaceType,
+          styleId: snapStyleId,
+          styleName: snapStyleName,
+        });
         setSliderPos(50);
       }
     } catch {
-      trackFunnelEvent("generate_error", { mode, reason: "network" });
+      if (requestSeqRef.current !== currentSeq) return;
+      trackFunnelEvent("generate_error", { mode: snapMode, reason: "network" });
       setErrorMsg("Network error while contacting AI design engine.");
     } finally {
-      setLoading(false);
+      if (requestSeqRef.current === currentSeq) {
+        setLoading(false);
+      }
     }
   };
 
   const handleDownload = () => {
-    if (!resultImage) return;
+    if (!result) return;
     trackFunnelEvent("download_click", {
-      mode,
-      space_type: spaceType,
-      style_id: styleId,
+      mode: result.mode,
+      space_type: result.spaceType,
+      style_id: result.styleId,
     });
     const a = document.createElement("a");
-    a.href = resultImage;
-    a.download = `airoomdesign-${mode}-${styleId}.png`;
+    a.href = result.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.download = `airoomdesign-${result.mode}-${result.styleId}`;
     a.click();
   };
 
@@ -283,9 +385,9 @@ export function RoomDesignerStudio({
 
   return (
     <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-border bg-card shadow-[0_18px_52px_-20px_rgba(18,15,16,0.14)] dark:shadow-none">
-      {/* Raphael-style Top Tab Bar with Underline Indicator & Quick Strict Lock Toggle */}
+      {/* Raphael-style Top Tab Bar with Underline Indicator & Structure-Preserving Switch */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 pt-3 sm:px-6">
-        <div className="flex flex-wrap items-center gap-1 sm:gap-2">
+        <div role="tablist" aria-label="Design mode" className="flex flex-wrap items-center gap-1 sm:gap-2">
           {DESIGN_MODES.map((m) => {
             const Icon = MODE_ICONS[m.id];
             const active = m.id === mode;
@@ -293,8 +395,11 @@ export function RoomDesignerStudio({
               <button
                 key={m.id}
                 type="button"
+                role="tab"
+                aria-selected={active}
+                disabled={loading}
                 onClick={() => handleModeChange(m.id)}
-                className={`relative inline-flex items-center gap-2 px-3 pb-3 pt-1.5 text-sm font-semibold transition-colors ${
+                className={`relative inline-flex items-center gap-2 px-3 pb-3 pt-1.5 text-sm font-semibold transition-colors disabled:opacity-60 ${
                   active
                     ? "text-primary"
                     : "text-muted-foreground hover:text-foreground"
@@ -315,17 +420,18 @@ export function RoomDesignerStudio({
           })}
         </div>
 
-        {/* Right Quick Toggle: Strict Wall Lock (mirrors Raphael's AI Enhance switch) */}
+        {/* Right Quick Toggle: Structure-Preserving Mode */}
         <button
           type="button"
           role="switch"
           aria-checked={creativity === "faithful"}
+          disabled={loading}
           onClick={handleToggleStrictLock}
-          className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted"
-          title="Strictly preserve every wall, window, door and camera angle"
+          className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted disabled:opacity-60"
+          title="Structure-preserving mode — designed to retain walls, windows and camera perspective"
         >
           <Lock className="h-3.5 w-3.5 text-primary" />
-          <span>Strict Wall Lock</span>
+          <span>Preserve Structure</span>
           <span
             className={`inline-flex h-4 w-7 items-center rounded-full p-0.5 transition-colors ${
               creativity === "faithful" ? "bg-primary" : "bg-border"
@@ -357,8 +463,9 @@ export function RoomDesignerStudio({
               <div className="flex gap-2.5">
                 <button
                   type="button"
+                  disabled={loading}
                   onClick={openFilePicker}
-                  className="group flex h-20 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-border bg-muted/40 p-2 text-center transition-all hover:border-primary hover:bg-primary/5"
+                  className="group flex h-20 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-border bg-muted/40 p-2 text-center transition-all hover:border-primary hover:bg-primary/5 disabled:opacity-60"
                 >
                   <ImagePlus className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-primary" />
                   <span className="text-[11px] font-semibold leading-tight text-foreground">
@@ -367,9 +474,11 @@ export function RoomDesignerStudio({
                   <span className="text-[10px] text-muted-foreground">JPG / PNG</span>
                 </button>
 
-                <div className="flex flex-1 flex-col justify-between">
+                <div className="flex min-w-0 flex-1 flex-col justify-between">
                   <textarea
                     rows={2}
+                    aria-label="Optional custom design request"
+                    disabled={loading}
                     value={customPrompt}
                     onChange={(e) => setCustomPrompt(e.target.value)}
                     placeholder={
@@ -379,7 +488,7 @@ export function RoomDesignerStudio({
                           ? "Optional: warm oak sofa, linen rug, bright editorial MLS lighting..."
                           : "Optional: warm oak floors, sage accent wall, brass pendant lighting..."
                     }
-                    className="h-20 w-full resize-none rounded-2xl border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+                    className="h-20 w-full resize-none rounded-2xl border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 disabled:opacity-60"
                   />
                 </div>
               </div>
@@ -394,8 +503,10 @@ export function RoomDesignerStudio({
                     <button
                       key={s.id}
                       type="button"
+                      disabled={loading}
+                      aria-pressed={sourceImage === s.url}
                       onClick={() => handleSampleSelect(s)}
-                      className={`group overflow-hidden rounded-lg border text-left transition-all ${
+                      className={`group overflow-hidden rounded-lg border text-left transition-all disabled:opacity-60 ${
                         sourceImage === s.url
                           ? "border-primary ring-2 ring-primary/25"
                           : "border-border opacity-85 hover:opacity-100"
@@ -416,18 +527,23 @@ export function RoomDesignerStudio({
               </div>
             </div>
 
-            {/* Compact Pill Parameter Row (Space Type + Structure Lock) */}
+            {/* Compact Parameter Row (Space Type + Structure Fidelity) */}
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label className="mb-1 block text-[11px] font-semibold text-muted-foreground">
+                <label
+                  htmlFor={spaceTypeSelectId}
+                  className="mb-1 block text-[11px] font-semibold text-muted-foreground"
+                >
                   Space Type
                 </label>
                 <select
+                  id={spaceTypeSelectId}
+                  disabled={loading}
                   value={spaceType}
                   onChange={(e) => setSpaceType(e.target.value)}
-                  className="w-full rounded-xl border border-border bg-muted/35 px-3 py-2 text-xs font-semibold text-foreground focus:border-primary focus:outline-none"
+                  className="w-full rounded-xl border border-border bg-muted/35 px-3 py-2 text-xs font-semibold text-foreground focus:border-primary focus:outline-none disabled:opacity-60"
                 >
-                  {currentModeConfig.spaceTypes.map((st) => (
+                  {spaceTypeOptions.map((st) => (
                     <option key={st} value={st}>
                       {st}
                     </option>
@@ -435,17 +551,22 @@ export function RoomDesignerStudio({
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-[11px] font-semibold text-muted-foreground">
+                <label
+                  htmlFor={fidelitySelectId}
+                  className="mb-1 block text-[11px] font-semibold text-muted-foreground"
+                >
                   Structure Fidelity
                 </label>
                 <select
+                  id={fidelitySelectId}
+                  disabled={loading}
                   value={creativity}
                   onChange={(e) =>
                     setCreativity(e.target.value as "faithful" | "balanced" | "bold")
                   }
-                  className="w-full rounded-xl border border-border bg-muted/35 px-3 py-2 text-xs font-semibold text-foreground focus:border-primary focus:outline-none"
+                  className="w-full rounded-xl border border-border bg-muted/35 px-3 py-2 text-xs font-semibold text-foreground focus:border-primary focus:outline-none disabled:opacity-60"
                 >
-                  <option value="faithful">Strict (Keep All Walls)</option>
+                  <option value="faithful">Structure-Preserving (Strict)</option>
                   <option value="balanced">Balanced (Recommended)</option>
                   <option value="bold">Bold Remodel</option>
                 </select>
@@ -455,9 +576,9 @@ export function RoomDesignerStudio({
             {/* Curated Style Selector */}
             <div>
               <div className="mb-1.5 flex items-center justify-between">
-                <label className="text-[11px] font-semibold text-muted-foreground">
+                <span className="text-[11px] font-semibold text-muted-foreground">
                   Design Style · <span className="text-foreground">{selectedStyleName}</span>
-                </label>
+                </span>
                 <span className="text-[10px] text-muted-foreground">
                   {filteredStyles.length} presets
                 </span>
@@ -469,8 +590,10 @@ export function RoomDesignerStudio({
                     <button
                       key={st.id}
                       type="button"
+                      disabled={loading}
+                      aria-pressed={selected}
                       onClick={() => handleStyleSelect(st.id)}
-                      className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition-all ${
+                      className={`flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition-all disabled:opacity-60 ${
                         selected
                           ? "border-primary bg-primary/8 text-foreground shadow-2xs"
                           : "border-border bg-background text-muted-foreground hover:border-foreground/25 hover:text-foreground"
@@ -494,7 +617,7 @@ export function RoomDesignerStudio({
             </div>
           </div>
 
-          {/* Primary Generate Action Bar (Raphael-style right credit badge) */}
+          {/* Primary Generate Action Bar */}
           <div className="space-y-2.5 pt-1">
             <button
               type="button"
@@ -515,18 +638,24 @@ export function RoomDesignerStudio({
                   </>
                 )}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/18 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+              <span className="inline-flex items-center gap-1 rounded-full bg-primary-foreground/15 px-2.5 py-0.5 text-[11px] font-semibold text-primary-foreground">
                 {ROOM_RENDER_CREDITS} credits
               </span>
             </button>
 
             <p className="text-center text-[11px] text-muted-foreground">
-              <strong className="text-foreground">1st render free</strong> on sign-up ({RENDER_COST}) ·{" "}
+              <strong className="text-foreground">{RENDER_COST}.</strong>{" "}
+              {ROOM_TRIAL.enabled
+                ? `${TRIAL_RENDERS} free trial render on your first generation · `
+                : ""}
               {ROOM_PACK_DAYS}-day one-time packs.
             </p>
 
             {errorMsg && (
-              <div className="rounded-xl border border-amber-500/40 bg-amber-50 p-3 text-xs leading-relaxed text-amber-950 dark:bg-amber-950/40 dark:text-amber-200">
+              <div
+                role="alert"
+                className="rounded-xl border border-amber-500/40 bg-amber-50 p-3 text-xs leading-relaxed text-amber-950 dark:bg-amber-950/40 dark:text-amber-200"
+              >
                 {errorMsg}
               </div>
             )}
@@ -537,35 +666,30 @@ export function RoomDesignerStudio({
         <div className="flex flex-col justify-between lg:col-span-7">
           <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-muted">
             <img
-              src={resultImage || sourceImage}
+              src={result ? result.url : sourceImage}
               alt={
-                resultImage
-                  ? `${subject} after AI redesign preview — ${spaceType}`
+                result
+                  ? `${subject} after AI redesign preview — ${result.spaceType}`
                   : `${subject} before and after preview — ${spaceType}`
               }
               title={
-                resultImage
-                  ? `${subject} after AI redesign preview — ${spaceType}`
+                result
+                  ? `${subject} after AI redesign preview — ${result.spaceType}`
                   : `${subject} before and after preview — ${spaceType}`
               }
               className="h-full w-full object-cover"
             />
 
-            {/* Before/After Split Overlay when result exists */}
-            {resultImage && (
+            {/* Pixel-aligned Before/After Split Overlay using clipPath */}
+            {result && (
               <>
-                <div
-                  className="absolute inset-0 overflow-hidden"
-                  style={{ width: `${sliderPos}%` }}
-                >
-                  <img
-                    src={sourceImage}
-                    alt={`${subject} before photo — ${spaceType}`}
-                    title={`${subject} before photo — ${spaceType}`}
-                    className="h-full w-full max-w-none object-cover"
-                    style={{ width: "100%", minWidth: "100%" }}
-                  />
-                </div>
+                <img
+                  src={result.sourceUrl}
+                  alt={`${subject} before photo — ${result.spaceType}`}
+                  title={`${subject} before photo — ${result.spaceType}`}
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                  style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+                />
                 <div
                   className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-[0_0_12px_rgba(0,0,0,0.8)]"
                   style={{ left: `${sliderPos}%` }}
@@ -581,26 +705,27 @@ export function RoomDesignerStudio({
                   value={sliderPos}
                   onChange={(e) => setSliderPos(Number(e.target.value))}
                   aria-label="Before and After comparison slider"
-                  className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
+                  className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-primary"
                 />
-                <span className="absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-xs">
+                <span className="absolute left-3 top-3 rounded-full bg-black/75 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-xs">
                   Before
                 </span>
-                <span className="absolute right-3 top-3 rounded-full bg-primary/95 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-xs">
-                  After · {selectedStyleName}
+                <span className="absolute right-3 top-3 rounded-full bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground backdrop-blur-xs">
+                  After · {result.styleName}
                 </span>
               </>
             )}
 
-            {!resultImage && (
+            {!result && (
               <>
-                <span className="absolute left-3 top-3 rounded-full bg-black/65 px-3 py-1 text-xs font-semibold text-white backdrop-blur-xs">
-                  Original · {spaceType}
+                <span className="absolute left-3 top-3 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur-xs">
+                  {isCustomUpload ? `Your Photo · ${spaceType}` : `Sample Photo · ${spaceType}`}
                 </span>
                 <button
                   type="button"
+                  disabled={loading}
                   onClick={openFilePicker}
-                  className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-neutral-900 shadow-md transition-transform hover:scale-[1.02]"
+                  className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-neutral-900 shadow-md transition-transform hover:scale-[1.02] disabled:opacity-60"
                 >
                   <Upload className="h-3.5 w-3.5" />
                   Use Your Own Photo
@@ -617,14 +742,14 @@ export function RoomDesignerStudio({
               <span className="font-bold text-primary">{STARTER_OFFER.summary}</span>
             </div>
             <div className="flex items-center gap-2">
-              {resultImage && (
+              {result && (
                 <button
                   type="button"
                   onClick={handleDownload}
                   className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary hover:bg-primary/15"
                 >
                   <Download className="h-3.5 w-3.5" />
-                  Download PNG
+                  Download Image
                 </button>
               )}
               <Link

@@ -3,6 +3,7 @@
 import { useLocale } from "next-intl";
 import { LocaleLink } from "@/i18n/navigation";
 import { NanoVideoLogo } from "@/components/nanovideo-logo";
+import { ROOM_PACK_DAYS, STARTER_OFFER } from "@/config/room-billing";
 
 export function LandingFooter() {
   const locale = useLocale();
@@ -34,7 +35,7 @@ export function LandingFooter() {
     {
       title: "Compare & Pricing",
       links: [
-        { title: "One-Time Credit Packs", href: "/pricing", badge: "$14.90+" },
+        { title: "One-Time Credit Packs", href: "/pricing", badge: `${STARTER_OFFER.price}+` },
         { title: "12+ Design Styles", href: "/room-styles" },
         { title: "RoomGPT Alternative", href: "/roomgpt-alternative" },
         { title: "Interior AI Alternative", href: "/interior-ai-alternative" },
@@ -60,7 +61,7 @@ export function LandingFooter() {
             <NanoVideoLogo variant="icon-text" href={`/${locale}`} />
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Photorealistic AI Room Design, Backyard &amp; Landscape Generator, and MLS Virtual
-              Staging from one photo. Pay once for 365-day credits with zero subscription traps.
+              Staging from one photo. Pay once for {ROOM_PACK_DAYS}-day credits with zero subscription traps.
             </p>
             <p className="mt-3 text-sm text-muted-foreground">
               Support:{" "}

@@ -1,3 +1,5 @@
+import { PRO_OFFER } from "@/config/room-billing";
+
 export interface NavItem {
   id: string;
   title: string;
@@ -60,7 +62,7 @@ export const headerOutdoor = [
 
 export const headerRealEstate = [
   { id: "staging", title: "AI Virtual Staging", subtitle: "Furnish empty listing photos in seconds", href: "/ai-virtual-staging", badge: "MLS" },
-  { id: "realtors", title: "Virtual Staging for Realtors", subtitle: "Strict window lock · from $0.35/photo", href: "/virtual-staging-for-realtors", badge: "Pro" },
+  { id: "realtors", title: "Virtual Staging for Realtors", subtitle: `Structure-preserving staging · from ${PRO_OFFER.perRender}/photo`, href: "/virtual-staging-for-realtors", badge: "Pro" },
   { id: "airbnb", title: "Airbnb Room Makeover", subtitle: "Preview upgrades before buying furniture", href: "/airbnb-room-makeover-ai" },
   { id: "declutter", title: "AI Furniture Removal", subtitle: "Clear cluttered rooms before staging", href: "/ai-furniture-removal" },
   { id: "floorplan", title: "Floor Plan to 3D AI", subtitle: "Convert 2D blueprints into 3D renders", href: "/floor-plan-to-3d" },

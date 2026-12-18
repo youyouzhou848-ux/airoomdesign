@@ -1,8 +1,10 @@
 import {
-  ROOM_PACKS,
+  PRO_OFFER,
+  ROOM_PRICE_BOUNDS,
   STARTER_OFFER,
   ROOM_PACK_DAYS,
-  roomOffer,
+  ROOM_TRIAL,
+  TRIAL_RENDERS,
 } from "@/config/room-billing";
 import Link from "next/link";
 import {
@@ -17,7 +19,7 @@ import {
 import { RoomDesignerStudio } from "@/components/room/room-designer-studio";
 import { RoomPricingClient } from "@/components/room/room-pricing-client";
 import { DESIGN_STYLES, type DesignMode } from "@/config/room-presets";
-import { FunnelPageView } from "@/lib/analytics/funnel";
+import { FunnelPageView, TrackedPromoLink } from "@/lib/analytics/funnel";
 
 interface FaqItem {
   q: string;
@@ -42,6 +44,10 @@ interface LandingProps {
 const SITE_HOME_URL = "https://www.airoomdesign.pro/";
 const SITE_ORIGIN = "https://www.airoomdesign.pro";
 
+function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
 export function DesignLandingPage({
   mode,
   initialSpaceType,
@@ -60,9 +66,9 @@ export function DesignLandingPage({
   const isHomePage = resolvedPageUrl === SITE_HOME_URL;
   const resolvedBreadcrumbLabel = breadcrumbLabel || h1;
   const resolvedPreviewSubject = previewSubject || breadcrumbLabel || h1;
-  const proPerRender = roomOffer(ROOM_PACKS["pro-pack"]).perRender;
+  const proPerRender = PRO_OFFER.perRender;
 
-  // 4-part Raphael-grade Schema.org JSON-LD: Organization + WebSite + WebApplication + FAQPage
+  // 4-part Schema.org JSON-LD: Organization + WebSite + WebApplication + FAQPage
   const orgLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -101,8 +107,9 @@ export function DesignLandingPage({
     publisher: { "@id": `${SITE_ORIGIN}/#organization` },
     offers: {
       "@type": "AggregateOffer",
-      lowPrice: ROOM_PACKS["starter-pack"].priceUsd.toFixed(2),
-      highPrice: ROOM_PACKS["pro-pack"].priceUsd.toFixed(2),
+      lowPrice: ROOM_PRICE_BOUNDS.lowPrice,
+      highPrice: ROOM_PRICE_BOUNDS.highPrice,
+      offerCount: ROOM_PRICE_BOUNDS.offerCount,
       priceCurrency: "USD",
     },
   };
@@ -141,10 +148,10 @@ export function DesignLandingPage({
   const modeStyles = DESIGN_STYLES.filter((s) => s.modes.includes(mode));
 
   const trustPills = [
-    "1 Free Render on Sign-Up",
-    "Exact Wall & Window Lock",
+    ...(ROOM_TRIAL.enabled ? [`${TRIAL_RENDERS} Free Trial Render`] : []),
+    "Structure-Preserving Mode",
     `From ${proPerRender} / Photo`,
-    "No Monthly Subscription",
+    `${ROOM_PACK_DAYS}-Day One-Time Credits`,
   ];
 
   const specializedTools = [
@@ -291,14 +298,14 @@ export function DesignLandingPage({
     {
       href: "/roomgpt-alternative",
       title: "RoomGPT Alternative",
-      desc: "Pay-once packs, Structure Lock & outdoor modes",
+      desc: "Pay-once packs, Structure-Preserving mode & outdoor studios",
       linkTitle: "RoomGPT Alternative — One-Time Credit Packs & 4-Mode AI Design Studio",
-      ctaTitle: "Try RoomGPT Alternative with one-time 365-day credit packs",
+      ctaTitle: `Try RoomGPT Alternative with one-time ${ROOM_PACK_DAYS}-day credit packs`,
     },
     {
       href: "/interior-ai-alternative",
       title: "Interior AI Alternative",
-      desc: "No monthly subscription, 365-day credits & MLS rights",
+      desc: `No monthly subscription, ${ROOM_PACK_DAYS}-day credits & MLS rights`,
       linkTitle: "Interior AI Alternative — Pay-Once AI Interior, Landscape & Staging",
       ctaTitle: "Try Interior AI Alternative with no monthly subscription",
     },
@@ -310,24 +317,24 @@ export function DesignLandingPage({
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(orgLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(appLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqLd) }}
       />
       {breadcrumbLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbLd) }}
         />
       )}
 
@@ -389,8 +396,9 @@ export function DesignLandingPage({
 
           {/* 2. Raphael-style Twin High-Contrast Dark Pro Promo Banners directly under Studio */}
           <div className="mx-auto mt-6 grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-2">
-            <Link
+            <TrackedPromoLink
               href="/virtual-staging-for-realtors"
+              bannerId="mls_virtual_staging"
               className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-[#111312] px-6 py-5 text-white shadow-md transition-transform hover:-translate-y-0.5"
             >
               <div className="min-w-0 space-y-1">
@@ -404,16 +412,17 @@ export function DesignLandingPage({
                   </span>
                 </div>
                 <p className="text-xs leading-relaxed text-neutral-300">
-                  Furnish empty rooms with Strict Wall &amp; Window Lock. Zero subscription lock-in.
+                  Furnish empty rooms with structure-preserving mode designed to retain walls &amp; windows.
                 </p>
               </div>
               <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-4 py-2 text-xs font-bold text-neutral-950 transition-colors group-hover:bg-emerald-50">
                 Try now <ArrowRight className="h-3.5 w-3.5" />
               </span>
-            </Link>
+            </TrackedPromoLink>
 
-            <Link
+            <TrackedPromoLink
               href="/ai-landscape-design"
+              bannerId="backyard_pool_studio"
               className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-[#111312] px-6 py-5 text-white shadow-md transition-transform hover:-translate-y-0.5"
             >
               <div className="min-w-0 space-y-1">
@@ -433,7 +442,7 @@ export function DesignLandingPage({
               <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-4 py-2 text-xs font-bold text-neutral-950 transition-colors group-hover:bg-amber-50">
                 Try now <ArrowRight className="h-3.5 w-3.5" />
               </span>
-            </Link>
+            </TrackedPromoLink>
           </div>
 
           {/* GEO Answer-First Summary Box */}
@@ -510,7 +519,7 @@ export function DesignLandingPage({
                 Try an Architectural Style
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Every preset respects walls, windows, and camera perspective while upgrading materials and lighting.
+                Every preset is designed to retain walls, windows, and camera perspective while upgrading materials and lighting.
               </p>
             </div>
             <Link
@@ -556,7 +565,7 @@ export function DesignLandingPage({
             </h2>
             <p className="mt-2 text-sm text-muted-foreground sm:text-base">
               Homeowners remodel one room at a time, and realtors stage listings on demand. Pay once
-              for 365-day credits instead of forgetting a recurring monthly bill.
+              for {ROOM_PACK_DAYS}-day credits instead of forgetting a recurring monthly bill.
             </p>
           </div>
 
@@ -608,7 +617,10 @@ export function DesignLandingPage({
                   Ready to transform your room or listing?
                 </div>
                 <div className="text-xs text-muted-foreground">
-                  Start with 1 free render on sign-up, or unlock packs from {STARTER_OFFER.summary} ({ROOM_PACK_DAYS}-day validity, MLS rights).
+                  {ROOM_TRIAL.enabled
+                    ? `Try ${TRIAL_RENDERS} free render on your first generation, or unlock packs from `
+                    : "Unlock one-time packs from "}
+                  {STARTER_OFFER.summary} ({ROOM_PACK_DAYS}-day validity, MLS rights).
                 </div>
               </div>
             </div>
