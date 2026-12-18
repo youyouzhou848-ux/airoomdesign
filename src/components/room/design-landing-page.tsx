@@ -2,14 +2,22 @@ import {
   ROOM_PACKS,
   STARTER_OFFER,
   ROOM_PACK_DAYS,
-  RENDER_COST,
-  TRIAL_TERMS,
   roomOffer,
 } from "@/config/room-billing";
 import Link from "next/link";
-import { Check, CheckCircle2, Sparkles, ShieldCheck, Layers, ArrowRight } from "lucide-react";
+import {
+  CheckCircle2,
+  Layers,
+  ArrowRight,
+  Lock,
+  Sparkles,
+  Trees,
+  Sofa,
+} from "lucide-react";
 import { RoomDesignerStudio } from "@/components/room/room-designer-studio";
+import { RoomPricingClient } from "@/components/room/room-pricing-client";
 import { DESIGN_STYLES, type DesignMode } from "@/config/room-presets";
+import { FunnelPageView } from "@/lib/analytics/funnel";
 
 interface FaqItem {
   q: string;
@@ -32,6 +40,7 @@ interface LandingProps {
 }
 
 const SITE_HOME_URL = "https://www.airoomdesign.pro/";
+const SITE_ORIGIN = "https://www.airoomdesign.pro";
 
 export function DesignLandingPage({
   mode,
@@ -53,13 +62,43 @@ export function DesignLandingPage({
   const resolvedPreviewSubject = previewSubject || breadcrumbLabel || h1;
   const proPerRender = roomOffer(ROOM_PACKS["pro-pack"]).perRender;
 
-  const jsonLd = {
+  // 4-part Raphael-grade Schema.org JSON-LD: Organization + WebSite + WebApplication + FAQPage
+  const orgLd = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": "Organization",
+    "@id": `${SITE_ORIGIN}/#organization`,
     name: "AI Room Design Pro",
+    url: SITE_ORIGIN,
+    logo: `${SITE_ORIGIN}/icon.svg`,
+    description:
+      "AI interior design, backyard landscape redesign, and real estate virtual staging studio from a single photo. airoomdesign.pro is its official website.",
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: "youyouzhou848@gmail.com",
+      contactType: "customer service",
+    },
+  };
+
+  const websiteLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_ORIGIN}/#website`,
+    name: "AI Room Design Pro",
+    url: SITE_ORIGIN,
+    publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+  };
+
+  const appLd = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": `${resolvedPageUrl}#webapplication`,
+    name: isHomePage ? "AI Room Design Pro" : `${resolvedPreviewSubject} — AI Room Design Pro`,
+    description: lead,
     applicationCategory: "DesignApplication",
     operatingSystem: "Web",
     url: resolvedPageUrl,
+    isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
+    publisher: { "@id": `${SITE_ORIGIN}/#organization` },
     offers: {
       "@type": "AggregateOffer",
       lowPrice: ROOM_PACKS["starter-pack"].priceUsd.toFixed(2),
@@ -100,6 +139,13 @@ export function DesignLandingPage({
     : null;
 
   const modeStyles = DESIGN_STYLES.filter((s) => s.modes.includes(mode));
+
+  const trustPills = [
+    "1 Free Render on Sign-Up",
+    "Exact Wall & Window Lock",
+    `From ${proPerRender} / Photo`,
+    "No Monthly Subscription",
+  ];
 
   const specializedTools = [
     {
@@ -260,9 +306,19 @@ export function DesignLandingPage({
 
   return (
     <div className="bg-background text-foreground">
+      <FunnelPageView event="landing_view" mode={mode} pageKey={resolvedPreviewSubject} />
+
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }}
       />
       <script
         type="application/ld+json"
@@ -275,17 +331,17 @@ export function DesignLandingPage({
         />
       )}
 
-      {/* Hero + Embedded Studio */}
-      <section className="relative overflow-hidden border-b border-border/60 bg-gradient-to-b from-emerald-500/10 via-background to-background pb-16 pt-12">
-        <div className="container mx-auto px-4">
+      {/* 1. Raphael-style Clean Gallery Hero + Tool-First Studio */}
+      <section className="pb-12 pt-5 sm:pt-7">
+        <div className="container mx-auto max-w-7xl px-4">
           {!isHomePage && (
-            <nav aria-label="Breadcrumb" className="mx-auto mb-5 flex max-w-3xl justify-center">
+            <nav aria-label="Breadcrumb" className="mx-auto mb-3 flex max-w-3xl justify-center">
               <ol className="inline-flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                 <li>
                   <Link
                     href="/"
                     title="AI Room Design — AI Interior, Landscape & Virtual Staging Studio"
-                    className="font-medium transition-colors hover:text-emerald-500 hover:underline"
+                    className="font-medium transition-colors hover:text-primary hover:underline"
                   >
                     AI Room Design
                   </Link>
@@ -300,19 +356,28 @@ export function DesignLandingPage({
             </nav>
           )}
 
-          <div className="mx-auto mb-8 max-w-3xl text-center">
-            <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-500">
-              <Sparkles className="h-3.5 w-3.5" />
-              {badge}
-            </span>
-            <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
+          <div className="mx-auto mb-5 max-w-3xl text-center">
+            <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-[42px] sm:leading-[1.12]">
               {h1}
             </h1>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
               {lead}
             </p>
+
+            {/* 4 Raphael-style Trust Pills */}
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+              {trustPills.map((pill) => (
+                <span
+                  key={pill}
+                  className="inline-flex items-center rounded-full border border-border bg-muted/60 px-3 py-0.5 text-xs font-medium text-foreground/85"
+                >
+                  {pill}
+                </span>
+              ))}
+            </div>
           </div>
 
+          {/* Embedded Floating Gallery Studio */}
           <div id="studio" className="scroll-mt-20">
             <RoomDesignerStudio
               initialMode={mode}
@@ -322,155 +387,137 @@ export function DesignLandingPage({
             />
           </div>
 
-          {/* GEO Answer-First Summary Box (Top 30% of page) */}
-          <div className="mx-auto mt-10 max-w-4xl rounded-2xl border border-border/70 bg-muted/30 p-5 text-sm leading-relaxed text-muted-foreground">
-            <strong className="text-foreground">Quick Answer: </strong>
+          {/* 2. Raphael-style Twin High-Contrast Dark Pro Promo Banners directly under Studio */}
+          <div className="mx-auto mt-6 grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-2">
+            <Link
+              href="/virtual-staging-for-realtors"
+              className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-[#111312] px-6 py-5 text-white shadow-md transition-transform hover:-translate-y-0.5"
+            >
+              <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Sofa className="h-4 w-4 text-emerald-400" />
+                  <span className="text-sm font-extrabold uppercase tracking-wide">
+                    MLS Virtual Staging
+                  </span>
+                  <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                    From {proPerRender}/photo
+                  </span>
+                </div>
+                <p className="text-xs leading-relaxed text-neutral-300">
+                  Furnish empty rooms with Strict Wall &amp; Window Lock. Zero subscription lock-in.
+                </p>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-4 py-2 text-xs font-bold text-neutral-950 transition-colors group-hover:bg-emerald-50">
+                Try now <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+
+            <Link
+              href="/ai-landscape-design"
+              className="group relative flex items-center justify-between gap-4 overflow-hidden rounded-2xl bg-[#111312] px-6 py-5 text-white shadow-md transition-transform hover:-translate-y-0.5"
+            >
+              <div className="min-w-0 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Trees className="h-4 w-4 text-amber-400" />
+                  <span className="text-sm font-extrabold uppercase tracking-wide">
+                    Backyard &amp; Pool Studio
+                  </span>
+                  <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                    Popular
+                  </span>
+                </div>
+                <p className="text-xs leading-relaxed text-neutral-300">
+                  Preview pergolas, plunge pools, stone pavers &amp; drought-tolerant yards in seconds.
+                </p>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-4 py-2 text-xs font-bold text-neutral-950 transition-colors group-hover:bg-amber-50">
+                Try now <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+          </div>
+
+          {/* GEO Answer-First Summary Box */}
+          <div className="mx-auto mt-6 max-w-6xl rounded-2xl border border-border bg-muted/40 px-5 py-4 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+            <span className="mr-1.5 inline-flex items-center gap-1 font-semibold text-foreground">
+              <Sparkles className="h-3.5 w-3.5 text-primary" />
+              Quick Summary ({badge}):
+            </span>
             {directAnswer}
           </div>
         </div>
       </section>
 
-      {/* Why Homeowners & Agents Switch (No Subscription Trap) */}
-      <section className="container mx-auto px-4 py-16">
-        <div className="mx-auto mb-10 max-w-2xl text-center">
-          <h2 className="text-2xl font-bold sm:text-3xl">
-            Built for Real Projects — Not Monthly Subscription Traps
-          </h2>
-          <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-            Most homeowners remodel one room or yard at a time. Pay once for 365-day credit packs
-            instead of forgetting a $29/month auto-renewal.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {useCases.map((u) => (
-            <div
-              key={u.title}
-              className="rounded-2xl border border-border/70 bg-card p-6 shadow-sm"
-            >
-              <CheckCircle2 className="mb-3 h-6 w-6 text-emerald-500" />
-              <h3 className="text-lg font-bold text-foreground">{u.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{u.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Transparent One-Time Credit Packs */}
-      <section id="pricing" className="scroll-mt-20 border-t border-border/60 bg-muted/10 py-16">
-        <div className="container mx-auto max-w-6xl px-4">
-          <div className="mx-auto mb-10 max-w-2xl text-center">
-            <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-500">
-              <Sparkles className="h-3.5 w-3.5" />
-              Pay as you go · No subscription
-            </span>
-            <h2 className="text-2xl font-bold sm:text-3xl">
-              Simple One-Time Credit Packs
-            </h2>
-            <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-              {RENDER_COST} for rooms, landscapes, exteriors and virtual staging. Purchased credits
-              are valid for {ROOM_PACK_DAYS} days.
-            </p>
-            {TRIAL_TERMS && (
-              <p className="mt-1.5 text-xs text-muted-foreground">{TRIAL_TERMS}</p>
-            )}
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {(
-              [
-                { key: "starter-pack", tagline: "For remodeling a room or backyard" },
-                { key: "standard-pack", tagline: "For homeowners, Airbnb hosts and agents" },
-                { key: "pro-pack", tagline: "For brokerages, stagers and landscapers" },
-              ] as const
-            ).map(({ key, tagline }) => {
-              const pack = ROOM_PACKS[key];
-              const { price, renders, perRender } = roomOffer(pack);
-              const popular = key === "standard-pack";
-              const features = [
-                `${pack.credits.toLocaleString("en-US")} credits · ${RENDER_COST}`,
-                `Valid for ${ROOM_PACK_DAYS} days from purchase`,
-                "All design styles and high-resolution downloads",
-                "Commercial and MLS listing rights",
-              ];
-              return (
-                <div
-                  key={key}
-                  className={`relative flex flex-col justify-between rounded-2xl border p-6 shadow-sm ${
-                    popular
-                      ? "border-emerald-500 bg-emerald-500/5 ring-2 ring-emerald-500/20"
-                      : "border-border/70 bg-card"
-                  }`}
-                >
-                  {popular && (
-                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-emerald-600 px-3 py-0.5 text-xs font-bold text-white">
-                      Most Popular
-                    </span>
-                  )}
-
-                  <div>
-                    <h3 className="text-xl font-bold text-foreground">{pack.name}</h3>
-                    <p className="mt-1 text-xs text-muted-foreground">{tagline}</p>
-
-                    <div className="mt-5 flex items-baseline gap-2">
-                      <span className="text-4xl font-extrabold text-foreground">{price}</span>
-                      <span className="text-xs font-medium text-muted-foreground">one-time</span>
-                    </div>
-                    <div className="mt-1 text-xs font-semibold text-emerald-500">
-                      {renders} renders · ≈ {perRender} per render
-                    </div>
-
-                    <ul className="mt-6 space-y-2.5 text-sm text-muted-foreground">
-                      {features.map((f) => (
-                        <li key={f} className="flex items-start gap-2">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                          <span>{f}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <Link
-                    href="/pricing"
-                    className={`mt-8 flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-sm font-bold transition-all ${
-                      popular
-                        ? "bg-emerald-600 text-white hover:bg-emerald-500"
-                        : "bg-foreground text-background hover:opacity-90"
-                    }`}
-                  >
-                    Get {pack.name} <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mx-auto mt-8 flex max-w-2xl items-center justify-center gap-2 text-xs text-muted-foreground">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-500" />
-            <span>
-              Secure global checkout powered by Waffo · Instant credit delivery · No auto-renewal
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* Supported Styles Grid */}
-      <section className="border-y border-border/60 bg-muted/20 py-16">
-        <div className="container mx-auto px-4">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      {/* 3. Specialized AI Design Tools Directory */}
+      <section className="border-t border-border bg-muted/25 py-14">
+        <div className="container mx-auto max-w-7xl px-4">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-bold sm:text-3xl">
-                Curated Architectural &amp; Landscape Styles
+              <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+                AI Interior, Landscape &amp; Staging Tools
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Every preset locks walls, windows, and camera angle while upgrading finishes and lighting.
+                Purpose-built redesign studios for every room, yard, and listing workflow.
               </p>
             </div>
             <Link
               href="/room-styles"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-500 hover:underline"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
             >
-              Explore all 12 styles <ArrowRight className="h-4 w-4" />
+              Browse all styles <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            {specializedTools.map((item) => (
+              <div
+                key={item.href}
+                className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-4 transition-all hover:border-primary/60 hover:shadow-sm"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <Link
+                      href={item.href}
+                      title={item.linkTitle}
+                      className="text-sm font-bold text-foreground transition-colors group-hover:text-primary"
+                    >
+                      {item.title}
+                    </Link>
+                    <Layers className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary" />
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    {item.desc}
+                  </p>
+                </div>
+                <Link
+                  href={item.href}
+                  title={item.ctaTitle}
+                  className="mt-3 inline-flex items-center text-xs font-semibold text-primary hover:underline"
+                >
+                  Open tool →
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Curated Styles Gallery */}
+      <section className="border-t border-border py-14">
+        <div className="container mx-auto max-w-7xl px-4">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+                Try an Architectural Style
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Every preset respects walls, windows, and camera perspective while upgrading materials and lighting.
+              </p>
+            </div>
+            <Link
+              href="#studio"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+            >
+              Test in Studio <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
@@ -478,13 +525,15 @@ export function DesignLandingPage({
             {modeStyles.map((st) => (
               <div
                 key={st.id}
-                className="rounded-xl border border-border/70 bg-card p-4 transition-all hover:border-emerald-500/50"
+                className="rounded-2xl border border-border bg-card p-4 transition-all hover:border-primary/50 hover:shadow-xs"
               >
-                <div className={`mb-3 h-20 w-full rounded-lg bg-gradient-to-br ${st.swatch}`} />
-                <div className="flex items-center justify-between">
-                  <h3 className="font-bold text-foreground">{st.name}</h3>
+                <div
+                  className={`mb-3 h-20 w-full rounded-xl bg-gradient-to-br ${st.swatch} ring-1 ring-black/5`}
+                />
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-sm font-bold text-foreground">{st.name}</h3>
                   {st.badge && (
-                    <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-500">
+                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
                       {st.badge}
                     </span>
                   )}
@@ -498,75 +547,76 @@ export function DesignLandingPage({
         </div>
       </section>
 
-      {/* Cross-Tool Internal SEO Links */}
-      <section className="container mx-auto px-4 py-14">
-        <h2 className="mb-6 text-xl font-bold sm:text-2xl">Explore Specialized AI Design Tools</h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {specializedTools.map((item) => (
-            <div
-              key={item.href}
-              className="group flex flex-col justify-between rounded-xl border border-border/70 bg-card p-4 transition-all hover:border-emerald-500"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <Link
-                    href={item.href}
-                    title={item.linkTitle}
-                    className="font-semibold text-foreground transition-colors hover:text-emerald-500 group-hover:text-emerald-500"
-                  >
-                    {item.title}
-                  </Link>
-                  <Layers className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-emerald-500" />
-                </div>
-                <p className="mt-1 text-xs text-muted-foreground">{item.desc}</p>
-              </div>
-              <Link
-                href={item.href}
-                title={item.ctaTitle}
-                className="mt-3 inline-flex items-center text-xs font-semibold text-emerald-500 transition-colors hover:underline"
+      {/* 5. Why Homeowners & Real Estate Pros Switch */}
+      <section className="border-t border-border bg-muted/25 py-14">
+        <div className="container mx-auto max-w-7xl px-4">
+          <div className="mx-auto mb-9 max-w-2xl text-center">
+            <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+              Built for Real Projects — Not Monthly Subscription Traps
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+              Homeowners remodel one room at a time, and realtors stage listings on demand. Pay once
+              for 365-day credits instead of forgetting a recurring monthly bill.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {useCases.map((u) => (
+              <div
+                key={u.title}
+                className="rounded-2xl border border-border bg-card p-6 shadow-2xs"
               >
-                Try {item.title} →
-              </Link>
-            </div>
-          ))}
+                <CheckCircle2 className="mb-3 h-5 w-5 text-primary" />
+                <h3 className="text-base font-bold text-foreground">{u.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{u.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="border-t border-border/60 bg-muted/10 py-16">
+      {/* 6. Embedded Raphael-style One-Time Credit Packs (Direct Waffo Checkout!) */}
+      <section id="pricing" className="scroll-mt-20 border-t border-border py-16">
+        <RoomPricingClient embedded />
+      </section>
+
+      {/* 7. FAQ */}
+      <section className="border-t border-border bg-muted/25 py-16">
         <div className="container mx-auto max-w-3xl px-4">
-          <h2 className="mb-8 text-center text-2xl font-bold sm:text-3xl">
+          <h2 className="mb-8 text-center text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
             Frequently Asked Questions
           </h2>
-          <div className="space-y-4">
+          <div className="space-y-3.5">
             {faqs.map((f) => (
               <div
                 key={f.q}
-                className="rounded-xl border border-border/70 bg-card p-5"
+                className="rounded-2xl border border-border bg-card p-5"
               >
-                <h3 className="font-semibold text-foreground">{f.q}</h3>
+                <h3 className="text-sm font-bold text-foreground sm:text-base">{f.q}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 text-center sm:flex-row sm:text-left">
+          <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-primary/25 bg-card p-6 text-center shadow-sm sm:flex-row sm:text-left">
             <div className="flex items-center gap-3">
-              <ShieldCheck className="h-8 w-8 shrink-0 text-emerald-500" />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Lock className="h-5 w-5" />
+              </div>
               <div>
-                <div className="font-bold text-foreground">
-                  Ready to download your redesigns?
+                <div className="text-sm font-bold text-foreground sm:text-base">
+                  Ready to transform your room or listing?
                 </div>
                 <div className="text-xs text-muted-foreground">
-                  One-time packs start at {STARTER_OFFER.summary}. Purchased credits last {ROOM_PACK_DAYS} days and include commercial rights.
+                  Start with 1 free render on sign-up, or unlock packs from {STARTER_OFFER.summary} ({ROOM_PACK_DAYS}-day validity, MLS rights).
                 </div>
               </div>
             </div>
             <Link
-              href="/pricing"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-500"
+              href="#studio"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-all hover:brightness-110"
             >
-              View Credit Packs <ArrowRight className="h-4 w-4" />
+              Try Studio Now <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

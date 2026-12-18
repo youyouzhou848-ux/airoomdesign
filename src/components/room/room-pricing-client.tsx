@@ -1,18 +1,60 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ROOM_PACKS, ROOM_PACK_DAYS, RENDER_COST, TRIAL_TERMS, roomOffer } from "@/config/room-billing";
-import { Check, Sparkles, ShieldCheck, Loader2 } from "lucide-react";
+import {
+  ROOM_PACKS,
+  ROOM_PACK_DAYS,
+  RENDER_COST,
+  TRIAL_TERMS,
+  roomOffer,
+} from "@/config/room-billing";
+import { Check, Sparkles, ShieldCheck, Loader2, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth/client";
+import { trackFunnelEvent } from "@/lib/analytics/funnel";
 
 const CREDIT_PACKS = [
-  { key: "starter-pack", tagline: "For remodeling a room or backyard" },
-  { key: "standard-pack", tagline: "For homeowners, Airbnb hosts and agents" },
-  { key: "pro-pack", tagline: "For brokerages, stagers and landscapers" },
-] as const;
+  {
+    key: "starter-pack" as const,
+    tagline: "For remodeling a single room or backyard",
+    badge: null,
+    extras: [
+      "All 12+ interior, yard & staging styles",
+      "High-resolution watermark-free PNGs",
+      "Commercial & MLS listing rights included",
+    ],
+  },
+  {
+    key: "standard-pack" as const,
+    tagline: "For homeowners, Airbnb hosts & active agents",
+    badge: "Most Popular · Save 22%",
+    extras: [
+      "All 12+ interior, yard & staging styles",
+      "Strict Wall Lock for MLS photography",
+      "High-resolution watermark-free PNGs",
+      "Commercial & MLS listing rights included",
+    ],
+  },
+  {
+    key: "pro-pack" as const,
+    tagline: "For brokerages, virtual stagers & landscapers",
+    badge: "Best Value · Save 34%",
+    extras: [
+      "Lowest cost per render (~$0.35/photo)",
+      "Strict Wall Lock for multi-room listings",
+      "High-resolution watermark-free PNGs",
+      "Commercial & MLS listing rights included",
+    ],
+  },
+];
 
-export function RoomPricingClient({ isLoggedIn: initialLoggedIn }: { isLoggedIn?: boolean } = {}) {
+export function RoomPricingClient({
+  isLoggedIn: initialLoggedIn,
+  embedded = false,
+}: {
+  isLoggedIn?: boolean;
+  embedded?: boolean;
+} = {}) {
   const [loadingKey, setLoadingKey] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   const {
@@ -24,7 +66,10 @@ export function RoomPricingClient({ isLoggedIn: initialLoggedIn }: { isLoggedIn?
 
   useEffect(() => {
     setMounted(true);
-  }, []);
+    if (!embedded) {
+      trackFunnelEvent("pricing_view", { placement: "pricing_page" });
+    }
+  }, [embedded]);
 
   const isAuthLoading =
     initialLoggedIn === undefined && (!mounted || isSessionPending);
@@ -57,6 +102,14 @@ export function RoomPricingClient({ isLoggedIn: initialLoggedIn }: { isLoggedIn?
         authenticated = !!freshSession?.data?.user;
       }
 
+      const pack = ROOM_PACKS[key];
+      trackFunnelEvent("checkout_start", {
+        pack: key,
+        price_usd: pack.priceUsd,
+        authenticated,
+        placement: embedded ? "landing_embedded" : "pricing_page",
+      });
+
       // This GET creates a session and redirects to Waffo. Never prefetch it.
       window.location.assign(
         authenticated
@@ -69,65 +122,105 @@ export function RoomPricingClient({ isLoggedIn: initialLoggedIn }: { isLoggedIn?
     }
   }
 
+  const HeadingTag = embedded ? "h2" : "h1";
+
   return (
-    <div className="container mx-auto max-w-6xl px-4 py-14">
-      <div className="mx-auto mb-12 max-w-2xl text-center">
-        <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-500">
+    <div className={embedded ? "container mx-auto max-w-6xl px-4" : "container mx-auto max-w-6xl px-4 py-14"}>
+      <div className="mx-auto mb-10 max-w-2xl text-center">
+        <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/8 px-3.5 py-1 text-xs font-semibold text-primary">
           <Sparkles className="h-3.5 w-3.5" />
-          Pay as you go · No subscription
+          One-Time Credit Packs · Zero Subscription Trap
         </span>
-        <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl">
-          Simple One-Time Credit Packs
-        </h1>
-        <p className="mt-4 text-base text-muted-foreground">
-          {RENDER_COST} for rooms, landscapes, exteriors and virtual staging.
-          Purchased credits are valid for {ROOM_PACK_DAYS} days.
+        <HeadingTag
+          className={
+            embedded
+              ? "text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl"
+              : "text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl"
+          }
+        >
+          Choose Your Credit Pack
+        </HeadingTag>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          {RENDER_COST} across interior redesign, landscape design, and MLS virtual staging.
+          Pay once — credits stay valid for {ROOM_PACK_DAYS} days.
         </p>
-        {TRIAL_TERMS && <p className="mt-2 text-sm text-muted-foreground">{TRIAL_TERMS}</p>}
+        {TRIAL_TERMS && (
+          <p className="mt-1.5 text-xs text-muted-foreground">{TRIAL_TERMS}</p>
+        )}
+      </div>
+
+      {/* Price Anchor Comparison Strip */}
+      <div className="mx-auto mb-8 flex max-w-4xl flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-2xl border border-border bg-muted/50 px-5 py-3 text-xs text-muted-foreground">
+        <span>
+          Traditional staging:{" "}
+          <strong className="text-foreground line-through decoration-destructive/60">
+            $30–$100 / photo
+          </strong>
+        </span>
+        <span className="hidden text-border sm:inline">|</span>
+        <span>
+          Typical AI apps:{" "}
+          <strong className="text-foreground line-through decoration-destructive/60">
+            $29 / mo recurring
+          </strong>
+        </span>
+        <span className="hidden text-border sm:inline">|</span>
+        <span>
+          AI Room Design Pro:{" "}
+          <strong className="text-primary">From $0.35 / photo · Pay once</strong>
+        </span>
       </div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {CREDIT_PACKS.map(({ key, tagline }) => {
+        {CREDIT_PACKS.map(({ key, tagline, badge, extras }) => {
           const pack = ROOM_PACKS[key];
           const { price, renders, perRender } = roomOffer(pack);
           const popular = key === "standard-pack";
           const features = [
-            `${pack.credits.toLocaleString("en-US")} credits · ${RENDER_COST}`,
-            `Valid for ${ROOM_PACK_DAYS} days from purchase`,
-            "All design styles and high-resolution downloads",
-            "Commercial and MLS listing rights",
+            `${pack.credits.toLocaleString("en-US")} credits (${renders} renders)`,
+            `Valid for ${ROOM_PACK_DAYS} days · no auto-renewal`,
+            "Failed renders automatically refunded",
+            ...extras,
           ];
           return (
             <div
               key={key}
-              className={`relative flex flex-col justify-between rounded-2xl border p-6 shadow-lg ${
+              className={`relative flex flex-col justify-between rounded-3xl border p-6 transition-all ${
                 popular
-                  ? "border-emerald-500 bg-emerald-500/5 ring-2 ring-emerald-500/20"
-                  : "border-border/70 bg-card"
+                  ? "border-primary bg-card shadow-lg ring-2 ring-primary/15"
+                  : "border-border bg-card shadow-sm hover:border-foreground/20"
               }`}
             >
-              {popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-emerald-600 px-3 py-0.5 text-xs font-bold text-white">
-                  Most Popular
+              {badge && (
+                <span
+                  className={`absolute -top-3 left-6 rounded-full px-3 py-0.5 text-[11px] font-bold shadow-xs ${
+                    popular
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-foreground text-background"
+                  }`}
+                >
+                  {badge}
                 </span>
               )}
 
               <div>
-                <h2 className="text-xl font-bold text-foreground">{pack.name}</h2>
+                <h3 className="text-xl font-bold text-foreground">{pack.name}</h3>
                 <p className="mt-1 text-xs text-muted-foreground">{tagline}</p>
 
                 <div className="mt-5 flex items-baseline gap-2">
-                  <span className="text-4xl font-extrabold text-foreground">{price}</span>
+                  <span className="text-4xl font-extrabold tracking-tight text-foreground">
+                    {price}
+                  </span>
                   <span className="text-xs font-medium text-muted-foreground">one-time</span>
                 </div>
-                <div className="mt-1 text-xs font-semibold text-emerald-500">
-                  {renders} renders · ≈ {perRender} per render
+                <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
+                  {renders} HD renders · ≈ {perRender} / photo
                 </div>
 
                 <ul className="mt-6 space-y-2.5 text-sm text-muted-foreground">
                   {features.map((f) => (
                     <li key={f} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                       <span>{f}</span>
                     </li>
                   ))}
@@ -138,9 +231,9 @@ export function RoomPricingClient({ isLoggedIn: initialLoggedIn }: { isLoggedIn?
                 type="button"
                 disabled={isButtonDisabled}
                 onClick={() => handleCheckout(key)}
-                className={`mt-8 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition-all disabled:opacity-60 ${
+                className={`mt-8 flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-bold transition-all disabled:opacity-60 ${
                   popular
-                    ? "bg-emerald-600 text-white hover:bg-emerald-500"
+                    ? "bg-primary text-primary-foreground shadow-sm hover:brightness-110"
                     : "bg-foreground text-background hover:opacity-90"
                 }`}
               >
@@ -150,9 +243,15 @@ export function RoomPricingClient({ isLoggedIn: initialLoggedIn }: { isLoggedIn?
                     Opening Secure Checkout...
                   </>
                 ) : isConfirmedLoggedOut ? (
-                  `Sign in to Buy ${pack.name}`
+                  <>
+                    Sign in to Buy {pack.name}
+                    <ArrowRight className="h-4 w-4" />
+                  </>
                 ) : (
-                  `Buy ${pack.name}`
+                  <>
+                    Get {pack.name}
+                    <ArrowRight className="h-4 w-4" />
+                  </>
                 )}
               </button>
             </div>
@@ -160,21 +259,13 @@ export function RoomPricingClient({ isLoggedIn: initialLoggedIn }: { isLoggedIn?
         })}
       </div>
 
-      <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-border/70 bg-muted/20 p-5 text-center space-y-2.5">
-        <p className="text-sm text-foreground">
-          <strong>Why homeowners, Airbnb hosts &amp; realtors switch:</strong> Traditional virtual
-          staging costs <strong>$30–$100 per photo</strong> and most AI apps lock you into{" "}
-          <strong>$29/month subscriptions</strong>. Here you pay once, keep credits for{" "}
-          <strong>{ROOM_PACK_DAYS} days</strong>, and failed renders are automatically refunded.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="h-4 w-4 text-emerald-500" />
-            Secure Global Checkout (Visa · Mastercard · Apple Pay · Google Pay · Alipay)
-          </span>
-          <span>· Instant Credit Delivery</span>
-          <span>· Commercial &amp; MLS Rights Included</span>
-        </div>
+      <div className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
+        <span className="inline-flex items-center gap-1.5">
+          <ShieldCheck className="h-4 w-4 text-primary" />
+          Secure Checkout by Waffo (Visa · Mastercard · Apple Pay · Google Pay · Alipay)
+        </span>
+        <span>· Instant Credit Delivery</span>
+        <span>· Commercial &amp; MLS Rights Included</span>
       </div>
     </div>
   );

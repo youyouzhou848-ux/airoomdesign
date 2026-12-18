@@ -4,6 +4,7 @@ export interface NavItem {
   href: string;
   icon?: string;
   badge?: string;
+  subtitle?: string;
   requiresAuth?: boolean;
 }
 
@@ -39,6 +40,34 @@ export const sidebarNavigation: NavGroup[] = [
   },
 ];
 
+export const headerInterior = [
+  { id: "room", title: "AI Room Design", subtitle: "All indoor rooms from one photo", href: "/", badge: "Popular" },
+  { id: "living", title: "AI Living Room", subtitle: "Sofas, rugs, lighting & wall palettes", href: "/ai-living-room-design" },
+  { id: "kitchen", title: "AI Kitchen Design", subtitle: "Cabinets, islands & backsplashes", href: "/ai-kitchen-design", badge: "New" },
+  { id: "bathroom", title: "AI Bathroom Design", subtitle: "Vanities, walk-in showers & tile", href: "/ai-bathroom-design" },
+  { id: "bedroom", title: "AI Bedroom Design", subtitle: "Cozy & luxury bedroom makeovers", href: "/ai-bedroom-design" },
+  { id: "flooring", title: "AI Flooring Design", subtitle: "Preview hardwood, tile & LVP", href: "/ai-flooring-design" },
+];
+
+export const headerOutdoor = [
+  { id: "landscape", title: "AI Landscape Design", subtitle: "Complete backyard & garden makeovers", href: "/ai-landscape-design", badge: "Hot" },
+  { id: "backyard", title: "AI Backyard Design", subtitle: "Pavers, lawns & outdoor lounges", href: "/ai-backyard-design" },
+  { id: "pool", title: "AI Pool Design", subtitle: "Plunge pools, coping & pool decks", href: "/ai-pool-design", badge: "New" },
+  { id: "patio", title: "AI Patio & Deck", subtitle: "Pergolas, fire pits & stone seating", href: "/ai-patio-design" },
+  { id: "exterior", title: "AI House Exterior", subtitle: "Facade, siding & curb appeal restyle", href: "/ai-exterior-design" },
+  { id: "paint", title: "Exterior Paint Visualizer", subtitle: "Test siding & trim colors on your house", href: "/exterior-paint-visualizer" },
+];
+
+export const headerRealEstate = [
+  { id: "staging", title: "AI Virtual Staging", subtitle: "Furnish empty listing photos in seconds", href: "/ai-virtual-staging", badge: "MLS" },
+  { id: "realtors", title: "Virtual Staging for Realtors", subtitle: "Strict window lock · from $0.35/photo", href: "/virtual-staging-for-realtors", badge: "Pro" },
+  { id: "airbnb", title: "Airbnb Room Makeover", subtitle: "Preview upgrades before buying furniture", href: "/airbnb-room-makeover-ai" },
+  { id: "declutter", title: "AI Furniture Removal", subtitle: "Clear cluttered rooms before staging", href: "/ai-furniture-removal" },
+  { id: "floorplan", title: "Floor Plan to 3D AI", subtitle: "Convert 2D blueprints into 3D renders", href: "/floor-plan-to-3d" },
+  { id: "styles", title: "Explore 12+ Styles", subtitle: "Japandi, Minimalist, Coastal & more", href: "/room-styles" },
+];
+
+// Kept for backward compatibility with any external imports
 export const headerModels = [
   { id: "room", title: "AI Room Design", subtitle: "Redesign Living Room, Bedroom & Kitchen", href: "/", badge: "Hot" },
   { id: "landscape", title: "AI Landscape Design", subtitle: "Backyard, Patio & Front Yard Generator", href: "/ai-landscape-design", badge: "New" },

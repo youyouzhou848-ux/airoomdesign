@@ -10,31 +10,36 @@ export function LandingFooter() {
 
   const footerSections = [
     {
-      title: "AI Design Tools",
+      title: "Interior Tools",
       links: [
         { title: "AI Room Design", href: "/" },
-        { title: "AI Landscape Design", href: "/ai-landscape-design", badge: "Hot" },
-        { title: "AI Virtual Staging", href: "/ai-virtual-staging" },
-        { title: "AI Exterior Design", href: "/ai-exterior-design" },
-      ],
-    },
-    {
-      title: "Popular Tools",
-      links: [
+        { title: "AI Living Room Design", href: "/ai-living-room-design" },
         { title: "AI Kitchen Design", href: "/ai-kitchen-design", badge: "New" },
         { title: "AI Bathroom Design", href: "/ai-bathroom-design" },
-        { title: "AI Backyard & Patio", href: "/ai-backyard-design" },
-        { title: "AI Furniture Removal", href: "/ai-furniture-removal" },
-        { title: "Exterior Paint Visualizer", href: "/exterior-paint-visualizer" },
-        { title: "Floor Plan to 3D AI", href: "/floor-plan-to-3d" },
+        { title: "AI Bedroom Design", href: "/ai-bedroom-design" },
+        { title: "AI Flooring Design", href: "/ai-flooring-design" },
       ],
     },
     {
-      title: "Pricing & Help",
+      title: "Outdoor & Real Estate",
+      links: [
+        { title: "AI Landscape Design", href: "/ai-landscape-design", badge: "Hot" },
+        { title: "AI Pool Design", href: "/ai-pool-design" },
+        { title: "AI Virtual Staging", href: "/ai-virtual-staging" },
+        { title: "Virtual Staging for Realtors", href: "/virtual-staging-for-realtors" },
+        { title: "Airbnb Room Makeover", href: "/airbnb-room-makeover-ai" },
+        { title: "AI Furniture Removal", href: "/ai-furniture-removal" },
+      ],
+    },
+    {
+      title: "Compare & Pricing",
       links: [
         { title: "One-Time Credit Packs", href: "/pricing", badge: "$14.90+" },
+        { title: "12+ Design Styles", href: "/room-styles" },
+        { title: "RoomGPT Alternative", href: "/roomgpt-alternative" },
+        { title: "Interior AI Alternative", href: "/interior-ai-alternative" },
         { title: "FAQs", href: "/faq" },
-        { title: "About AI Room Design Pro", href: "/about" },
+        { title: "About", href: "/about" },
       ],
     },
     {
@@ -48,21 +53,20 @@ export function LandingFooter() {
   ];
 
   return (
-    <footer className="border-t border-border bg-background">
-      <div className="container mx-auto px-4 py-14">
+    <footer className="border-t border-border bg-muted/35">
+      <div className="container mx-auto max-w-7xl px-4 py-14">
         <div className="mb-10 grid grid-cols-2 gap-8 md:grid-cols-6">
           <div className="col-span-2">
             <NanoVideoLogo variant="icon-text" href={`/${locale}`} />
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Instant AI Room Design, Backyard &amp; Landscape Generator, and Real Estate Virtual
-              Staging from one photo. Pay-as-you-go one-time credit packs (valid for 365 days) with zero
-              subscription traps.
+              Photorealistic AI Room Design, Backyard &amp; Landscape Generator, and MLS Virtual
+              Staging from one photo. Pay once for 365-day credits with zero subscription traps.
             </p>
             <p className="mt-3 text-sm text-muted-foreground">
               Support:{" "}
               <a
                 href="mailto:youyouzhou848@gmail.com"
-                className="font-medium text-foreground underline underline-offset-4 hover:text-emerald-500"
+                className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
               >
                 youyouzhou848@gmail.com
               </a>
@@ -71,7 +75,9 @@ export function LandingFooter() {
 
           {footerSections.map((section) => (
             <div key={section.title}>
-              <h3 className="mb-3 text-sm font-semibold text-foreground">{section.title}</h3>
+              <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-foreground">
+                {section.title}
+              </h3>
               <ul className="space-y-2">
                 {section.links.map((link) => (
                   <li key={link.title}>
@@ -81,7 +87,7 @@ export function LandingFooter() {
                     >
                       <span>{link.title}</span>
                       {link.badge && (
-                        <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-500">
+                        <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
                           {link.badge}
                         </span>
                       )}
@@ -93,9 +99,9 @@ export function LandingFooter() {
           ))}
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-2 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row">
-          <p>© {currentYear} AI Room Design Pro (airoomdesign.pro). All rights reserved.</p>
-          <p>Commercial &amp; real estate listing usage rights included with paid credit packs.</p>
+        <div className="flex flex-col items-center justify-between gap-2 border-t border-border/70 pt-6 text-xs text-muted-foreground sm:flex-row">
+          <p>© {currentYear} AI Room Design Pro (airoomdesign.pro). Official website.</p>
+          <p>Commercial &amp; real estate MLS usage rights included with paid credit packs.</p>
         </div>
         <p className="mt-3 text-center text-[11px] leading-relaxed text-muted-foreground/80 sm:text-left">
           AI Models Disclosure: Powered by third-party AI image generation models including Nano Banana 2 (Gemini Image),

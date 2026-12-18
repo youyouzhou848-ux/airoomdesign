@@ -15,18 +15,15 @@ export function NanoVideoLogo({
   className = "",
 }: LogoProps) {
   const inner = (
-    <span className={`inline-flex items-center gap-2 font-bold tracking-tight ${className}`}>
+    <span className={`inline-flex items-center gap-2.5 font-bold tracking-tight ${className}`}>
       {variant !== "text-only" && (
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm">
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm ring-2 ring-primary/15">
           <Home className="h-4 w-4" />
         </span>
       )}
       {variant !== "icon-only" && (
-        <span className="text-lg font-extrabold tracking-tight text-foreground">
-          AI<span className="text-emerald-500">RoomDesign</span>
-          <span className="ml-1 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-emerald-500">
-            Pro
-          </span>
+        <span className="text-[17px] font-extrabold tracking-tight text-foreground">
+          AI Room <span className="text-primary">Design</span>
         </span>
       )}
     </span>

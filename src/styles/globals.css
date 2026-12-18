@@ -230,129 +230,120 @@
 }
 
 /* ============================================
- * 【浅色模式】极光紫幻风主题 - Aurora Purple Fantasy
+ * 【浅色模式】Raphael 画廊建筑浅色主题 (Default)
+ * 纯净暖白底 #FDFDFD + 深炭字 #120F10 + 深建筑墨绿主色 #115E46
  * ============================================ */
 :root {
-  --background: oklch(0.9850 0.0050 290);
-  --foreground: oklch(0.2500 0.0200 275);
-  --card: oklch(1.0000 0 0);
-  --card-foreground: oklch(0.2500 0.0200 275);
-  --popover: oklch(1.0000 0 0);
-  --popover-foreground: oklch(0.2500 0.0200 275);
+  --background: #fdfdfd;
+  --foreground: #120f10;
+  --card: #ffffff;
+  --card-foreground: #120f10;
+  --popover: #ffffff;
+  --popover-foreground: #120f10;
 
-  /* 紫粉渐变主色 */
-  --primary: oklch(0.6500 0.1900 293);
-  --primary-foreground: oklch(1.0000 0 0);
+  /* 建筑墨绿主色 */
+  --primary: #115e46;
+  --primary-foreground: #ffffff;
 
-  /* 粉紫次要色 */
-  --secondary: oklch(0.8500 0.0800 320);
-  --secondary-foreground: oklch(0.3500 0.0300 280);
+  /* 温润浅石次要色 */
+  --secondary: #f3f1ec;
+  --secondary-foreground: #1f1c1a;
 
   /* 柔和背景 */
-  --muted: oklch(0.9500 0.0150 290);
-  --muted-foreground: oklch(0.5500 0.0150 270);
+  --muted: #f6f5f2;
+  --muted-foreground: #5e5a55;
 
   /* 强调色 */
-  --accent: oklch(0.9300 0.0400 320);
-  --accent-foreground: oklch(0.3500 0.0300 280);
+  --accent: #efede8;
+  --accent-foreground: #120f10;
 
   /* 警告/危险 */
-  --destructive: oklch(0.6500 0.2000 25);
-  --destructive-foreground: oklch(1.0000 0 0);
+  --destructive: #c8332b;
+  --destructive-foreground: #ffffff;
 
   /* 边框和输入框 */
-  --border: oklch(0.8800 0.0300 290);
-  --input: oklch(0.8800 0.0300 290);
+  --border: #e7e4de;
+  --input: #e2dfd8;
 
   /* 焦点环 */
-  --ring: oklch(0.6500 0.1900 293);
+  --ring: #115e46;
 
-  /* 图表颜色渐变 */
-  --chart-1: oklch(0.6500 0.1900 293);
-  --chart-2: oklch(0.6300 0.2400 349);
-  --chart-3: oklch(0.6700 0.1400 210);
-  --chart-4: oklch(0.7000 0.2000 280);
-  --chart-5: oklch(0.6000 0.2200 295);
+  /* 图表颜色 */
+  --chart-1: #115e46;
+  --chart-2: #b45309;
+  --chart-3: #0f766e;
+  --chart-4: #475569;
+  --chart-5: #059669;
 
   /* 侧边栏 */
-  --sidebar: oklch(0.9700 0.0100 290);
-  --sidebar-foreground: oklch(0.2500 0.0200 275);
-  --sidebar-primary: oklch(0.6500 0.1900 293);
-  --sidebar-primary-foreground: oklch(1.0000 0 0);
-  --sidebar-accent: oklch(0.9300 0.0400 320);
-  --sidebar-accent-foreground: oklch(0.3500 0.0300 280);
-  --sidebar-border: oklch(0.8800 0.0300 290);
-  --sidebar-ring: oklch(0.6500 0.1900 293);
+  --sidebar: #faf9f7;
+  --sidebar-foreground: #120f10;
+  --sidebar-primary: #115e46;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #efede8;
+  --sidebar-accent-foreground: #120f10;
+  --sidebar-border: #e7e4de;
+  --sidebar-ring: #115e46;
 
   /* 圆角 */
-  --radius: 0.6rem;
+  --radius: 0.75rem;
 
   /* 阴影 */
-  --shadow-2xs: 0px 8px 16px -4px hsl(0 0% 0% / 0.04);
-  --shadow-xs: 0px 8px 16px -4px hsl(0 0% 0% / 0.04);
-  --shadow-sm: 0px 8px 16px -4px hsl(0 0% 0% / 0.08), 0px 1px 2px -5px hsl(0 0% 0% / 0.08);
-  --shadow: 0px 8px 16px -4px hsl(0 0% 0% / 0.08), 0px 1px 2px -5px hsl(0 0% 0% / 0.08);
-  --shadow-md: 0px 8px 16px -4px hsl(0 0% 0% / 0.08), 0px 2px 4px -5px hsl(0 0% 0% / 0.08);
-  --shadow-lg: 0px 8px 16px -4px hsl(0 0% 0% / 0.08), 0px 4px 6px -5px hsl(0 0% 0% / 0.08);
-  --shadow-xl: 0px 8px 16px -4px hsl(0 0% 0% / 0.08), 0px 8px 10px -5px hsl(0 0% 0% / 0.08);
-  --shadow-2xl: 0px 8px 16px -4px hsl(0 0% 0% / 0.20);
+  --shadow-2xs: 0px 2px 6px -2px hsl(25 10% 10% / 0.04);
+  --shadow-xs: 0px 4px 10px -2px hsl(25 10% 10% / 0.05);
+  --shadow-sm: 0px 8px 16px -6px hsl(25 10% 10% / 0.07), 0px 1px 2px -1px hsl(25 10% 10% / 0.05);
+  --shadow: 0px 10px 24px -8px hsl(25 10% 10% / 0.08), 0px 2px 4px -2px hsl(25 10% 10% / 0.05);
+  --shadow-md: 0px 14px 30px -10px hsl(25 10% 10% / 0.10), 0px 4px 8px -4px hsl(25 10% 10% / 0.06);
+  --shadow-lg: 0px 20px 40px -14px hsl(25 10% 10% / 0.12), 0px 6px 12px -6px hsl(25 10% 10% / 0.06);
+  --shadow-xl: 0px 24px 52px -16px hsl(25 10% 10% / 0.14), 0px 8px 16px -8px hsl(25 10% 10% / 0.07);
+  --shadow-2xl: 0px 30px 64px -18px hsl(25 10% 10% / 0.18);
 }
 
 /* ============================================
- * 【深色模式】Fast3D 风格 - 深邃主题
+ * 【深色模式】建筑暗夜画廊主题 (Optional Dark Toggle)
  * ============================================ */
 .dark {
-  /* 更深的背景色 - Fast3D 风格 */
-  --background: oklch(0.1200 0.0200 270);
-  --foreground: oklch(0.9800 0.0050 290);
-  --card: oklch(0.1800 0.0300 275);
-  --card-foreground: oklch(0.9800 0.0050 290);
-  --popover: oklch(0.1800 0.0300 275);
-  --popover-foreground: oklch(0.9800 0.0050 290);
+  --background: #111211;
+  --foreground: #f5f4f0;
+  --card: #181a19;
+  --card-foreground: #f5f4f0;
+  --popover: #181a19;
+  --popover-foreground: #f5f4f0;
 
-  /* 紫色主色 - Fast3D 风格 */
-  --primary: oklch(0.6800 0.2000 293);
-  --primary-foreground: oklch(0.9800 0.0050 290);
+  --primary: #10b981;
+  --primary-foreground: #071913;
 
-  /* 粉紫次要色 */
-  --secondary: oklch(0.7200 0.1800 330);
-  --secondary-foreground: oklch(0.9800 0.0050 290);
+  --secondary: #222523;
+  --secondary-foreground: #f5f4f0;
 
-  /* 深色背景 */
-  --muted: oklch(0.2000 0.0300 275);
-  --muted-foreground: oklch(0.6600 0.0100 270);
+  --muted: #1e211f;
+  --muted-foreground: #a3a099;
 
-  /* 强调色 - 玻璃态效果 */
-  --accent: oklch(0.2200 0.0400 280);
-  --accent-foreground: oklch(0.9800 0.0050 290);
+  --accent: #242826;
+  --accent-foreground: #f5f4f0;
 
-  /* 警告/危险 */
-  --destructive: oklch(0.6500 0.2000 25);
-  --destructive-foreground: oklch(0.9800 0.0050 290);
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
 
-  /* 边框和输入框 */
-  --border: oklch(0.3200 0.0500 280);
-  --input: oklch(0.3600 0.0500 280);
+  --border: #2a2e2c;
+  --input: #313633;
 
-  /* 焦点环 */
-  --ring: oklch(0.7200 0.1800 293);
+  --ring: #10b981;
 
-  /* 图表颜色渐变 */
-  --chart-1: oklch(0.7200 0.1800 293);
-  --chart-2: oklch(0.6800 0.2200 349);
-  --chart-3: oklch(0.7000 0.1500 210);
-  --chart-4: oklch(0.7500 0.2000 280);
-  --chart-5: oklch(0.6500 0.2300 295);
+  --chart-1: #10b981;
+  --chart-2: #f59e0b;
+  --chart-3: #14b8a6;
+  --chart-4: #94a3b8;
+  --chart-5: #34d399;
 
-  /* 侧边栏 */
-  --sidebar: oklch(0.2600 0.0400 275);
-  --sidebar-foreground: oklch(0.9800 0.0050 290);
-  --sidebar-primary: oklch(0.7200 0.1800 293);
-  --sidebar-primary-foreground: oklch(0.1800 0.0400 270);
-  --sidebar-accent: oklch(0.3600 0.0600 280);
-  --sidebar-accent-foreground: oklch(0.9200 0.0100 290);
-  --sidebar-border: oklch(0.3200 0.0500 280);
-  --sidebar-ring: oklch(0.7200 0.1800 293);
+  --sidebar: #151716;
+  --sidebar-foreground: #f5f4f0;
+  --sidebar-primary: #10b981;
+  --sidebar-primary-foreground: #071913;
+  --sidebar-accent: #222523;
+  --sidebar-accent-foreground: #f5f4f0;
+  --sidebar-border: #2a2e2c;
+  --sidebar-ring: #10b981;
 
   /* 圆角 */
   --radius: 0.6rem;

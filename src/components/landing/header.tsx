@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useEffect, useTransition } from "react";
-import { Menu, Globe } from "lucide-react";
-import { useLocalePathname, useLocaleRouter } from "@/i18n/navigation";
+import { Menu, Globe, Gem, Sparkles, Sun, Moon } from "lucide-react";
+import { useTheme } from "next-themes";
+import { useLocalePathname, useLocaleRouter, LocaleLink } from "@/i18n/navigation";
 import { useTranslations, useLocale } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -36,21 +37,19 @@ import {
 } from "@/components/ui/accordion";
 import { cn } from "@/components/ui";
 import { useCredits, useCreditsStore } from "@/stores/credits-store";
-import { headerModels, headerTools } from "@/config/navigation";
-import { Gem, ImagePlay, Sparkles, Type, Video } from "lucide-react";
-import { LocaleLink } from "@/i18n/navigation";
+import {
+  headerInterior,
+  headerOutdoor,
+  headerRealEstate,
+} from "@/config/navigation";
+import { ROOM_PACKS, roomOffer } from "@/config/room-billing";
 import { NanoVideoLogo } from "@/components/nanovideo-logo";
 import type { User } from "@/lib/auth/client";
 import { useSigninModal } from "@/hooks/use-signin-modal";
 import { authClient } from "@/lib/auth/client";
 import { toast } from "sonner";
 
-const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  ImagePlay,
-  Sparkles,
-  Type,
-  Video,
-};
+const PRO_PER_RENDER = roomOffer(ROOM_PACKS["pro-pack"]).perRender;
 
 export function LandingHeader({ user }: { user?: User | null }) {
   const signInModal = useSigninModal();
@@ -58,7 +57,8 @@ export function LandingHeader({ user }: { user?: User | null }) {
   const locale = useLocale();
   const pathname = useLocalePathname();
   const router = useLocaleRouter();
-  const [isPending, startTransition] = useTransition();
+  const { resolvedTheme, setTheme } = useTheme();
+  const [, startTransition] = useTransition();
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
   const {
@@ -111,232 +111,303 @@ export function LandingHeader({ user }: { user?: User | null }) {
   const handleSignOut = async () => {
     useCreditsStore.getState().reset();
     await authClient.signOut();
-    router.push(`/${locale}`);
+    router.push("/");
     router.refresh();
   };
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Language switcher function
   const switchLocale = (newLocale: string) => {
     startTransition(() => {
       router.push(pathname, { locale: newLocale });
     });
   };
 
+  const toggleTheme = () => {
+    setTheme(resolvedTheme === "dark" ? "light" : "dark");
+  };
+
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 transition-all duration-300",
+        "sticky top-0 z-50 border-b transition-all duration-200",
         scrolled
-          ? "bg-muted/80 backdrop-blur-md border-b border-border/50"
-          : "bg-transparent"
+          ? "border-border bg-background/95 shadow-xs backdrop-blur-md"
+          : "border-border/70 bg-background/90 backdrop-blur-sm"
       )}
     >
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto max-w-7xl px-4">
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center justify-between h-16">
-          {/* Logo */}
-          <LocaleLink
-            href="/"
-            className="flex items-center"
-          >
-            <NanoVideoLogo variant="icon-text" width={150} height={40} />
-          </LocaleLink>
+        <nav className="hidden h-16 items-center justify-between lg:flex">
+          {/* Left: Brand + Primary Links (Raphael-style compact alignment) */}
+          <div className="flex items-center gap-6">
+            <LocaleLink href="/" className="flex items-center shrink-0">
+              <NanoVideoLogo variant="icon-text" />
+            </LocaleLink>
 
-          {/* Center Menu - NavigationMenu for better hover */}
-          <NavigationMenu
-            className="[--radix-navigation-menu-viewport-width:540px]"
-          >
-            <NavigationMenuList>
-              {/* Models Dropdown */}
-              <NavigationMenuItem>
-                <NavigationMenuTrigger>Models</NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul className="grid w-[520px] grid-cols-2 gap-1 p-2.5">
-                    {headerModels.map((model) => (
-                      <li key={model.id}>
-                        <NavigationMenuLink asChild>
-                          <LocaleLink
-                            href={model.href}
-                            className="flex items-center justify-between rounded-lg px-3 py-2 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                          >
-                            <div className="space-y-1">
-                              <div className="text-sm font-medium">{model.title}</div>
-                              <div className="text-xs text-muted-foreground">{model.subtitle}</div>
-                            </div>
-                            {"badge" in model && model.badge && (
-                              <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/25">
-                                {model.badge}
-                              </span>
-                            )}
-                          </LocaleLink>
-                        </NavigationMenuLink>
-                      </li>
-                    ))}
-                  </ul>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
-
-              {/* Tools Dropdown */}
-              <NavigationMenuItem>
-                <NavigationMenuTrigger>{t('Header.tools')}</NavigationMenuTrigger>
-                <NavigationMenuContent>
-                  <ul className="w-60 p-2 space-y-0.5">
-                    {headerTools.map((tool) => {
-                      const Icon = iconMap[tool.icon || ""];
-                      return (
-                        <li key={tool.id}>
+            <NavigationMenu className="[--radix-navigation-menu-viewport-width:560px]">
+              <NavigationMenuList className="gap-0.5">
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="bg-transparent text-sm font-medium text-foreground/85 hover:bg-muted hover:text-foreground">
+                    Interior
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[520px] grid-cols-2 gap-1 p-2.5">
+                      {headerInterior.map((item) => (
+                        <li key={item.id}>
                           <NavigationMenuLink asChild>
                             <LocaleLink
-                              href={tool.href}
-                              className="flex items-center justify-between gap-2 rounded-lg px-3 py-2 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                              href={item.href}
+                              className="flex items-start justify-between gap-2 rounded-xl px-3 py-2.5 leading-none no-underline outline-none transition-colors hover:bg-muted"
                             >
-                              <span className="flex items-center gap-2.5">
-                                {Icon && <Icon className="h-4 w-4 text-violet-400" />}
-                                <span className="text-sm">{tool.title}</span>
-                              </span>
-                              {"badge" in tool && tool.badge && (
-                                <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
-                                  {tool.badge}
+                              <div className="space-y-1">
+                                <div className="text-sm font-semibold text-foreground">
+                                  {item.title}
+                                </div>
+                                <div className="text-xs leading-snug text-muted-foreground">
+                                  {item.subtitle}
+                                </div>
+                              </div>
+                              {"badge" in item && item.badge && (
+                                <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
+                                  {item.badge}
                                 </span>
                               )}
                             </LocaleLink>
                           </NavigationMenuLink>
                         </li>
-                      );
-                    })}
-                  </ul>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
 
-              {/* Pricing Link */}
-              <NavigationMenuItem>
-                <NavigationMenuLink asChild>
-                  <LocaleLink
-                    href="/pricing"
-                    className={cn(
-                      "group inline-flex h-10 w-max items-center justify-center rounded-md bg-transparent px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none"
-                    )}
-                  >
-                    {t('Header.pricing')}
-                  </LocaleLink>
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            </NavigationMenuList>
-          </NavigationMenu>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="bg-transparent text-sm font-medium text-foreground/85 hover:bg-muted hover:text-foreground">
+                    Outdoor
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[520px] grid-cols-2 gap-1 p-2.5">
+                      {headerOutdoor.map((item) => (
+                        <li key={item.id}>
+                          <NavigationMenuLink asChild>
+                            <LocaleLink
+                              href={item.href}
+                              className="flex items-start justify-between gap-2 rounded-xl px-3 py-2.5 leading-none no-underline outline-none transition-colors hover:bg-muted"
+                            >
+                              <div className="space-y-1">
+                                <div className="text-sm font-semibold text-foreground">
+                                  {item.title}
+                                </div>
+                                <div className="text-xs leading-snug text-muted-foreground">
+                                  {item.subtitle}
+                                </div>
+                              </div>
+                              {"badge" in item && item.badge && (
+                                <span className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
+                                  {item.badge}
+                                </span>
+                              )}
+                            </LocaleLink>
+                          </NavigationMenuLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
 
-          {/* Right Section */}
-          <div className="flex items-center gap-4">
-            {/* Language Switcher */}
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="bg-transparent text-sm font-medium text-foreground/85 hover:bg-muted hover:text-foreground">
+                    Real Estate
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[520px] grid-cols-2 gap-1 p-2.5">
+                      {headerRealEstate.map((item) => (
+                        <li key={item.id}>
+                          <NavigationMenuLink asChild>
+                            <LocaleLink
+                              href={item.href}
+                              className="flex items-start justify-between gap-2 rounded-xl px-3 py-2.5 leading-none no-underline outline-none transition-colors hover:bg-muted"
+                            >
+                              <div className="space-y-1">
+                                <div className="text-sm font-semibold text-foreground">
+                                  {item.title}
+                                </div>
+                                <div className="text-xs leading-snug text-muted-foreground">
+                                  {item.subtitle}
+                                </div>
+                              </div>
+                              {"badge" in item && item.badge && (
+                                <span className="shrink-0 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                                  {item.badge}
+                                </span>
+                              )}
+                            </LocaleLink>
+                          </NavigationMenuLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+
+                <NavigationMenuItem>
+                  <NavigationMenuLink asChild>
+                    <LocaleLink
+                      href="/pricing"
+                      className="inline-flex h-9 items-center justify-center rounded-md px-3.5 text-sm font-medium text-foreground/85 transition-colors hover:bg-muted hover:text-foreground"
+                    >
+                      {t("Header.pricing")}
+                    </LocaleLink>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </div>
+
+          {/* Right Section: Raphael-style Upgrade Pill + Theme + Locale + Auth */}
+          <div className="flex items-center gap-2.5">
+            <LocaleLink
+              href="/pricing"
+              className="relative inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/8 px-3.5 py-1.5 text-xs font-semibold text-primary transition-all hover:border-primary/50 hover:bg-primary/14"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>Get Credits</span>
+              <span className="absolute -right-1.5 -top-2.5 rounded-full bg-primary px-1.5 py-0.5 text-[9px] font-bold leading-none text-primary-foreground shadow-xs">
+                {PRO_PER_RENDER}+
+              </span>
+            </LocaleLink>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle color theme"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            >
+              {mounted && resolvedTheme === "dark" ? (
+                <Sun className="h-4 w-4" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
+            </button>
+
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors">
+                <button
+                  type="button"
+                  aria-label="Switch language"
+                  className="inline-flex h-8 items-center gap-1 rounded-full px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                >
                   <Globe className="h-4 w-4" />
-                  <span className="hidden sm:inline">{locale.toUpperCase()}</span>
+                  <span>{locale.toUpperCase()}</span>
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="min-w-[120px] border-border/50 bg-background/95 backdrop-blur-sm shadow-xl"
+                className="min-w-[120px] border-border bg-popover shadow-lg"
               >
                 <DropdownMenuItem
                   onClick={() => switchLocale("en")}
-                  className="cursor-pointer hover:bg-accent"
+                  className="cursor-pointer"
                 >
-                  {locale === "zh" ? "English" : "英文"}
+                  English
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => switchLocale("zh")}
-                  className="cursor-pointer hover:bg-accent"
+                  className="cursor-pointer"
                 >
-                  {locale === "zh" ? "中文" : "中文"}
+                  中文
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* Credits Display */}
             {activeUser && (
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-muted/80 backdrop-blur-sm border border-border/50">
-                <Gem className="h-4 w-4 text-amber-500" />
+              <LocaleLink
+                href="/credits"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/70 px-3 py-1 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
+              >
+                <Gem className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                 <CreditsDisplay userId={activeUser.id} />
-              </div>
+              </LocaleLink>
             )}
 
-            {/* User Menu */}
             {activeUser ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-                    <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center ring-2 ring-background/20">
-                      <span className="text-sm font-medium">
-                        {activeUser.name?.[0]?.toUpperCase() || activeUser.email?.[0]?.toUpperCase()}
-                      </span>
-                    </div>
+                  <button
+                    type="button"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-muted text-xs font-bold text-foreground transition-colors hover:border-primary/40"
+                  >
+                    {activeUser.name?.[0]?.toUpperCase() ||
+                      activeUser.email?.[0]?.toUpperCase()}
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
                   align="end"
-                  className="w-48 border-border/50 bg-background/95 backdrop-blur-sm shadow-xl"
+                  className="w-48 border-border bg-popover shadow-lg"
                 >
-                  <DropdownMenuItem asChild className="cursor-pointer hover:bg-accent">
-                    <LocaleLink href="/my-creations">{t('Header.myCreations')}</LocaleLink>
+                  <DropdownMenuItem asChild className="cursor-pointer">
+                    <LocaleLink href="/my-creations">
+                      {t("Header.myCreations")}
+                    </LocaleLink>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="cursor-pointer hover:bg-accent">
-                    <LocaleLink href="/credits">{t('Header.credits')}</LocaleLink>
+                  <DropdownMenuItem asChild className="cursor-pointer">
+                    <LocaleLink href="/credits">{t("Header.credits")}</LocaleLink>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="cursor-pointer hover:bg-accent">
-                    <LocaleLink href="/settings">{t('Header.settings')}</LocaleLink>
+                  <DropdownMenuItem asChild className="cursor-pointer">
+                    <LocaleLink href="/settings">
+                      {t("Header.settings")}
+                    </LocaleLink>
                   </DropdownMenuItem>
-                  <DropdownMenuSeparator className="bg-border/50" />
+                  <DropdownMenuSeparator />
                   <DropdownMenuItem
-                    className="text-destructive cursor-pointer hover:bg-destructive/10"
+                    className="cursor-pointer text-destructive focus:text-destructive"
                     onClick={handleSignOut}
                   >
-                    {t('Common.logout')}
+                    {t("Common.logout")}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
               <Button
-                variant="ghost"
+                variant="outline"
                 size="sm"
                 disabled={isAuthPending}
                 onClick={handleOpenSignIn}
+                className="h-8 rounded-full border-border bg-card px-4 text-xs font-semibold text-foreground hover:bg-muted"
               >
-                {t('Common.login')}
+                {t("Common.login")}
               </Button>
             )}
           </div>
         </nav>
 
         {/* Mobile Navigation */}
-        <div className="lg:hidden flex items-center justify-between h-16">
-          {/* Logo */}
-          <LocaleLink
-            href="/"
-            className="flex items-center"
-          >
-            <NanoVideoLogo variant="icon-text" width={140} height={35} />
+        <div className="flex h-16 items-center justify-between lg:hidden">
+          <LocaleLink href="/" className="flex items-center">
+            <NanoVideoLogo variant="icon-text" />
           </LocaleLink>
 
-          {/* Mobile Menu */}
-          <div className="flex items-center gap-3">
-            {/* Credits Display */}
+          <div className="flex items-center gap-2">
+            <LocaleLink
+              href="/pricing"
+              className="inline-flex items-center gap-1 rounded-full border border-primary/25 bg-primary/8 px-2.5 py-1 text-xs font-semibold text-primary"
+            >
+              <Sparkles className="h-3 w-3" />
+              Credits
+            </LocaleLink>
+
             {activeUser && (
-              <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-muted border border-border">
-                <Gem className="h-3 w-3 text-amber-500" />
-                <span className="text-xs font-medium">
+              <div className="flex items-center gap-1 rounded-full border border-border bg-muted px-2 py-1">
+                <Gem className="h-3 w-3 text-amber-600 dark:text-amber-400" />
+                <span className="text-xs font-semibold">
                   <CreditsDisplay userId={activeUser.id} />
                 </span>
               </div>
             )}
 
-            {/* Sheet Menu */}
             <Sheet>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon" aria-label="Open menu">
@@ -346,94 +417,135 @@ export function LandingHeader({ user }: { user?: User | null }) {
               <SheetContent className="overflow-y-auto">
                 <SheetHeader>
                   <SheetTitle>
-                    <LocaleLink
-                      href="/"
-                      className="flex items-center"
-                    >
-                      <NanoVideoLogo variant="icon-text" width={140} height={35} />
+                    <LocaleLink href="/" className="flex items-center">
+                      <NanoVideoLogo variant="icon-text" />
                     </LocaleLink>
                   </SheetTitle>
                 </SheetHeader>
 
-                <div className="mt-8 flex flex-col gap-4">
+                <div className="mt-6 flex flex-col gap-3">
                   <Accordion type="single" collapsible className="w-full">
-                    {/* Tools */}
-                    <AccordionItem value="tools" className="border-b-0">
-                      <AccordionTrigger className="py-0 font-semibold hover:no-underline">
-                        {t('Header.tools')}
+                    <AccordionItem value="interior" className="border-b-0">
+                      <AccordionTrigger className="py-2 font-semibold hover:no-underline">
+                        Interior
                       </AccordionTrigger>
-                      <AccordionContent className="mt-2">
-                        {headerTools.map((tool) => {
-                          const Icon = iconMap[tool.icon || ""];
-                          return (
-                            <LocaleLink
-                              key={tool.id}
-                              href={tool.href}
-                              className="flex items-center gap-3 p-2 rounded-md hover:bg-accent transition-colors"
-                            >
-                              {Icon && <Icon className="h-4 w-4" />}
-                              <span className="text-sm">{tool.title}</span>
-                            </LocaleLink>
-                          );
-                        })}
+                      <AccordionContent className="space-y-1">
+                        {headerInterior.map((item) => (
+                          <LocaleLink
+                            key={item.id}
+                            href={item.href}
+                            className="block rounded-lg px-2.5 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+                          >
+                            {item.title}
+                          </LocaleLink>
+                        ))}
+                      </AccordionContent>
+                    </AccordionItem>
+
+                    <AccordionItem value="outdoor" className="border-b-0">
+                      <AccordionTrigger className="py-2 font-semibold hover:no-underline">
+                        Outdoor &amp; Yard
+                      </AccordionTrigger>
+                      <AccordionContent className="space-y-1">
+                        {headerOutdoor.map((item) => (
+                          <LocaleLink
+                            key={item.id}
+                            href={item.href}
+                            className="block rounded-lg px-2.5 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+                          >
+                            {item.title}
+                          </LocaleLink>
+                        ))}
+                      </AccordionContent>
+                    </AccordionItem>
+
+                    <AccordionItem value="realestate" className="border-b-0">
+                      <AccordionTrigger className="py-2 font-semibold hover:no-underline">
+                        Real Estate &amp; Staging
+                      </AccordionTrigger>
+                      <AccordionContent className="space-y-1">
+                        {headerRealEstate.map((item) => (
+                          <LocaleLink
+                            key={item.id}
+                            href={item.href}
+                            className="block rounded-lg px-2.5 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+                          >
+                            {item.title}
+                          </LocaleLink>
+                        ))}
                       </AccordionContent>
                     </AccordionItem>
                   </Accordion>
 
-                  {/* Pricing */}
                   <LocaleLink
                     href="/pricing"
-                    className="font-semibold p-2 hover:bg-accent rounded-md transition-colors"
+                    className="rounded-lg px-2 py-2 font-semibold hover:bg-muted"
                   >
-                    {t('Header.pricing')}
+                    {t("Header.pricing")}
                   </LocaleLink>
 
-                  {/* Language */}
-                  <div className="flex items-center gap-3 p-2">
-                    <Globe className="h-4 w-4" />
+                  <div className="flex items-center justify-between px-2 py-2">
+                    <div className="flex items-center gap-2.5">
+                      <Globe className="h-4 w-4 text-muted-foreground" />
+                      <button
+                        type="button"
+                        onClick={() => switchLocale("en")}
+                        className="text-sm font-medium hover:text-primary"
+                      >
+                        English
+                      </button>
+                      <span className="text-muted-foreground">/</span>
+                      <button
+                        type="button"
+                        onClick={() => switchLocale("zh")}
+                        className="text-sm font-medium hover:text-primary"
+                      >
+                        中文
+                      </button>
+                    </div>
+
                     <button
-                      onClick={() => switchLocale("en")}
-                      className="text-sm hover:text-foreground transition-colors"
+                      type="button"
+                      onClick={toggleTheme}
+                      aria-label="Toggle color theme"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground"
                     >
-                      {locale === "zh" ? "English" : "英文"}
-                    </button>
-                    <span className="text-muted-foreground">/</span>
-                    <button
-                      onClick={() => switchLocale("zh")}
-                      className="text-sm hover:text-foreground transition-colors"
-                    >
-                      {locale === "zh" ? "中文" : "中文"}
+                      {mounted && resolvedTheme === "dark" ? (
+                        <Sun className="h-4 w-4" />
+                      ) : (
+                        <Moon className="h-4 w-4" />
+                      )}
                     </button>
                   </div>
                 </div>
 
-                {/* Auth Section */}
-                <div className="border-t pt-4 mt-4">
+                <div className="mt-4 border-t pt-4">
                   {activeUser ? (
-                    <div className="flex flex-col gap-2">
+                    <div className="flex flex-col gap-1.5">
                       <LocaleLink
                         href="/my-creations"
-                        className="p-2 hover:bg-accent rounded-md transition-colors"
+                        className="rounded-lg p-2 text-sm hover:bg-muted"
                       >
-                        {t('Header.myCreations')}
+                        {t("Header.myCreations")}
                       </LocaleLink>
                       <LocaleLink
                         href="/credits"
-                        className="p-2 hover:bg-accent rounded-md transition-colors"
+                        className="rounded-lg p-2 text-sm hover:bg-muted"
                       >
-                        {t('Header.credits')}
+                        {t("Header.credits")}
                       </LocaleLink>
                       <LocaleLink
                         href="/settings"
-                        className="p-2 hover:bg-accent rounded-md transition-colors"
+                        className="rounded-lg p-2 text-sm hover:bg-muted"
                       >
-                        {t('Header.settings')}
+                        {t("Header.settings")}
                       </LocaleLink>
                       <button
+                        type="button"
                         onClick={handleSignOut}
-                        className="p-2 text-left text-destructive hover:bg-destructive/10 rounded-md transition-colors"
+                        className="rounded-lg p-2 text-left text-sm text-destructive hover:bg-destructive/10"
                       >
-                        {t('Common.logout')}
+                        {t("Common.logout")}
                       </button>
                     </div>
                   ) : (
@@ -441,8 +553,9 @@ export function LandingHeader({ user }: { user?: User | null }) {
                       variant="outline"
                       disabled={isAuthPending}
                       onClick={handleOpenSignIn}
+                      className="w-full"
                     >
-                      {t('Common.login')}
+                      {t("Common.login")}
                     </Button>
                   )}
                 </div>
@@ -455,7 +568,6 @@ export function LandingHeader({ user }: { user?: User | null }) {
   );
 }
 
-// Separate component to avoid hydration issues with credits
 function CreditsDisplay({ userId }: { userId: string }) {
   const { balance } = useCredits(userId);
   return <span>{balance?.availableCredits ?? 0}</span>;

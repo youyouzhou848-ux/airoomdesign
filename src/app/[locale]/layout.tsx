@@ -60,8 +60,9 @@ export default async function LocaleLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem={false}
+          storageKey="airoomdesign-theme-v2"
         >
           <NextIntlClientProvider locale={locale} messages={messages}>
             <QueryProvider>
