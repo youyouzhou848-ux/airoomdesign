@@ -3,6 +3,7 @@ import { creditService, CreditTransType } from "@/services/credit";
 import { creditPackages, db } from "@/db";
 import { eq } from "drizzle-orm";
 import { getWaffoProductByKey } from "@/config/waffo-products";
+import { reportA7sRevenue, resolveWaffoRevenueAmount } from "@/lib/analytics/a7s-revenue";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -68,6 +69,10 @@ export async function POST(request: NextRequest) {
 
     const userId = typeof meta.userId === "string" ? meta.userId : undefined;
     const productKey = typeof meta.productKey === "string" ? meta.productKey : "";
+    const a7sVisitorId =
+      typeof meta.a7s_visitor_id === "string" && /^[a-f0-9]{32}$/.test(meta.a7s_visitor_id)
+        ? meta.a7s_visitor_id
+        : undefined;
     const product = getWaffoProductByKey(productKey);
 
     if (
@@ -86,6 +91,19 @@ export async function POST(request: NextRequest) {
         userId,
         reason: `Waffo ${eventType}: ${targetOrderId} (${event.mode})`,
       });
+      if (eventType === "refund.succeeded" || eventType === "chargeback.lost") {
+        const rev = resolveWaffoRevenueAmount(data, product?.priceUsd ?? 0);
+        if (rev.amount > 0) {
+          await reportA7sRevenue({
+            kind: "refund",
+            orderId: `wa_ord_${targetOrderId}`,
+            amount: rev.amount,
+            currency: rev.currency,
+            visitor: a7sVisitorId,
+            mode: event.mode,
+          });
+        }
+      }
       console.log(
         `[Waffo Webhook] ♻️ ${eventType} for ${targetOrderId}: reclaimed ${clawback.reclaimedCredits} credits across ${clawback.packagesAffected} package(s)`
       );
@@ -171,6 +189,16 @@ export async function POST(request: NextRequest) {
       transType,
       expiryDays: product.expiryDays,
       remark: `Waffo payment: ${data.productName || product.name} (${event.mode})`,
+    });
+
+    const rev = resolveWaffoRevenueAmount(data, product.priceUsd);
+    await reportA7sRevenue({
+      kind: "payment",
+      orderId: orderNo,
+      amount: rev.amount,
+      currency: rev.currency,
+      visitor: a7sVisitorId,
+      mode: event.mode,
     });
 
     console.log(`[Waffo Webhook] ✅ Granted ${product.credits} credits to ${userId} (${orderNo}, ${eventType})`);

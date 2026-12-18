@@ -23,6 +23,8 @@ export async function GET(request: NextRequest) {
   }
 
   const key = request.nextUrl.searchParams.get("product") || "";
+  const rawA7sVid = request.nextUrl.searchParams.get("a7s_vid") || "";
+  const a7sVisitorId = /^[a-f0-9]{32}$/.test(rawA7sVid) ? rawA7sVid : undefined;
   const product = getWaffoProductByKey(key);
   if (!product) {
     return NextResponse.json({ error: "Unknown product" }, { status: 400 });
@@ -55,6 +57,7 @@ export async function GET(request: NextRequest) {
         credits: product.credits,
         expiryDays: product.expiryDays,
         productType: product.productType,
+        ...(a7sVisitorId ? { a7s_visitor_id: a7sVisitorId } : {}),
       },
     });
     return NextResponse.redirect(sess.checkoutUrl);

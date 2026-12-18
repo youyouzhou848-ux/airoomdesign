@@ -44,6 +44,59 @@ interface QueuedEvent {
 }
 
 const ATTRIBUTION_KEY = "aird_attribution_v3";
+const A7S_VISITOR_RE = /^[a-f0-9]{32}$/;
+
+type A7sFn = {
+  (cmd: "visitor"): string | null | undefined;
+  (name: string, props?: Record<string, PrimitiveProp>): void;
+  q?: unknown[][];
+};
+
+function getA7s(): A7sFn | undefined {
+  if (typeof window === "undefined") return undefined;
+  const w = window as Window & { a7s?: A7sFn };
+  return typeof w.a7s === "function" ? w.a7s : undefined;
+}
+
+/**
+ * Synchronously reads the A7s visitor ID when available.
+ * Never awaits, never throws, and never delays checkout.
+ */
+export function readA7sVisitorId(): string | undefined {
+  try {
+    const id = getA7s()?.("visitor");
+    if (typeof id === "string" && A7S_VISITOR_RE.test(id)) {
+      return id;
+    }
+  } catch {
+    // Attribution is optional.
+  }
+  return undefined;
+}
+
+export function buildWaffoCheckoutUrl(productKey: string): string {
+  const base = `/api/v1/checkout/waffo?product=${encodeURIComponent(productKey)}`;
+  const vid = readA7sVisitorId();
+  return vid ? `${base}&a7s_vid=${encodeURIComponent(vid)}` : base;
+}
+
+function dispatchToA7s(name: FunnelEventName, payload: Record<string, PrimitiveProp>): void {
+  try {
+    const a7s = getA7s();
+    if (!a7s) return;
+    // A7s limits custom events to at most 16 primitive properties (strings <= 256 chars).
+    const safeProps: Record<string, PrimitiveProp> = {};
+    let count = 0;
+    for (const [k, v] of Object.entries(payload)) {
+      if (count >= 16) break;
+      safeProps[k] = typeof v === "string" ? v.slice(0, 256) : v;
+      count += 1;
+    }
+    a7s(name, safeProps);
+  } catch {
+    // Telemetry must never interrupt user flows.
+  }
+}
 const ALLOWED_UTM_RE = /^[a-z0-9][a-z0-9_-]{0,31}$/;
 const SECRET_PREFIX_RE =
   /^(sk|pk|rk|ak|ghp|gho|ghu|ghs|ghr|github_pat|glpat|xoxb|xoxp|eyj|ya29|bearer|token|secret|auth|apikey|api_key)[_-]?/i;
@@ -221,6 +274,9 @@ export function trackFunnelEvent(name: FunnelEventName, props: FunnelProps = {})
       if (value === null || value === undefined) continue;
       payload[key] = typeof value === "string" ? value.slice(0, 80) : value;
     }
+
+    // Dispatch to A7s immediately (uses its own inline <head> queue stub, independent of Vercel Analytics).
+    dispatchToA7s(name, payload);
 
     if (isVercelAnalyticsReady()) {
       dispatchToProviders(name, payload);

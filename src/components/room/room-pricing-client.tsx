@@ -14,7 +14,7 @@ import {
 import { Check, Sparkles, ShieldCheck, Loader2, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth/client";
-import { trackFunnelEvent } from "@/lib/analytics/funnel";
+import { buildWaffoCheckoutUrl, trackFunnelEvent } from "@/lib/analytics/funnel";
 
 const CREDIT_PACKS: {
   key: RoomPackKey;
@@ -159,7 +159,7 @@ export function RoomPricingClient({
       });
 
       // This GET creates a Waffo session and redirects. Never prefetch it.
-      window.location.assign(`/api/v1/checkout/waffo?product=${encodeURIComponent(key)}`);
+      window.location.assign(buildWaffoCheckoutUrl(key));
     } catch {
       toast.error("Unable to verify your sign-in status. Please try again.");
       setLoadingKey(null);

@@ -1,11 +1,11 @@
-# AI Room Design Pro (https://airoomdesign.pro)
+# AI Room Design Pro (https://www.airoomdesign.pro)
 
 > Instant AI Interior Room Design, AI Landscape & Backyard Design, and Real Estate Virtual Staging from a single photo — with one-time credit packs valid for 365 days and no subscription.
 
 ## Core Tools
-- [AI Room Design](https://airoomdesign.pro/): Upload any bedroom, living room, kitchen, or bathroom photo and restyle it in 12+ architectural styles while keeping walls, windows, and camera geometry intact.
-- [AI Landscape Design](https://airoomdesign.pro/ai-landscape-design): Upload a backyard, front yard, or patio photo to generate photorealistic garden, modern patio, tropical, or drought-tolerant xeriscape redesigns.
-- [AI Virtual Staging](https://airoomdesign.pro/ai-virtual-staging): Furnish empty real estate listings in seconds for MLS, Airbnb, and property marketing.
-- [AI Exterior Design](https://airoomdesign.pro/ai-exterior-design): Preview modern siding, paint colors, lighting, and curb appeal upgrades on any house photo.
-- [Design Styles Gallery](https://airoomdesign.pro/room-styles): Browse Modern Minimalist, Japandi, Scandinavian, Mid-Century Modern, Luxury Contemporary, Coastal, Tropical Yard, and English Garden presets.
-- [Pricing & One-Time Credit Packs](https://airoomdesign.pro/pricing): 10 credits per render. Purchased credits are valid for 365 days. Starter Pack $14.90 for 28 renders (280 credits), Standard Pack $39.90 for 96 renders (960 credits), Pro Studio Pack $99.90 for 285 renders (2,850 credits). New users get one free render (10 credits, valid for 30 days) on their first generation request.
+- [AI Room Design](https://www.airoomdesign.pro/): Upload any bedroom, living room, kitchen, or bathroom photo and restyle it in 12+ architectural styles while keeping walls, windows, and camera geometry intact.
+- [AI Landscape Design](https://www.airoomdesign.pro/ai-landscape-design): Upload a backyard, front yard, or patio photo to generate photorealistic garden, modern patio, tropical, or drought-tolerant xeriscape redesigns.
+- [AI Virtual Staging](https://www.airoomdesign.pro/ai-virtual-staging): Furnish empty real estate listings in seconds for MLS, Airbnb, and property marketing.
+- [AI Exterior Design](https://www.airoomdesign.pro/ai-exterior-design): Preview modern siding, paint colors, lighting, and curb appeal upgrades on any house photo.
+- [Design Styles Gallery](https://www.airoomdesign.pro/room-styles): Browse Modern Minimalist, Japandi, Scandinavian, Mid-Century Modern, Luxury Contemporary, Coastal, Tropical Yard, and English Garden presets.
+- [Pricing & One-Time Credit Packs](https://www.airoomdesign.pro/pricing): 10 credits per render. Purchased credits are valid for 365 days. Starter Pack $14.90 for 28 renders (280 credits), Standard Pack $39.90 for 96 renders (960 credits), Pro Studio Pack $99.90 for 285 renders (2,850 credits). New users get one free render (10 credits, valid for 30 days) on their first generation request.
