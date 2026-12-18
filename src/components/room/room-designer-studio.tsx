@@ -152,6 +152,7 @@ export function RoomDesignerStudio({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const requestSeqRef = useRef(0);
   const uploadSeqRef = useRef(0);
+  const tabRefs = useRef<Partial<Record<DesignMode, HTMLButtonElement | null>>>({});
 
   // Bounded credit balance sync when returning from Waffo payment (?payment=success).
   useEffect(() => {
@@ -416,7 +417,9 @@ export function RoomDesignerStudio({
               e.key === "ArrowRight"
                 ? (idx + 1) % DESIGN_MODES.length
                 : (idx - 1 + DESIGN_MODES.length) % DESIGN_MODES.length;
-            handleModeChange(DESIGN_MODES[nextIdx].id);
+            const nextMode = DESIGN_MODES[nextIdx].id;
+            handleModeChange(nextMode);
+            tabRefs.current[nextMode]?.focus();
           }}
         >
           {DESIGN_MODES.map((m) => {
@@ -425,6 +428,10 @@ export function RoomDesignerStudio({
             return (
               <button
                 key={m.id}
+                ref={(el) => {
+                  tabRefs.current[m.id] = el;
+                }}
+                id={`${studioPanelId}-tab-${m.id}`}
                 type="button"
                 role="tab"
                 aria-selected={active}
@@ -483,6 +490,7 @@ export function RoomDesignerStudio({
       <div
         id={studioPanelId}
         role="tabpanel"
+        aria-labelledby={`${studioPanelId}-tab-${mode}`}
         className="grid grid-cols-1 gap-5 p-4 sm:p-5 lg:grid-cols-12"
       >
         {/* Left Controls */}

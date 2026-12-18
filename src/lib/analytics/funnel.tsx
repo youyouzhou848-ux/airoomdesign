@@ -45,10 +45,13 @@ interface QueuedEvent {
 
 const ATTRIBUTION_KEY = "aird_attribution_v3";
 const ALLOWED_UTM_RE = /^[a-z0-9][a-z0-9_-]{0,31}$/;
-const SECRET_PREFIX_RE = /^(sk|pk|rk|ak|ghp|gho|glpat|xoxb|xoxp|eyj|bearer|token|secret|auth|apikey|api_key)[_-]?/i;
+const SECRET_PREFIX_RE =
+  /^(sk|pk|rk|ak|ghp|gho|ghu|ghs|ghr|github_pat|glpat|xoxb|xoxp|eyj|ya29|bearer|token|secret|auth|apikey|api_key)[_-]?/i;
+const SENSITIVE_SEGMENT_RE =
+  /(^|[_-])(pat|token|secret|key|auth|bearer|jwt|sess|session|cookie|pwd|pass|ssn)([_-]|$)/i;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const HEX_TOKEN_RE = /^[0-9a-f]{16,}$/i;
-const LONG_DIGITS_RE = /\d{9,}/; // Allows 8-digit YYYYMMDD dates while blocking 9+ digit phones/order IDs
+const PHONE_PATTERN_RE = /^\d{3}[-_]\d{3}[-_]\d{4}$/;
 const ALLOWED_PATH_RE = /^\/[a-zA-Z0-9/_-]{0,99}$/;
 
 const MAX_QUEUE_SIZE = 20;
@@ -56,37 +59,30 @@ const pendingQueue: QueuedEvent[] = [];
 let flushTimer: ReturnType<typeof setInterval> | null = null;
 let flushAttempts = 0;
 
-function looksLikeMixedCaseSecretToken(raw: string): boolean {
-  // Reject random-looking mixed-case alphanumeric tokens (e.g. "AbCdEf123xYz456" or "sk_live_AbCd123")
-  const hasUpper = /[A-Z]/.test(raw);
-  const hasLower = /[a-z]/.test(raw);
-  const hasDigit = /\d/.test(raw);
-  if (hasUpper && hasLower && hasDigit && raw.length >= 12) {
-    return true;
-  }
-  return false;
-}
-
 export function sanitizeCampaignTag(raw: unknown): string | undefined {
   if (typeof raw !== "string") return undefined;
   const trimmed = raw.trim();
   if (!trimmed || trimmed.length > 32) return undefined;
+  // Require strictly lowercase controlled campaign tags to block mixed-case random tokens (e.g. "QmZpRtVsLcNxWaYb").
+  if (/[A-Z]/.test(trimmed)) return undefined;
+  if (!ALLOWED_UTM_RE.test(trimmed)) return undefined;
+
+  const digitsOnly = trimmed.replace(/\D/g, "");
+  // Allow 8-digit YYYYMMDD campaign dates while rejecting phone numbers (e.g. 415-555-0123) and 9+ digit IDs.
+  if (digitsOnly.length >= 9 || PHONE_PATTERN_RE.test(trimmed)) {
+    return undefined;
+  }
+
   if (
-    trimmed.includes("@") ||
-    trimmed.includes("://") ||
     SECRET_PREFIX_RE.test(trimmed) ||
+    SENSITIVE_SEGMENT_RE.test(trimmed) ||
     UUID_RE.test(trimmed) ||
-    HEX_TOKEN_RE.test(trimmed) ||
-    LONG_DIGITS_RE.test(trimmed) ||
-    looksLikeMixedCaseSecretToken(trimmed)
+    HEX_TOKEN_RE.test(trimmed)
   ) {
     return undefined;
   }
-  const normalized = trimmed.toLowerCase();
-  if (!ALLOWED_UTM_RE.test(normalized)) {
-    return undefined;
-  }
-  return normalized;
+
+  return trimmed;
 }
 
 function sanitizePath(raw: unknown): string | undefined {
@@ -264,6 +260,10 @@ export function scrubAnalyticsEvent(event: AnalyticsEventArg): AnalyticsEventArg
 }
 
 export function FunnelAnalyticsProvider() {
+  useEffect(() => {
+    // Capture first-touch attribution globally on initial entry, even on non-funnel pages.
+    captureAttribution();
+  }, []);
   return <Analytics beforeSend={scrubAnalyticsEvent} />;
 }
 
