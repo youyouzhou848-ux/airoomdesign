@@ -94,6 +94,7 @@ export function LandingHeader({ user }: { user?: User | null }) {
   }, [user, mounted, isSessionPending, sessionError, activeUser]);
 
   const handleOpenSignIn = async () => {
+    setMobileMenuOpen(false);
     if (!user && (!mounted || isSessionPending)) return;
     if (!user && sessionError) {
       refetchSession?.();
@@ -500,6 +501,7 @@ export function LandingHeader({ user }: { user?: User | null }) {
 
                   <LocaleLink
                     href="/pricing"
+                    onClick={() => setMobileMenuOpen(false)}
                     className="rounded-lg px-2 py-2 font-semibold hover:bg-muted"
                   >
                     {t("Header.pricing")}

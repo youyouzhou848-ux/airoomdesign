@@ -94,7 +94,7 @@ export function RoomPricingClient({
     const observer = new IntersectionObserver(
       (entries) => {
         if (pricingTrackedRef.current) return;
-        if (entries.some((entry) => entry.isIntersecting)) {
+        if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.25)) {
           pricingTrackedRef.current = true;
           trackFunnelEvent("pricing_view", { placement: "landing_embedded" });
           observer.disconnect();

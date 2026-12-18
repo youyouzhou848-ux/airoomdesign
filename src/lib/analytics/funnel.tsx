@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Analytics, type BeforeSendEvent } from "@vercel/analytics/react";
+import { Analytics, type AnalyticsProps } from "@vercel/analytics/react";
 import { track } from "@vercel/analytics";
 
 export type FunnelEventName =
@@ -26,8 +26,11 @@ export type FunnelEventName =
 
 type PrimitiveProp = string | number | boolean;
 type FunnelProps = Record<string, PrimitiveProp | null | undefined>;
+type AnalyticsBeforeSend = NonNullable<AnalyticsProps["beforeSend"]>;
+type AnalyticsEventArg = Parameters<AnalyticsBeforeSend>[0];
 
 interface AttributionContext {
+  initialized?: boolean;
   utm_source?: string;
   utm_medium?: string;
   utm_campaign?: string;
@@ -40,9 +43,12 @@ interface QueuedEvent {
   payload: Record<string, PrimitiveProp>;
 }
 
-const ATTRIBUTION_KEY = "aird_attribution_v2";
-const ALLOWED_UTM_RE = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/;
-const LONG_DIGITS_RE = /\d{8,}/;
+const ATTRIBUTION_KEY = "aird_attribution_v3";
+const ALLOWED_UTM_RE = /^[a-z0-9][a-z0-9_-]{0,31}$/;
+const SECRET_PREFIX_RE = /^(sk|pk|rk|ak|ghp|gho|glpat|xoxb|xoxp|eyj|bearer|token|secret|auth|apikey|api_key)[_-]?/i;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const HEX_TOKEN_RE = /^[0-9a-f]{16,}$/i;
+const LONG_DIGITS_RE = /\d{9,}/; // Allows 8-digit YYYYMMDD dates while blocking 9+ digit phones/order IDs
 const ALLOWED_PATH_RE = /^\/[a-zA-Z0-9/_-]{0,99}$/;
 
 const MAX_QUEUE_SIZE = 20;
@@ -50,20 +56,37 @@ const pendingQueue: QueuedEvent[] = [];
 let flushTimer: ReturnType<typeof setInterval> | null = null;
 let flushAttempts = 0;
 
-function sanitizeCampaignTag(raw: unknown): string | undefined {
+function looksLikeMixedCaseSecretToken(raw: string): boolean {
+  // Reject random-looking mixed-case alphanumeric tokens (e.g. "AbCdEf123xYz456" or "sk_live_AbCd123")
+  const hasUpper = /[A-Z]/.test(raw);
+  const hasLower = /[a-z]/.test(raw);
+  const hasDigit = /\d/.test(raw);
+  if (hasUpper && hasLower && hasDigit && raw.length >= 12) {
+    return true;
+  }
+  return false;
+}
+
+export function sanitizeCampaignTag(raw: unknown): string | undefined {
   if (typeof raw !== "string") return undefined;
   const trimmed = raw.trim();
-  if (!trimmed || trimmed.length > 64) return undefined;
-  // Reject emails, URLs, whitespace, long numeric identifiers (phones/order IDs), or unusual tokens.
+  if (!trimmed || trimmed.length > 32) return undefined;
   if (
     trimmed.includes("@") ||
     trimmed.includes("://") ||
+    SECRET_PREFIX_RE.test(trimmed) ||
+    UUID_RE.test(trimmed) ||
+    HEX_TOKEN_RE.test(trimmed) ||
     LONG_DIGITS_RE.test(trimmed) ||
-    !ALLOWED_UTM_RE.test(trimmed)
+    looksLikeMixedCaseSecretToken(trimmed)
   ) {
     return undefined;
   }
-  return trimmed.toLowerCase();
+  const normalized = trimmed.toLowerCase();
+  if (!ALLOWED_UTM_RE.test(normalized)) {
+    return undefined;
+  }
+  return normalized;
 }
 
 function sanitizePath(raw: unknown): string | undefined {
@@ -73,68 +96,62 @@ function sanitizePath(raw: unknown): string | undefined {
   return trimmed;
 }
 
-function readStoredAttribution(): AttributionContext {
+function readStoredAttribution(): AttributionContext | null {
   try {
     const raw = window.sessionStorage.getItem(ATTRIBUTION_KEY);
-    if (!raw) return {};
+    if (!raw) return null;
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      return {};
+      return null;
     }
     const obj = parsed as Record<string, unknown>;
+    if (obj.initialized !== true) {
+      return null;
+    }
     return {
+      initialized: true,
       utm_source: sanitizeCampaignTag(obj.utm_source),
       utm_medium: sanitizeCampaignTag(obj.utm_medium),
       utm_campaign: sanitizeCampaignTag(obj.utm_campaign),
       utm_content: sanitizeCampaignTag(obj.utm_content),
-      landing_path: typeof obj.landing_path === "string" ? sanitizePath(obj.landing_path) : undefined,
+      landing_path: typeof obj.landing_path === "string" ? sanitizePath(obj.landing_path) : "/",
     };
   } catch {
-    return {};
+    return null;
   }
 }
 
 /**
- * First-touch session attribution (strictly no-PII).
- * Preserves the first valid campaign snapshot & landing_path for the session so
- * multi-step funnels never mix first-touch and last-touch parameters.
+ * Pure first-touch session attribution (strictly no-PII).
+ * Captures the landing page and initial campaign snapshot exactly once per session so
+ * organic first visits are never retroactively overwritten by mid-session query params.
  */
 export function captureAttribution(): AttributionContext {
   if (typeof window === "undefined") return {};
 
   try {
-    const stored = readStoredAttribution();
-    const params = new URLSearchParams(window.location.search);
+    const existing = readStoredAttribution();
+    if (existing) {
+      return existing;
+    }
 
-    const incoming: AttributionContext = {
+    const params = new URLSearchParams(window.location.search);
+    const snapshot: AttributionContext = {
+      initialized: true,
       utm_source: sanitizeCampaignTag(params.get("utm_source")),
       utm_medium: sanitizeCampaignTag(params.get("utm_medium")),
       utm_campaign: sanitizeCampaignTag(params.get("utm_campaign")),
       utm_content: sanitizeCampaignTag(params.get("utm_content")),
-    };
-
-    const hasStoredCampaign = Boolean(
-      stored.utm_source || stored.utm_medium || stored.utm_campaign || stored.utm_content
-    );
-    const hasIncomingCampaign = Boolean(
-      incoming.utm_source || incoming.utm_medium || incoming.utm_campaign || incoming.utm_content
-    );
-
-    const merged: AttributionContext = {
-      utm_source: hasStoredCampaign ? stored.utm_source : hasIncomingCampaign ? incoming.utm_source : undefined,
-      utm_medium: hasStoredCampaign ? stored.utm_medium : hasIncomingCampaign ? incoming.utm_medium : undefined,
-      utm_campaign: hasStoredCampaign ? stored.utm_campaign : hasIncomingCampaign ? incoming.utm_campaign : undefined,
-      utm_content: hasStoredCampaign ? stored.utm_content : hasIncomingCampaign ? incoming.utm_content : undefined,
-      landing_path: stored.landing_path || sanitizePath(window.location.pathname) || "/",
+      landing_path: sanitizePath(window.location.pathname) || "/",
     };
 
     try {
-      window.sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(merged));
+      window.sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(snapshot));
     } catch {
-      // Ignore storage write failures (e.g. private browsing quota).
+      // Ignore storage write failures in restricted browsing modes.
     }
 
-    return merged;
+    return snapshot;
   } catch {
     return {};
   }
@@ -223,9 +240,13 @@ export function trackFunnelEvent(name: FunnelEventName, props: FunnelProps = {})
   }
 }
 
-function scrubAnalyticsEvent(event: BeforeSendEvent): BeforeSendEvent | null {
+export function scrubAnalyticsEvent(event: AnalyticsEventArg): AnalyticsEventArg | null {
   try {
-    const parsed = new URL(event.url);
+    const baseOrigin =
+      typeof window !== "undefined" && window.location?.origin
+        ? window.location.origin
+        : "https://www.airoomdesign.pro";
+    const parsed = new URL(event.url, baseOrigin);
     const cleanParams = new URLSearchParams();
     for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
       const clean = sanitizeCampaignTag(parsed.searchParams.get(key));
@@ -237,7 +258,8 @@ function scrubAnalyticsEvent(event: BeforeSendEvent): BeforeSendEvent | null {
       url: `${parsed.origin}${parsed.pathname}${qs ? `?${qs}` : ""}`,
     };
   } catch {
-    return event;
+    // Drop unparseable URLs rather than leaking potentially sensitive raw query parameters.
+    return null;
   }
 }
 

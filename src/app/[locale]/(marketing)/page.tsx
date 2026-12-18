@@ -5,7 +5,7 @@ import { DesignLandingPage } from "@/components/room/design-landing-page";
 export const metadata: Metadata = {
   title: "AI Room Design — Redesign Any Room & Backyard from a Photo",
   description:
-    "Upload a room or yard photo and generate photorealistic AI interior & landscape redesigns in seconds. 12+ styles, exact wall preservation, and one-time credit packs valid for 365 days.",
+    "Upload a room or yard photo and generate photorealistic AI interior & landscape redesigns in seconds. 12+ styles, structure-preserving mode, and one-time credit packs valid for 365 days.",
   alternates: { canonical: "https://www.airoomdesign.pro/" },
 };
 
@@ -17,7 +17,7 @@ export default function HomePage() {
       previewSubject="AI Room Design"
       badge="AI Interior & Landscape Studio · One-Time Credits, No Subscription Trap"
       h1="AI Room Design from Any Photo"
-      lead="Upload a snapshot of your living room, bedroom, kitchen, or backyard. Preview 12+ architectural styles while keeping your exact walls, windows, and layout intact."
+      lead="Upload a snapshot of your living room, bedroom, kitchen, or backyard. Preview 12+ architectural styles with structure-preserving mode designed to retain your walls, windows, and camera perspective."
       directAnswer={`Turn indoor or outdoor photos into realistic design previews. One-time packs start at ${STARTER_OFFER.summary}. Paid renders include commercial and real estate listing rights.`}
       useCases={[
         {
@@ -35,8 +35,8 @@ export default function HomePage() {
       ]}
       faqs={[
         {
-          q: "Does AI Room Design Pro keep my existing walls, windows, and doors?",
-          a: "Yes. Use Strict or Balanced Structure Lock to preserve your room's exact geometry, window placement, and camera perspective while upgrading furniture, flooring, paint, and lighting.",
+          q: "Does AI Room Design Pro preserve my existing walls, windows, and doors?",
+          a: "Yes — Structure-Preserving (Strict) and Balanced modes are designed to retain your room's walls, window placement, and camera perspective while upgrading furniture, flooring, paint, and lighting. AI outputs can vary slightly on complex angles.",
         },
         {
           q: "Do I need a monthly subscription?",

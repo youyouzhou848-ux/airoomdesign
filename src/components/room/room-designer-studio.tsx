@@ -87,7 +87,7 @@ function refreshCurrentUserCredits(): void {
   const uid = store.userId;
   store.invalidate();
   if (uid) {
-    void store.fetchBalance(uid, true);
+    void store.fetchBalance(true, uid);
   }
 }
 
@@ -97,6 +97,7 @@ export function RoomDesignerStudio({
   initialCustomPrompt = "",
   previewSubject,
 }: StudioProps) {
+  const studioPanelId = useId();
   const spaceTypeSelectId = useId();
   const fidelitySelectId = useId();
 
@@ -143,12 +144,14 @@ export function RoomDesignerStudio({
 
   const [sourceImage, setSourceImage] = useState<string>(defaultSample.url);
   const [isCustomUpload, setIsCustomUpload] = useState(false);
+  const [preparingImage, setPreparingImage] = useState(false);
   const [result, setResult] = useState<GeneratedResultSnapshot | null>(null);
   const [sliderPos, setSliderPos] = useState(50);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<React.ReactNode>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const requestSeqRef = useRef(0);
+  const uploadSeqRef = useRef(0);
 
   // Bounded credit balance sync when returning from Waffo payment (?payment=success).
   useEffect(() => {
@@ -188,6 +191,8 @@ export function RoomDesignerStudio({
         ? SAMPLE_PHOTOS.find((p) => p.mode === "landscape")
         : undefined);
     if (sample && isSamplePhoto(sourceImage)) {
+      uploadSeqRef.current += 1;
+      setPreparingImage(false);
       setSourceImage(sample.url);
       setIsCustomUpload(false);
     }
@@ -198,6 +203,9 @@ export function RoomDesignerStudio({
 
   const handleSampleSelect = (sample: (typeof SAMPLE_PHOTOS)[number]) => {
     if (loading) return;
+    // Invalidate any in-flight file read so a stale upload never overwrites the chosen sample.
+    uploadSeqRef.current += 1;
+    setPreparingImage(false);
     const modeChanged = sample.mode !== mode;
     if (modeChanged) {
       setMode(sample.mode);
@@ -228,10 +236,14 @@ export function RoomDesignerStudio({
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
+    const uploadSeq = ++uploadSeqRef.current;
+    setPreparingImage(true);
+    setErrorMsg(null);
     try {
-      setErrorMsg(null);
       const dataUrl = await resizeImageToDataUrl(file);
+      if (uploadSeqRef.current !== uploadSeq) return;
       setSourceImage(dataUrl);
       setIsCustomUpload(true);
       setResult(null);
@@ -241,7 +253,12 @@ export function RoomDesignerStudio({
         file_kb: Math.round(file.size / 1024),
       });
     } catch {
+      if (uploadSeqRef.current !== uploadSeq) return;
       setErrorMsg("Could not read that image. Please try a JPG, PNG, or WebP file.");
+    } finally {
+      if (uploadSeqRef.current === uploadSeq) {
+        setPreparingImage(false);
+      }
     }
   };
 
@@ -257,7 +274,7 @@ export function RoomDesignerStudio({
   };
 
   const handleGenerate = async () => {
-    if (loading) return;
+    if (loading || preparingImage) return;
     const currentSeq = ++requestSeqRef.current;
     const snapMode = mode;
     const snapSpaceType = spaceType;
@@ -387,7 +404,21 @@ export function RoomDesignerStudio({
     <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-border bg-card shadow-[0_18px_52px_-20px_rgba(18,15,16,0.14)] dark:shadow-none">
       {/* Raphael-style Top Tab Bar with Underline Indicator & Structure-Preserving Switch */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 pt-3 sm:px-6">
-        <div role="tablist" aria-label="Design mode" className="flex flex-wrap items-center gap-1 sm:gap-2">
+        <div
+          role="tablist"
+          aria-label="Design mode"
+          className="flex flex-wrap items-center gap-1 sm:gap-2"
+          onKeyDown={(e) => {
+            if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+            e.preventDefault();
+            const idx = DESIGN_MODES.findIndex((m) => m.id === mode);
+            const nextIdx =
+              e.key === "ArrowRight"
+                ? (idx + 1) % DESIGN_MODES.length
+                : (idx - 1 + DESIGN_MODES.length) % DESIGN_MODES.length;
+            handleModeChange(DESIGN_MODES[nextIdx].id);
+          }}
+        >
           {DESIGN_MODES.map((m) => {
             const Icon = MODE_ICONS[m.id];
             const active = m.id === mode;
@@ -397,6 +428,8 @@ export function RoomDesignerStudio({
                 type="button"
                 role="tab"
                 aria-selected={active}
+                aria-controls={studioPanelId}
+                tabIndex={active ? 0 : -1}
                 disabled={loading}
                 onClick={() => handleModeChange(m.id)}
                 className={`relative inline-flex items-center gap-2 px-3 pb-3 pt-1.5 text-sm font-semibold transition-colors disabled:opacity-60 ${
@@ -447,7 +480,11 @@ export function RoomDesignerStudio({
       </div>
 
       {/* Main 2-Column Studio Body */}
-      <div className="grid grid-cols-1 gap-5 p-4 sm:p-5 lg:grid-cols-12">
+      <div
+        id={studioPanelId}
+        role="tabpanel"
+        className="grid grid-cols-1 gap-5 p-4 sm:p-5 lg:grid-cols-12"
+      >
         {/* Left Controls */}
         <div className="flex flex-col justify-between space-y-3 lg:col-span-5">
           <div className="space-y-3">
@@ -621,12 +658,17 @@ export function RoomDesignerStudio({
           <div className="space-y-2.5 pt-1">
             <button
               type="button"
-              disabled={loading}
+              disabled={loading || preparingImage}
               onClick={handleGenerate}
               className="flex w-full items-center justify-between rounded-2xl bg-primary px-5 py-3.5 text-sm font-bold text-primary-foreground shadow-md transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <span className="inline-flex items-center gap-2">
-                {loading ? (
+                {preparingImage ? (
+                  <>
+                    <RefreshCw className="h-4 w-4 animate-spin" />
+                    Preparing your photo...
+                  </>
+                ) : loading ? (
                   <>
                     <RefreshCw className="h-4 w-4 animate-spin" />
                     Redesigning your {spaceType.toLowerCase()}...
