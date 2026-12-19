@@ -732,6 +732,135 @@ export const TOOL_LANDINGS: Record<string, ToolLandingConfig> = {
       },
     ],
   },
+
+  "ai-floor-plan-generator": {
+    slug: "ai-floor-plan-generator",
+    breadcrumbLabel: "AI Floor Plan Generator",
+    mode: "room",
+    initialSpaceType: "Living Room",
+    initialCustomPrompt:
+      "Generate a crisp, furnished 3D top-down architectural floor plan visualization from this sketch, 2D layout, or room photo. Show realistic wood flooring, sofa, dining, kitchen island, bedroom zones, clean walls, and natural lighting on a clean neutral architectural background while preserving overall room proportions.",
+    seoTitle: "AI Floor Plan Generator — 2D Sketch to 3D Furnished Layouts",
+    seoDescription: `Turn hand-drawn sketches, 2D blueprints, or room ideas into furnished 3D floor plan visualizations with AI. One-time credit packs from ${STARTER_OFFER.summary}, no subscription.`,
+    badge: `AI Floor Plan Generator · 2D & 3D Layouts · No Subscription`,
+    h1: "AI Floor Plan Generator for 2D & 3D Room Layouts",
+    lead: `Upload a rough hand-drawn sketch, existing 2D blueprint, or room photo and generate a photorealistic furnished 3D floor plan layout in seconds—pay once for ${ROOM_PACK_DAYS}-day credits with zero subscription trap.`,
+    directAnswer: `AI Room Design Pro's AI Floor Plan Generator transforms sketches, 2D floor plans, and room layouts into realistic furnished 3D architectural visualizations in seconds. Unlike monthly SaaS tools, one-time credit packs start at ${STARTER_OFFER.summary} (down to ${PRO_OFFER.perRender} per render), stay valid for ${ROOM_PACK_DAYS} days, and include commercial usage rights.`,
+    useCases: [
+      {
+        title: "Homeowners, Renovators & ADU Planning",
+        desc: "Test open-concept kitchen layouts, bedroom proportions, and furniture flow from a quick paper sketch before paying an architect.",
+      },
+      {
+        title: "Real Estate Listings & Marketing Cutaways",
+        desc: "Convert flat black-and-white listing floor plans into vibrant 3D furnished layouts that help buyers grasp space immediately.",
+      },
+      {
+        title: "One-Time Credits Built for Real Projects",
+        desc: `Skip recurring monthly CAD subscriptions. Start at ${STARTER_OFFER.summary} (${STARTER_OFFER.perRender}/render) and use credits anytime over ${ROOM_PACK_DAYS} days.`,
+      },
+    ],
+    faqs: [
+      {
+        q: "What can I upload to the AI Floor Plan Generator?",
+        a: "Upload a clean photo of a hand-drawn floor plan sketch, a 2D blueprint screenshot (JPG, PNG, or WebP), or an existing room photo to visualize furnished layout concepts.",
+      },
+      {
+        q: "Are AI-generated floor plans licensed construction blueprints?",
+        a: "No. Outputs are conceptual 3D floor plan visualizations for space planning, client presentations, and property marketing—always use a licensed architect or engineer for permit drawings.",
+      },
+      {
+        q: "Do I need a monthly subscription to generate floor plans?",
+        a: `No. Pay once for a credit pack starting at ${STARTER_OFFER.summary} (valid for ${ROOM_PACK_DAYS} days). ${TRIAL_TERMS}`,
+      },
+    ],
+  },
+
+  "ai-room-decorator": {
+    slug: "ai-room-decorator",
+    breadcrumbLabel: "AI Room Decorator",
+    mode: "room",
+    initialSpaceType: "Living Room",
+    initialCustomPrompt:
+      "Redecorate this room with cohesive designer furniture, layered warm lighting, area rug, wall art, curtains, and curated decor accessories while strictly preserving existing walls, windows, ceiling height, and room layout.",
+    seoTitle: "AI Room Decorator — Instant Room Decorating from a Photo",
+    seoDescription: `Upload any room photo and test 12+ interior decorating styles in seconds with our AI Room Decorator. Structure-preserving results and one-time credit packs from ${STARTER_OFFER.summary}.`,
+    badge: "AI Room Decorator · 12+ Designer Styles · Structure Lock",
+    h1: "AI Room Decorator: Restyle Any Room from a Photo",
+    lead: "Snap a photo of your bedroom, living room, apartment, or dining space and preview complete decorating makeovers—rugs, wall colors, lighting, curtains, and art—while keeping your real walls and windows intact.",
+    directAnswer: `AI Room Design Pro's AI Room Decorator lets renters, homeowners, and hosts upload a single room photo to preview photorealistic decorating ideas across 12+ curated styles while keeping exact room geometry unchanged. One-time credit packs start at ${STARTER_OFFER.summary} with no monthly subscription.`,
+    useCases: [
+      {
+        title: "Renter-Friendly & Budget Makeovers",
+        desc: "Preview how new rugs, curtains, lamps, throw pillows, and accent walls transform your apartment without touching permanent walls.",
+      },
+      {
+        title: "Compare 12+ Interior Decorating Styles",
+        desc: "Test Japandi, Modern Minimalist, Scandinavian, Mid-Century Modern, Coastal, and Luxury Contemporary side by side on your exact space.",
+      },
+      {
+        title: "Airbnb & Short-Term Rental Refresh",
+        desc: "Plan high-impact decor upgrades that boost listing click-through rates before ordering a single piece of furniture.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Will the AI Room Decorator keep my room's real windows and doors?",
+        a: "Yes. Enable Strict or Balanced Structure Lock to preserve your walls, windows, door frames, and camera perspective while refreshing furniture and decor.",
+      },
+      {
+        q: "How much does the AI Room Decorator cost?",
+        a: `One-time credit packs start at ${STARTER_OFFER.summary} (${STARTER_OFFER.perRender}/render) and scale down to ${PRO_OFFER.perRender}/render on the Pro Studio Pack—valid for ${ROOM_PACK_DAYS} days with no subscription. ${TRIAL_TERMS}`,
+      },
+      {
+        q: "Can I decorate bedrooms, living rooms, and home offices?",
+        a: "Yes. Choose any room type and style preset above, or add custom instructions for specific colors, materials, or lighting moods.",
+      },
+    ],
+  },
+
+  "ai-furniture-placement": {
+    slug: "ai-furniture-placement",
+    breadcrumbLabel: "AI Furniture Placement",
+    mode: "room",
+    initialSpaceType: "Living Room",
+    initialCustomPrompt:
+      "Rearrange and place well-proportioned modern furniture (sofa, accent chairs, coffee table, rug, shelving, and lighting) into an optimal functional layout for this room. Strictly preserve all existing walls, windows, flooring, ceiling, and architectural structure.",
+    seoTitle: "AI Furniture Placement — Rearrange & Preview Room Layouts",
+    seoDescription: `Test new furniture arrangements in your real room photo with AI Furniture Placement. Keep your walls and windows unchanged while comparing layouts with one-time credit packs from ${STARTER_OFFER.summary}.`,
+    badge: "AI Furniture Placement · Keep Walls Intact · Smart Layouts",
+    h1: "AI Furniture Placement Tool for Real Room Photos",
+    lead: "Unsure where the sectional, dining table, or bed fits best? Upload a photo of your empty or furnished room to test realistic furniture placement and traffic flow—without moving heavy pieces first.",
+    directAnswer: `AI Room Design Pro's AI Furniture Placement tool helps homeowners, renters, and stagers test realistic furniture arrangements directly inside their real room photo while preserving walls, windows, and flooring. One-time credit packs start at ${STARTER_OFFER.summary} with zero subscription.`,
+    useCases: [
+      {
+        title: "Rearrange Awkward or Small Rooms",
+        desc: "Compare sectional vs. sofa-and-accent-chair layouts in narrow living rooms, open-concept spaces, or compact bedrooms.",
+      },
+      {
+        title: "Preview Before Buying New Furniture",
+        desc: "Check visual scale, rug sizing, and walking clearance in your actual room photo before ordering large pieces online.",
+      },
+      {
+        title: "Virtual Staging for Empty Listings",
+        desc: "Turn bare floors into balanced, buyer-ready furniture layouts with commercial and MLS usage rights included on paid packs.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Does AI Furniture Placement change my walls or windows?",
+        a: "No. Use Strict Structure Lock to keep your room's exact walls, windows, doorways, and perspective intact while testing different furniture layouts.",
+      },
+      {
+        q: "Can I use it on both empty rooms and already-furnished rooms?",
+        a: "Yes. Upload an empty room to test new furniture layouts, or upload a furnished room to preview a cleaner, rearranged layout.",
+      },
+      {
+        q: "Is there a recurring subscription?",
+        a: `No. One-time credit packs start at ${STARTER_OFFER.summary} and remain valid for ${ROOM_PACK_DAYS} days. ${TRIAL_TERMS}`,
+      },
+    ],
+  },
 };
 
 export const TOOL_LANDING_SLUGS = Object.keys(TOOL_LANDINGS);

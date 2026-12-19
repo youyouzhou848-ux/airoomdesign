@@ -44,8 +44,9 @@ export const sidebarNavigation: NavGroup[] = [
 
 export const headerInterior = [
   { id: "room", title: "AI Room Design", subtitle: "All indoor rooms from one photo", href: "/", badge: "Popular" },
+  { id: "decorator", title: "AI Room Decorator", subtitle: "Restyle decor, rugs, lighting & art", href: "/ai-room-decorator", badge: "New" },
   { id: "living", title: "AI Living Room", subtitle: "Sofas, rugs, lighting & wall palettes", href: "/ai-living-room-design" },
-  { id: "kitchen", title: "AI Kitchen Design", subtitle: "Cabinets, islands & backsplashes", href: "/ai-kitchen-design", badge: "New" },
+  { id: "kitchen", title: "AI Kitchen Design", subtitle: "Cabinets, islands & backsplashes", href: "/ai-kitchen-design" },
   { id: "bathroom", title: "AI Bathroom Design", subtitle: "Vanities, walk-in showers & tile", href: "/ai-bathroom-design" },
   { id: "bedroom", title: "AI Bedroom Design", subtitle: "Cozy & luxury bedroom makeovers", href: "/ai-bedroom-design" },
   { id: "flooring", title: "AI Flooring Design", subtitle: "Preview hardwood, tile & LVP", href: "/ai-flooring-design" },
@@ -65,6 +66,8 @@ export const headerRealEstate = [
   { id: "realtors", title: "Virtual Staging for Realtors", subtitle: `Structure-preserving staging · from ${PRO_OFFER.perRender}/photo`, href: "/virtual-staging-for-realtors", badge: "Pro" },
   { id: "airbnb", title: "Airbnb Room Makeover", subtitle: "Preview upgrades before buying furniture", href: "/airbnb-room-makeover-ai" },
   { id: "declutter", title: "AI Furniture Removal", subtitle: "Clear cluttered rooms before staging", href: "/ai-furniture-removal" },
+  { id: "placement", title: "AI Furniture Placement", subtitle: "Test room layouts keeping walls intact", href: "/ai-furniture-placement", badge: "New" },
+  { id: "floorplan-gen", title: "AI Floor Plan Generator", subtitle: "Turn 2D sketches into 3D layouts", href: "/ai-floor-plan-generator", badge: "Hot" },
   { id: "floorplan", title: "Floor Plan to 3D AI", subtitle: "Convert 2D blueprints into 3D renders", href: "/floor-plan-to-3d" },
   { id: "styles", title: "Explore 12+ Styles", subtitle: "Japandi, Minimalist, Coastal & more", href: "/room-styles" },
 ];

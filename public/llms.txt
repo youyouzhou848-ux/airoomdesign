@@ -4,6 +4,9 @@
 
 ## Core Tools
 - [AI Room Design](https://www.airoomdesign.pro/): Upload any bedroom, living room, kitchen, or bathroom photo and restyle it in 12+ architectural styles while keeping walls, windows, and camera geometry intact.
+- [AI Floor Plan Generator](https://www.airoomdesign.pro/ai-floor-plan-generator): Convert hand-drawn sketches, 2D blueprints, or room ideas into furnished 3D floor plan visualizations with one-time credit packs.
+- [AI Room Decorator](https://www.airoomdesign.pro/ai-room-decorator): Restyle any room's decor, rugs, lighting, wall colors, and art from a single photo while keeping walls and windows unchanged.
+- [AI Furniture Placement](https://www.airoomdesign.pro/ai-furniture-placement): Rearrange and preview realistic furniture layouts inside your real room photo with Structure Lock.
 - [AI Landscape Design](https://www.airoomdesign.pro/ai-landscape-design): Upload a backyard, front yard, or patio photo to generate photorealistic garden, modern patio, tropical, or drought-tolerant xeriscape redesigns.
 - [AI Virtual Staging](https://www.airoomdesign.pro/ai-virtual-staging): Furnish empty real estate listings in seconds for MLS, Airbnb, and property marketing.
 - [AI Exterior Design](https://www.airoomdesign.pro/ai-exterior-design): Preview modern siding, paint colors, lighting, and curb appeal upgrades on any house photo.
