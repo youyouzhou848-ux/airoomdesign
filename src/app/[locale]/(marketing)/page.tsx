@@ -152,6 +152,38 @@ export default function HomePage() {
                   • Home Photo Privacy &amp; On-Demand Deletion Guide
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/guides/best-ai-kitchen-design-tools"
+                  className="text-foreground hover:text-primary hover:underline"
+                >
+                  • Best AI Kitchen Design &amp; Remodel Tools (2026)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/guides/best-ai-bathroom-design-tools"
+                  className="text-foreground hover:text-primary hover:underline"
+                >
+                  • Best AI Bathroom Design &amp; Remodel Tools (2026)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/guides/ai-house-paint-color-visualizer"
+                  className="text-foreground hover:text-primary hover:underline"
+                >
+                  • AI House Paint Color Visualizer (Exterior Guide)
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/guides/best-ai-landscape-design-apps-2026"
+                  className="text-foreground hover:text-primary hover:underline"
+                >
+                  • Best AI Landscape, Backyard &amp; Pool Design Apps (2026)
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

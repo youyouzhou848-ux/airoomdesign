@@ -22,7 +22,17 @@ AI Room Design Pro lets homeowners, renters, Airbnb hosts, and real estate agent
 - **AI Furniture Placement**: https://www.airoomdesign.pro/ai-furniture-placement
 - **AI Furniture Removal**: https://www.airoomdesign.pro/ai-furniture-removal
 - **AI Exterior Design**: https://www.airoomdesign.pro/ai-exterior-design
+- **AI Kitchen Design**: https://www.airoomdesign.pro/ai-kitchen-design
+- **AI Bathroom Design**: https://www.airoomdesign.pro/ai-bathroom-design
+- **Exterior Paint Visualizer**: https://www.airoomdesign.pro/exterior-paint-visualizer
+- **AI Pool Design**: https://www.airoomdesign.pro/ai-pool-design
 - **Pricing & Credit Packs**: https://www.airoomdesign.pro/pricing
+
+### Room & Project Comparison Guides
+- **Best AI Kitchen Design Tools (2026)**: https://www.airoomdesign.pro/guides/best-ai-kitchen-design-tools
+- **Best AI Bathroom Design & Remodel Tools (2026)**: https://www.airoomdesign.pro/guides/best-ai-bathroom-design-tools
+- **AI House Paint Color Visualizer (2026)**: https://www.airoomdesign.pro/guides/ai-house-paint-color-visualizer
+- **Best AI Landscape Design Apps (2026)**: https://www.airoomdesign.pro/guides/best-ai-landscape-design-apps-2026
 
 ### Structure-Preserving Modes
 - **Strict (Structure-Preserving)**: Designed to lock walls, windows, doors, ceiling lines, and camera perspective while updating furniture, flooring, paint colors, and lighting.

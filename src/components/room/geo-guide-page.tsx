@@ -25,6 +25,8 @@ export interface GeoGuideProps {
   sections: GeoGuideSection[];
   faqs: GeoGuideFaq[];
   relatedLinks: Array<{ label: string; href: string }>;
+  ctaHref?: string;
+  ctaLabel?: string;
 }
 
 export function GeoGuidePage({
@@ -37,6 +39,8 @@ export function GeoGuidePage({
   sections,
   faqs,
   relatedLinks,
+  ctaHref = "/",
+  ctaLabel = "Open AI Room Studio",
 }: GeoGuideProps) {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -183,10 +187,10 @@ export function GeoGuidePage({
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link
-            href="/"
+            href={ctaHref}
             className="inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground hover:opacity-90"
           >
-            Open AI Room Studio
+            {ctaLabel}
           </Link>
           <Link
             href="/pricing"

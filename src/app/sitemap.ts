@@ -50,6 +50,26 @@ const ROUTES: {
     priority: 0.75,
     changeFrequency: "monthly",
   },
+  {
+    path: "guides/best-ai-kitchen-design-tools",
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
+  {
+    path: "guides/best-ai-bathroom-design-tools",
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
+  {
+    path: "guides/ai-house-paint-color-visualizer",
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
+  {
+    path: "guides/best-ai-landscape-design-apps-2026",
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
   { path: "room-styles", priority: 0.8, changeFrequency: "weekly" },
   { path: "pricing", priority: 0.9, changeFrequency: "weekly" },
   { path: "faq", priority: 0.7, changeFrequency: "weekly" },
