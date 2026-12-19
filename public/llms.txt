@@ -12,3 +12,10 @@
 - [AI Exterior Design](https://www.airoomdesign.pro/ai-exterior-design): Preview modern siding, paint colors, lighting, and curb appeal upgrades on any house photo.
 - [Design Styles Gallery](https://www.airoomdesign.pro/room-styles): Browse Modern Minimalist, Japandi, Scandinavian, Mid-Century Modern, Luxury Contemporary, Coastal, Tropical Yard, and English Garden presets.
 - [Pricing & One-Time Credit Packs](https://www.airoomdesign.pro/pricing): 10 credits per render. Purchased credits are valid for 365 days. Starter Pack $14.90 for 28 renders (280 credits), Standard Pack $39.90 for 96 renders (960 credits), Pro Studio Pack $99.90 for 285 renders (2,850 credits). New users get one free render (10 credits, valid for 30 days) on their first generation request.
+
+## Complete Reference & GEO Guides
+- [Full Knowledge Base (llms-full.txt)](https://www.airoomdesign.pro/llms-full.txt): Single-file product specification, transparent pricing table, competitor comparison, privacy/deletion rules, and MLS compliance reference.
+- [RoomGPT vs Interior AI vs REimagineHome (2026 Comparison)](https://www.airoomdesign.pro/compare/roomgpt-vs-interior-ai-vs-reimaginehome): Pricing, free tiers, and one-time vs subscription breakdown.
+- [Why AI Interior Design Warps Windows & Doors (5 Photo Tips)](https://www.airoomdesign.pro/guides/how-to-prevent-ai-warping-windows-doors): Practical workflow to preserve walls, windows, and geometry.
+- [MLS Rules & Commercial Rights for AI Virtual Staging](https://www.airoomdesign.pro/guides/ai-virtual-staging-mls-rules-commercial-rights): NAR Article 12 & disclosure checklist for real estate agents.
+- [AI Room Design Privacy & Photo Deletion Guide](https://www.airoomdesign.pro/guides/ai-room-design-privacy-photo-deletion): How uploaded home photos are encrypted, processed, and deleted.

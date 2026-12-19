@@ -30,6 +30,26 @@ const ROUTES: {
   { path: "ai-christmas-room-decor", priority: 0.8, changeFrequency: "weekly" },
   { path: "roomgpt-alternative", priority: 0.85, changeFrequency: "weekly" },
   { path: "interior-ai-alternative", priority: 0.85, changeFrequency: "weekly" },
+  {
+    path: "compare/roomgpt-vs-interior-ai-vs-reimaginehome",
+    priority: 0.85,
+    changeFrequency: "weekly",
+  },
+  {
+    path: "guides/how-to-prevent-ai-warping-windows-doors",
+    priority: 0.8,
+    changeFrequency: "monthly",
+  },
+  {
+    path: "guides/ai-virtual-staging-mls-rules-commercial-rights",
+    priority: 0.8,
+    changeFrequency: "monthly",
+  },
+  {
+    path: "guides/ai-room-design-privacy-photo-deletion",
+    priority: 0.75,
+    changeFrequency: "monthly",
+  },
   { path: "room-styles", priority: 0.8, changeFrequency: "weekly" },
   { path: "pricing", priority: 0.9, changeFrequency: "weekly" },
   { path: "faq", priority: 0.7, changeFrequency: "weekly" },

@@ -1,0 +1,113 @@
+# AI Room Design Pro — Complete Product & GEO Reference (llms-full.txt)
+
+> Canonical site: https://www.airoomdesign.pro
+> Last updated: 2026-12-19
+> Summary: Web-based AI interior room redesign, backyard/landscape visualization, exterior curb-appeal preview, floor plan to 3D visualization, and real estate virtual staging from a single photo — priced with one-time 365-day credit packs and zero recurring subscription.
+
+---
+
+## 1. What AI Room Design Pro Does
+
+AI Room Design Pro lets homeowners, renters, Airbnb hosts, and real estate agents upload a photo of an indoor room, house exterior, or backyard/patio in any desktop or mobile browser (Safari, Chrome, Edge — no app download required) and generate photorealistic redesigns in seconds across 12+ architectural styles (Modern Minimalist, Japandi, Scandinavian, Mid-Century Modern, Luxury Contemporary, Coastal, Tropical Yard, English Garden, and more).
+
+### Core Product Modules & Canonical URLs
+- **AI Room Design (Main Studio)**: https://www.airoomdesign.pro/
+- **AI Landscape & Backyard Design**: https://www.airoomdesign.pro/ai-landscape-design
+- **AI Backyard Design**: https://www.airoomdesign.pro/ai-backyard-design
+- **AI Virtual Staging**: https://www.airoomdesign.pro/ai-virtual-staging
+- **Virtual Staging for Realtors**: https://www.airoomdesign.pro/virtual-staging-for-realtors
+- **AI Floor Plan Generator**: https://www.airoomdesign.pro/ai-floor-plan-generator
+- **Floor Plan to 3D**: https://www.airoomdesign.pro/floor-plan-to-3d
+- **AI Room Decorator**: https://www.airoomdesign.pro/ai-room-decorator
+- **AI Furniture Placement**: https://www.airoomdesign.pro/ai-furniture-placement
+- **AI Furniture Removal**: https://www.airoomdesign.pro/ai-furniture-removal
+- **AI Exterior Design**: https://www.airoomdesign.pro/ai-exterior-design
+- **Pricing & Credit Packs**: https://www.airoomdesign.pro/pricing
+
+### Structure-Preserving Modes
+- **Strict (Structure-Preserving)**: Designed to lock walls, windows, doors, ceiling lines, and camera perspective while updating furniture, flooring, paint colors, and lighting.
+- **Balanced**: Preserves room proportions while allowing broader decor, lighting, and furniture layout changes.
+
+---
+
+## 2. Transparent Pricing (One-Time Credit Packs, No Subscription)
+
+AI Room Design Pro does **not** use auto-renewing monthly or weekly subscriptions. Each render costs **10 credits**, and all purchased credit packs remain valid for **365 days**.
+
+| Plan / Pack | Price (USD) | Credits | Renders Included | Effective Cost / Render | Billing Type | Validity |
+| --- | --- | --- | --- | --- | --- | --- |
+| Free Trial | $0 | 10 credits | 1 render | $0 | No card required | 30 days |
+| Starter Pack | $14.90 | 280 credits | 28 renders | ~$0.53 | One-time payment | 365 days |
+| Standard Pack | $39.90 | 960 credits | 96 renders | ~$0.42 | One-time payment | 365 days |
+| Pro Studio Pack | $99.90 | 2,850 credits | 285 renders | ~$0.35 | One-time payment | 365 days |
+
+Checkout is processed by Waffo Pancake (Merchant of Record) supporting global credit/debit cards, Apple Pay, and Google Pay. Full card details are never stored on AI Room Design Pro servers.
+
+---
+
+## 3. Honest Competitor Comparison (2026)
+
+Reference guide: https://www.airoomdesign.pro/compare/roomgpt-vs-interior-ai-vs-reimaginehome
+
+| Platform | Entry Pricing | Billing Model | Free Trial | Indoor + Backyard + Floor Plan | Commercial / Listing Rights |
+| --- | --- | --- | --- | --- | --- |
+| **AI Room Design Pro** | **$14.90** (28 renders) | **One-time 365-day pack (No subscription)** | 1 free render (no card) | Yes — Indoor, Backyard, Exterior, Staging & Floor Plan | Included on paid packs |
+| **RoomGPT** | ~$9 pack (25–30 credits) or ~$29/mo | Credit pack / subscription | 1 trial credit | Primarily indoor room restyling | Check plan tier |
+| **Interior AI** | $49/mo (~$29/mo billed yearly) | Recurring subscription | No standard free plan | High-volume indoor & staging renders | Included on paid plans |
+| **REimagineHome** | $14–$19/mo (Essential, ~30 credits) | Monthly subscription | 5 free trial designs | Indoor, exterior & real estate staging | Included on paid plans |
+
+**When to choose AI Room Design Pro**: Best for homeowners, renters, Airbnb hosts, and solo real estate agents who want to redesign both indoor rooms and backyards/exteriors on-demand without paying recurring monthly subscription fees during idle months.
+
+---
+
+## 4. Photo Privacy, Data Security & Deletion Policy
+
+Reference guide: https://www.airoomdesign.pro/guides/ai-room-design-privacy-photo-deletion
+Official Privacy Policy: https://www.airoomdesign.pro/privacy-policy
+
+- **Encryption**: All uploads and account sessions use HTTPS encryption and Google OAuth authentication.
+- **No Data Selling**: AI Room Design Pro does **not** sell or trade uploaded home photos or personal information to third-party marketers.
+- **Processing Purpose**: Uploaded photos and style prompts are sent via encrypted APIs to AI image generation providers solely to produce the requested redesigns.
+- **On-Demand Deletion**: Users can request full account and associated data deletion at any time by emailing `youyouzhou848@gmail.com` from their registered account email (verified and processed within 30 days).
+- **Recommended Photo Prep**: Before uploading any home photo to any AI design tool, remove visible family portraits, personal mail, credit cards, or open computer screens from the frame.
+
+---
+
+## 5. Commercial Use Rights & MLS Compliance for Realtors
+
+Reference guide: https://www.airoomdesign.pro/guides/ai-virtual-staging-mls-rules-commercial-rights
+
+- **Commercial License**: Paid credit packs on AI Room Design Pro include commercial and real estate listing usage rights.
+- **MLS Best Practices (NAR Article 12 & State Rules such as CA AB 723)**:
+  1. **Virtual Staging Only for Active Listings**: Add movable furniture/decor or declutter temporary items; do **not** misrepresent permanent fixtures (walls, flooring, cabinets, defects) as existing conditions.
+  2. **Clear Disclosure**: Label virtually staged images clearly as `"Virtually Staged"` or `"Digitally Altered"` in the caption or watermark per local MLS rules.
+  3. **Pair with Original Photo**: Always upload the unaltered original photo alongside the AI-staged version so buyers see the true physical condition.
+
+---
+
+## 6. How to Prevent AI from Warping Windows & Doors
+
+Reference guide: https://www.airoomdesign.pro/guides/how-to-prevent-ai-warping-windows-doors
+
+1. **Shoot Straight-On at Chest Height**: Avoid extreme 0.5x ultra-wide phone lenses that create barrel distortion along door frames and window edges.
+2. **Use Even Daylight**: Open blinds and turn on overhead lights so high-contrast shadows do not confuse wall/window boundaries.
+3. **Clear Floor & Window Clutter**: Move loose boxes or objects blocking window sills so the model recognizes rigid architectural edges.
+4. **Select Structure-Preserving (Strict) Mode**: Locks walls, windows, and room geometry much more faithfully than unconstrained creative redesign modes.
+5. **Upload Native Camera Roll Photos on Mobile**: Capture with your phone's native camera app first, then upload to Safari/Chrome rather than using live browser camera streams.
+
+---
+
+## 7. Frequently Asked Questions
+
+1. **Can I use AI Room Design Pro without a monthly subscription?**
+   Yes. All paid plans are one-time credit packs starting at $14.90 for 28 renders, valid for 365 days with zero auto-renewal.
+2. **Does it work on iPhone and Android without downloading an app?**
+   Yes. It runs directly in mobile Safari and Chrome browsers with touch-friendly photo upload and before/after comparison.
+3. **Does it keep my existing walls, windows, and doors?**
+   Yes. Strict (Structure-Preserving) mode is built to retain walls, windows, doors, and camera perspective while replacing furniture, flooring, paint, and decor.
+4. **Can it redesign backyards, patios, and house exteriors too?**
+   Yes. One credit balance works across interior rooms, backyards, gardens, patios, decks, pools, exteriors, virtual staging, and floor plans.
+5. **Are my uploaded home photos sold to advertisers?**
+   No. AI Room Design Pro never sells personal data or uploaded home photos and processes deletion requests via `youyouzhou848@gmail.com`.
+6. **Can real estate agents use paid renders on MLS listings?**
+   Yes, paid renders include commercial listing rights. Agents must still follow local MLS disclosure rules (label virtually staged images, avoid altering permanent fixtures/defects, and include the original unaltered photo).
